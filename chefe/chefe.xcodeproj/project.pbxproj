@@ -10,9 +10,33 @@
 		D63B7F052EA194A2000FD4F1 /* chefe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = chefe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D63B7F202EA2B0DE000FD4F1 /* Exceptions for "chefe" folder in "chefe" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/SecurityModel.swift,
+			);
+			target = D63B7F042EA194A2000FD4F1 /* chefe */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		D63B7F212EA2B0DE000FD4F1 /* Exceptions for "chefe" folder in "Copy Bundle Resources" phase from "chefe" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = D63B7F032EA194A2000FD4F1 /* Resources */;
+			membershipExceptions = (
+				Models/SecurityModel.swift,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D63B7F072EA194A2000FD4F1 /* chefe */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D63B7F202EA2B0DE000FD4F1 /* Exceptions for "chefe" folder in "chefe" target */,
+				D63B7F212EA2B0DE000FD4F1 /* Exceptions for "chefe" folder in "Copy Bundle Resources" phase from "chefe" target */,
+			);
 			path = chefe;
 			sourceTree = "<group>";
 		};
