@@ -9,7 +9,7 @@ import Foundation
 
 
 struct Ingredients{
-    private let id: UUID
+    let id: UUID
     let quantity: Float
     let unit: [Unit]
     let image: String

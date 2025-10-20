@@ -8,8 +8,8 @@
 import Foundation
 
 struct Security{
-    private let id: UUID
-    let dificuldade: Bool
-    let supervisao: Bool
+    let id: UUID
+    let dificulty: Bool
+    let supervision: Bool
     
 }

@@ -8,10 +8,10 @@
 import Foundation
 
 struct Step{
-    private let id: UUID
-    let ordem: Int
+    let id: UUID
+    let order: Int
     let desc: String
-    let image: String
+    let video: String
     let textVoice: String
     let voiceOver: Bool
     let speech: Bool

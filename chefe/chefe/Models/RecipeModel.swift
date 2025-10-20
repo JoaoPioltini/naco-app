@@ -15,8 +15,8 @@ struct Recipe{
     let security: Security
     let tool: [Tool]
     let nutrients: [Nutrients]
-    let ingredients: [Ingredients]
-    let step: [Step]
+//    let ingredients: [Ingredients]
+//    let step: [Step]
 }
 
 enum Nutrients{
