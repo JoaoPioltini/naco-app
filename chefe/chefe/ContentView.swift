@@ -6,8 +6,10 @@
 //
 
 import SwiftUI
+import Foundation
 
 struct ContentView: View {
+    var magi = Recipe.loadCSV(from: "Receita-Tabela")
     var body: some View {
         VStack {
             Image(systemName: "globe")

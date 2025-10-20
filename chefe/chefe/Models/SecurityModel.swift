@@ -7,9 +7,13 @@
 
 import Foundation
 
-struct Security{
-    let id: UUID
-    let dificulty: Bool
-    let supervision: Bool
+struct Security: Identifiable, Hashable,CSVLoadable{
+    let id: UUID = UUID()
+    let dificulty: String
+    let supervision: String
     
+    init? (raw: [String]){
+        dificulty = raw[0]
+        supervision = raw[1]
+    }
 }
