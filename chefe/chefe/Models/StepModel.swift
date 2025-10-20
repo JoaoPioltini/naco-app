@@ -8,7 +8,7 @@
 import Foundation
 
 struct Step: Identifiable, Hashable,CSVLoadable{
-    let id: UUID = UUID()
+    let id: String
     let order: String
     let desc: String
     let video: String
@@ -17,11 +17,12 @@ struct Step: Identifiable, Hashable,CSVLoadable{
     let speech: String
     
     init? (raw: [String]){
-        order = raw[0]
-        desc = raw[1]
-        video = raw[2]
-        textVoice = raw[3]
-        voiceOver = raw[4]
-        speech = raw[0]
+        id = raw[0]
+        order = raw[1]
+        desc = raw[2]
+        video = raw[3]
+        textVoice = raw[4]
+        voiceOver = raw[5]
+        speech = raw[6]
     }
 }

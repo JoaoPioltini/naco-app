@@ -9,15 +9,18 @@ import Foundation
 
 
 struct Ingredients: Identifiable, Hashable,CSVLoadable{
-    let id: UUID = UUID()
+    let id: String
+    let name: String
     let quantity: String
     let unit: String
     let image: String
     
     init? (raw: [String]){
-        quantity = raw[0]
-        unit = raw[1]
-        image = raw[2]
+        id = raw[0]
+        name = raw[1]
+        quantity = raw[2]
+        unit = raw[3]
+        image = raw[4]
     }
 }
 

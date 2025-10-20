@@ -8,12 +8,13 @@
 import Foundation
 
 struct Security: Identifiable, Hashable,CSVLoadable{
-    let id: UUID = UUID()
+    let id: String
     let dificulty: String
     let supervision: String
     
     init? (raw: [String]){
-        dificulty = raw[0]
-        supervision = raw[1]
+        id = raw[0]
+        dificulty = raw[1]
+        supervision = raw[2]
     }
 }

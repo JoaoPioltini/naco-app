@@ -9,16 +9,20 @@ import SwiftUI
 import Foundation
 
 struct ContentView: View {
-    var magi = Recipe.loadCSV(from: "Receita-Tabela")
+    @StateObject var vm = ViewModel()
     var body: some View {
         VStack {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text("Hello, world!")
+            ForEach(vm.recipes) { i in
+                Text("\(i.id)")
+            }
         }
+        
         .padding()
     }
+    
 }
 
 #Preview {
