@@ -9,6 +9,7 @@ import Foundation
 
 struct Step: Identifiable, Hashable,CSVLoadable{
     let id: String
+    let id_recipe:String
     let order: String
     let desc: String
     let video: String
@@ -18,11 +19,12 @@ struct Step: Identifiable, Hashable,CSVLoadable{
     
     init? (raw: [String]){
         id = raw[0]
-        order = raw[1]
-        desc = raw[2]
-        video = raw[3]
-        textVoice = raw[4]
-        voiceOver = raw[5]
-        speech = raw[6]
+        id_recipe = raw[1]
+        order = raw[2]
+        desc = raw[3]
+        video = raw[4]
+        textVoice = raw[5]
+        voiceOver = raw[6]
+        speech = raw[7]
     }
 }

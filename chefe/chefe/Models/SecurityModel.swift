@@ -9,12 +9,14 @@ import Foundation
 
 struct Security: Identifiable, Hashable,CSVLoadable{
     let id: String
+    let id_recipe:String
     let dificulty: String
     let supervision: String
     
     init? (raw: [String]){
         id = raw[0]
-        dificulty = raw[1]
-        supervision = raw[2]
+        id_recipe = raw[1]
+        dificulty = raw[2]
+        supervision = raw[3]
     }
 }
