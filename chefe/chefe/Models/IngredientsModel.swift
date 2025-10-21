@@ -10,6 +10,7 @@ import Foundation
 
 struct Ingredients: Identifiable, Hashable,CSVLoadable{
     let id: String
+    let id_recipe:String
     let name: String
     let quantity: String
     let unit: String
@@ -17,10 +18,11 @@ struct Ingredients: Identifiable, Hashable,CSVLoadable{
     
     init? (raw: [String]){
         id = raw[0]
-        name = raw[1]
-        quantity = raw[2]
-        unit = raw[3]
-        image = raw[4]
+        id_recipe = raw[1]
+        name = raw[2]
+        quantity = raw[3]
+        unit = raw[4]
+        image = raw[5]
     }
 }
 

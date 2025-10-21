@@ -13,17 +13,21 @@ struct RecipesView: View {
         GridItem(),
         GridItem()
     ]
+    @State var mudar_telas: String?
     var body: some View {
         NavigationStack{
             ScrollView{
                 LazyVGrid(columns: columns, spacing: 14){
                     ForEach(vm.recipes){ recipe in
-//                        NavigationLink(destination: MiniGamesView()){
-                           GridComponent(name: recipe.recipeImage)
-                            
-//                        }
-                            
-                        
+                        Button{
+                            mudar_telas = "oi"
+                        }
+                        label:{
+                            Text("recipe")
+                        }
+                        ForEach(vm.FilterIngredients(id: recipe.id)){ ingrediente in
+                            Text("\(ingrediente.name)")
+                        }
                     }
                 }
             }
@@ -39,7 +43,9 @@ struct RecipesView: View {
             .navigationBarTitleDisplayMode(.automatic)
             .toolbarRole(.browser)
             .navigationTitle("Receitas")
-
+            .navigationDestination(item: $mudar_telas){ ficha in
+                testeView(mudar_telas: $mudar_telas)
+            }
         }
        
     }
