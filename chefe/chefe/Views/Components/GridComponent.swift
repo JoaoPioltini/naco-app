@@ -24,5 +24,5 @@ struct GridComponent: View {
 }
 
 #Preview {
-    GridComponent(name: "Suco de uva")
+    GridComponent(name: "suco de uva")
 }
