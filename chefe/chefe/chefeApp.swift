@@ -11,7 +11,7 @@ import SwiftUI
 struct chefeApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
         }
     }
 }
