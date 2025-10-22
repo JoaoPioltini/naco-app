@@ -9,7 +9,7 @@ import SwiftUI
 import Foundation
 
 struct HomeView: View {
-    @StateObject var vm = ViewModel()
+    @State var changeScreen: String?
     var body: some View {
         TabView{
             MiniGamesView()

@@ -13,33 +13,40 @@ struct mocklist: Hashable{
 }
 
 struct ListIngredientsComponent: View {
-    @State var ingredients: [mocklist] =
-    [mocklist(name: "Cenoura", systemImage: "figure.walk"),
-     mocklist(name: "Cenoura", systemImage: "figure.walk"),
-     mocklist(name: "Cenoura", systemImage: "figure.walk"),
-     mocklist(name: "Cenoura", systemImage: "figure.walk")]
-    
+    @StateObject var vm = DataViewModel()
     var body: some View {
-        
-        VStack{
-            UnevenRoundedRectangle(cornerRadii: .init(topLeading: 15.0, topTrailing: 15.0), style: .continuous)
-                .frame(width: 400, height: 30)
-              
-            List(ingredients, id: \.self){ ingredient in
-                HStack(spacing: 30){
-                    Image(systemName: ingredient.systemImage)
-                        .font(.largeTitle)
-                    Text(ingredient.name)
-                        .font(.largeTitle)
+            ZStack{
+                Rectangle()
+                    .foregroundColor(.clear)
+                    .background(.white)
+                    .cornerRadius(15)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 15)
+                            .inset(by: 0.5)
+                            .stroke(Color(red: 0.1, green: 0.34, blue: 0.2), lineWidth: 1)
+                    )
+                    
+                VStack{
+                    Text("Ingredientes")
+                    Rectangle()
+                        .stroke(style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
+                    let allIngredients = vm.recipes.flatMap{ $0.ingredients}
+                    ForEach(Array(allIngredients.enumerated()), id: \.offset){ index, ingredient in
+                        Text("aa\(ingredient.name)aa")
+                            .foregroundStyle(Color.black)
+                        
+                        
+                        
+                    }
                 }
-                .padding()
-                
             }
-        }
+        
+//            .border(.red)
         
     }
 }
 
 #Preview {
     ListIngredientsComponent()
+    
 }

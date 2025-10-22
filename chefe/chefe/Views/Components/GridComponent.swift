@@ -18,8 +18,6 @@ struct GridComponent: View {
                 .clipShape(RoundedRectangle(
                     cornerRadius: 16)
                 )
-        
-            
     }
 }
 

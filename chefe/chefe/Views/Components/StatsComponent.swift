@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct StatsComponent: View {
-    @StateObject var vm = ViewModel()
+//    @StateObject var vm = ViewModel()
     var body: some View {
         
         HStack(spacing: 20){

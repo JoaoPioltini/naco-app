@@ -8,25 +8,26 @@
 import SwiftUI
 
 struct RecipesView: View {
-    @StateObject var vm = ViewModel()
     let columns = [
         GridItem(),
         GridItem()
     ]
-    @State var mudar_telas: String?
+    @StateObject var vm = DataViewModel()
+    @State var path = NavigationPath()
+    @State var changeScreen: String?
+    @State var recipe: Recipe?
     var body: some View {
         NavigationStack{
             ScrollView{
-                LazyVGrid(columns: columns, spacing: 14){
-                    ForEach(vm.recipes){ recipe in
+                LazyVGrid(columns: columns){
+                    ForEach(vm.recipes){ r in
                         Button{
-                            mudar_telas = "oi"
+                            recipe = r
+                            changeScreen = ""
                         }
-                        label:{
-                            Text("recipe")
-                        }
-                        ForEach(vm.FilterIngredients(id: recipe.id)){ ingrediente in
-                            Text("\(ingrediente.name)")
+                        
+                        label: {
+                            GridComponent(name: r.recipeImage)
                         }
                     }
                 }
@@ -40,17 +41,22 @@ struct RecipesView: View {
                     
                 }
             }
-            .navigationBarTitleDisplayMode(.automatic)
             .toolbarRole(.browser)
-            .navigationTitle("Receitas")
-            .navigationDestination(item: $mudar_telas){ ficha in
-                testeView(mudar_telas: $mudar_telas)
+            .navigationDestination(item: $changeScreen){ _ in
+                SpecificationView(recipe: recipe!, changeScreen: $changeScreen)
             }
         }
        
+        
+        .task{
+            await vm.loadRecipes()
+        }
     }
+    
+    
 }
 
+
 #Preview {
-    RecipesView()
+    RecipesView(changeScreen: "", recipe: Recipe(id: 1, name: "", time: "", recipeImage: "", security: [], tool: [], nutrients: [], ingredients: [], steps: []))
 }
