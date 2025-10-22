@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "Ovo mexido simples",
+    "time": "5 minutos",
+    "recipeImage": "suco de uva",
+    "security": [
+      {
+        "dificulty": 3,
+        "supervision": true
+      }
+    ],
+    "tool": [
+      "espatula",
+      "frigideira"
+    ],
+    "nutrients": [
+      "vitaminaA",
+      "ferro"
+    ],
+    "ingredients": [
+      {
+        "name": "ovos",
+        "quantity": "3",
+        "unit": "unidades",
+        "image": "suco de uva"
+      },
+      {
+        "name": "agua",
+        "quantity": "45",
+        "unit": "Ml",
+        "image": "suco de uva"
+      },
+      {
+        "name": "sal",
+        "quantity": "pitada",
+        "unit": "à gosto",
+        "image": "NULL"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "desc": "Separe os ingredientes sobre a bancada",
+        "video": "NULL",
+        "textVoice": "NULL",
+        "voiceOver": "NULL",
+        "speech": "NULL"
+      },
+      {
+        "order": 2,
+        "desc": "Aqueça uma frigideira em fogo médio. Adicione a água e aguarde começar a borbulhar.",
+        "video": "NULL",
+        "textVoice": "NULL",
+        "voiceOver": "NULL",
+        "speech": "NULL"
+      },
+      {
+        "order": 3,
+        "desc": "Quebre o ovo dentro da frigideira e coloque sal, o quanto você achar necessário.",
+        "video": "NULL",
+        "textVoice": "NULL",
+        "voiceOver": "NULL",
+        "speech": "NULL"
+      },
+      {
+        "order": 4,
+        "desc": "Mexa sempre com uma espátula, para evitar que grude no fundo da frigideira.",
+        "video": "NULL",
+        "textVoice": "NULL",
+        "voiceOver": "NULL",
+        "speech": "NULL"
+      },
+      {
+        "order": 5,
+        "desc": "Continue mexendo até que os ovos estejam cozidos e soltinhos, desgrudando facilmente da frigideira.",
+        "video": "NULL",
+        "textVoice": "NULL",
+        "voiceOver": "NULL",
+        "speech": "NULL"
+      },
+      {
+        "order": 6,
+        "desc": "Coloque os ovos mexidos em um prato e sua receita está pronta!",
+        "video": "NULL",
+        "textVoice": "NULL",
+        "voiceOver": "NULL",
+        "speech": "NULL"
+      }
+    ]
+  }
+]
