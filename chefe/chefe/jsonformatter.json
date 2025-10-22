@@ -11,8 +11,14 @@
       }
     ],
     "tool": [
-      "espatula",
-      "frigideira"
+        {
+            "name": "microonda",
+            "image": "microwave"
+        },
+        {
+            "name": "frigideira",
+            "image": "microwave.fill"
+        }
     ],
     "nutrients": [
       "vitaminaA",

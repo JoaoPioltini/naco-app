@@ -12,6 +12,7 @@ struct SpecificationView: View {
     var img: String = "suco de uva"
     @State var recipe: Recipe
     var body: some View {
+        ScrollView{
             VStack{
                 Image(recipe.recipeImage)
                     .resizable()
@@ -23,8 +24,13 @@ struct SpecificationView: View {
                     .foregroundStyle(Color.green)
                 
                 StatsComponent()
-                ListIngredientsComponent(recipe: $recipe)
+                VStack(spacing: 13){
+                    IngredientsComponents(recipe: $recipe)
+                    ToolComponents(recipe: $recipe)
+                }
+            }
         }
+            .ignoresSafeArea(.all)
     }
 }
 
