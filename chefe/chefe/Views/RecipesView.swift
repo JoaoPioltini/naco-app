@@ -14,21 +14,18 @@ struct RecipesView: View {
     ]
     @StateObject var vm = DataViewModel()
     @State var path = NavigationPath()
-    @State var changeScreen: String?
-    @State var recipe: Recipe?
+    
+  
     var body: some View {
         NavigationStack{
             ScrollView{
                 LazyVGrid(columns: columns){
-                    ForEach(vm.recipes){ r in
-                        Button{
-                            recipe = r
-                            changeScreen = ""
+                    ForEach(vm.recipes){ recipe in
+                        NavigationLink(destination: SpecificationView(recipe: recipe)){
+                            GridComponent(name: recipe.recipeImage)
                         }
+                           
                         
-                        label: {
-                            GridComponent(name: r.recipeImage)
-                        }
                     }
                 }
             }
@@ -42,9 +39,7 @@ struct RecipesView: View {
                 }
             }
             .toolbarRole(.browser)
-            .navigationDestination(item: $changeScreen){ _ in
-                SpecificationView(recipe: recipe!, changeScreen: $changeScreen)
-            }
+            
         }
        
         
@@ -58,5 +53,5 @@ struct RecipesView: View {
 
 
 #Preview {
-    RecipesView(changeScreen: "", recipe: Recipe(id: 1, name: "", time: "", recipeImage: "", security: [], tool: [], nutrients: [], ingredients: [], steps: []))
+    RecipesView()
 }

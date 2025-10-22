@@ -13,7 +13,7 @@ struct mocklist: Hashable{
 }
 
 struct ListIngredientsComponent: View {
-    @StateObject var vm = DataViewModel()
+    @Binding var recipe: Recipe
     var body: some View {
             ZStack{
                 Rectangle()
@@ -28,16 +28,16 @@ struct ListIngredientsComponent: View {
                     
                 VStack{
                     Text("Ingredientes")
+                    
                     Rectangle()
                         .stroke(style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
-                    let allIngredients = vm.recipes.flatMap{ $0.ingredients}
-                    ForEach(Array(allIngredients.enumerated()), id: \.offset){ index, ingredient in
-                        Text("aa\(ingredient.name)aa")
-                            .foregroundStyle(Color.black)
-                        
-                        
-                        
-                    }
+//                    let allIngredients = vm.recipes.flatMap{ $0.ingredients}
+//                    Text("\(allIngredients)")
+//                    ForEach(Array(allIngredients.enumerated()), id: \.offset){ index, ingredient in
+//                        Text("aaaa")
+//                            .foregroundStyle(Color.black)
+                    
+                    Text(recipe.name)
                 }
             }
         
@@ -47,6 +47,6 @@ struct ListIngredientsComponent: View {
 }
 
 #Preview {
-    ListIngredientsComponent()
+    ListIngredientsComponent(recipe: .constant(Recipe(id: 1, name: "aa", time: "", recipeImage: "", security: [], tool: [], nutrients: [], ingredients: [], steps: [])))
     
 }

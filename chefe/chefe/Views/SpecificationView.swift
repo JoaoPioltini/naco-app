@@ -10,8 +10,7 @@ import SwiftUI
 struct SpecificationView: View {
 //    @StateObject var vm = ViewModel()
     var img: String = "suco de uva"
-    var recipe: Recipe
-    @Binding var changeScreen: String?
+    @State var recipe: Recipe
     var body: some View {
             VStack{
                 Image(recipe.recipeImage)
@@ -24,13 +23,13 @@ struct SpecificationView: View {
                     .foregroundStyle(Color.green)
                 
                 StatsComponent()
-                ListIngredientsComponent()
+                ListIngredientsComponent(recipe: $recipe)
         }
     }
 }
 
 #Preview {
     let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
-    SpecificationView(recipe: Recipe(id: 1, name: "", time: "", recipeImage: "suco de uva", security: [], tool: [], nutrients: [], ingredients: ingredients, steps: []), changeScreen: .constant(""))
+    SpecificationView(recipe: Recipe(id: 1, name: "", time: "", recipeImage: "suco de uva", security: [], tool: [], nutrients: [], ingredients: ingredients, steps: []))
   
 }
