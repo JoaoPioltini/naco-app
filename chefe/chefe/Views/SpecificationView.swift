@@ -11,6 +11,7 @@ struct SpecificationView: View {
     //    @StateObject var vm = ViewModel()
     var img: String = "suco de uva"
     @State var recipe: Recipe
+    @State var isPresented: Bool = false
     var body: some View {
         ScrollView{
             VStack{
@@ -35,9 +36,12 @@ struct SpecificationView: View {
                 }
                 
                 Button{
+                    isPresented.toggle()
                     
                 }
+                
                 label: {
+                    
                     ZStack{
                         RoundedRectangle(cornerRadius: 30)
                             .frame(width: 352, height: 50)
@@ -46,14 +50,23 @@ struct SpecificationView: View {
                             .foregroundStyle(Color.white)
                             .font(.title2)
                     }
+                    
                 }
+                .fullScreenCover(isPresented: $isPresented){
+                    StepView(recipe: $recipe)
+                }
+                
                 .padding(.top)
                 
                 
                 
+                
             }
+            
         }
         .ignoresSafeArea(.all)
+        
+       
     }
 }
 
