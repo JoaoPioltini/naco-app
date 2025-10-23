@@ -13,10 +13,11 @@ struct Recipe: Identifiable, Hashable, Codable{
     let time: String
     let recipeImage: String
     let security: [Security]
-    let tool: [String]
+    let tool: [Tool]
     let nutrients: [String]
     let ingredients: [Ingredients]
     let steps: [Steps]
+    
   
 }
 enum Nutrients{
@@ -28,12 +29,7 @@ enum Nutrients{
     case vitaminaK
 }
 
-enum Tool{
-    case knife
-    case fork
-    case blender
-    case oven
-}
+
 
 
 

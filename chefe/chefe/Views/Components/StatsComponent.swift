@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct StatsComponent: View {
-//    @StateObject var vm = ViewModel()
+    @Binding var recipe: Recipe
+    
     var body: some View {
         
         HStack(spacing: 20){
@@ -27,7 +28,7 @@ struct StatsComponent: View {
                             .foregroundStyle(Color.white)
                             .font(.title3)
                             .bold()
-                        Text("5 min")
+                        Text(recipe.time)
                             .foregroundStyle(Color.white)
                             .font(.title3)
                             .bold()
@@ -43,8 +44,24 @@ struct StatsComponent: View {
                         .foregroundStyle(Color.white)
                         .font(.subheadline)
                         .bold()
-                Image(systemName: "flame.fill")
-                    .foregroundStyle(Color.white)
+                    HStack{
+                        let securityDificulty = recipe.security.compactMap{ $0.dificulty}
+                        if securityDificulty != []{
+                            //                        let quantity = securityDificulty[0]
+                            ForEach(0..<5, id: \.self){ i in
+                                //                            let _ = print("\(i) < \(quantity)")
+                                if(i < securityDificulty[0]){
+                                    
+                                    Image(systemName: "flame.fill")
+                                        .foregroundStyle(Color.white)
+                                }
+                                else{
+                                    Image(systemName: "flame")
+                                        .foregroundStyle(Color.white)
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -53,5 +70,7 @@ struct StatsComponent: View {
 }
 
 #Preview {
-    StatsComponent()
+    let Ingredients = [Ingredients(name: "Cenoura", quantity: "1", unit: "", image: "carrot.fill")]
+    let security: [Security] = [Security(dificulty: 3, supervision: false)]
+    StatsComponent(recipe: .constant(Recipe(id: 1, name: "Cenoura", time: "5 min", recipeImage: "", security: security, tool: [Tool(name: "microondas", image: "microwave")], nutrients: [], ingredients: Ingredients, steps: [])))
 }

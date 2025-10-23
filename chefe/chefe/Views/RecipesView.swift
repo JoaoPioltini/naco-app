@@ -24,8 +24,6 @@ struct RecipesView: View {
                         NavigationLink(destination: SpecificationView(recipe: recipe)){
                             GridComponent(name: recipe.recipeImage)
                         }
-                           
-                        
                     }
                 }
             }
