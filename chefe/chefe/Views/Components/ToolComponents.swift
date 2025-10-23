@@ -1,8 +1,8 @@
 //
-//  ToolComponents.swift
+//  TestView.swift
 //  chefe
 //
-//  Created by João Pedro Pioltini de Oliveira on 22/10/25.
+//  Created by João Pedro Pioltini de Oliveira on 23/10/25.
 //
 
 import SwiftUI
@@ -10,68 +10,44 @@ import SwiftUI
 struct ToolComponents: View {
     @Binding var recipe: Recipe
     var body: some View {
-        VStack{
-            ZStack{
-                UnevenRoundedRectangle(cornerRadii: .init(
-                    topLeading: 15.0,
-                    topTrailing: 15.0),
-                                       style: .continuous)
-                .frame(height: 31)
-                .foregroundStyle(Color.clear)
-                .overlay(
-                    UnevenRoundedRectangle(cornerRadii: .init(
-                        topLeading: 15.0,
-                        topTrailing: 15.0),
-                                           style: .continuous)
-                    .inset(by: 0.3)
-                    .stroke(Color(red: 0.1, green: 0.34, blue: 0.2), lineWidth: 1)
-                )
-                Text("Utensílios")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal)
-                
-            }
+        VStack {
+            Text("Utensílios")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal)
+                .padding(.top, 8)
+           
+                .foregroundStyle(Color.black)
             
-            ZStack{
-                let toolCount = recipe.tool.count
-                VStack(spacing: 0){
-                    ForEach(Array(recipe.tool.enumerated()), id: \.offset){ index,  tool in
-                        ZStack{
-                            if index == toolCount-1{
-                                
-                                UnevenRoundedRectangle(cornerRadii: .init(
-                                    bottomLeading: 15,
-                                    bottomTrailing: 15),
-                                                       style: .continuous)
-                                .stroke(Color.black, lineWidth: 1)
-                                .foregroundStyle(Color.clear)
-                                .frame(height: 66)
-                            }
-                            else{
-                                Rectangle()
-                                    .stroke(Color.black, lineWidth: 1)
-                                    .foregroundStyle(Color.clear)
-                                    .frame(height: 66)
-                            }
-                            
-                            HStack(spacing: 27){
-                                Image(systemName: tool.image)
-                                    .font(.largeTitle)
-                                Text(tool.name)
-                                    .font(.largeTitle)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.leading, 17)
-                        }
-                        
+            DottedLine()
+                .stroke(style: StrokeStyle(lineWidth: 1, dash: [5]))
+                .frame(width: 361, height: 1)
+      
+                ForEach(Array(recipe.tool.enumerated()), id: \.offset){ index,  tool in
+                    HStack(spacing: 27){
+                        Image(systemName: tool.image)
+                            .font(.largeTitle)
+                        Text(tool.name)
+                            .font(.largeTitle)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.leading, 17)
+                    
+                    
+                    Rectangle()
+                        .frame(width: 361, height: 1)
+   
                 }
-                
-            }
             
-        .padding(.top, -10)
         }
+        .padding(.horizontal)
         .frame(width: 361)
+        .overlay(content: {
+            RoundedRectangle(cornerRadius: 15)
+                .stroke(Color(red: 0.1, green: 0.34, blue: 0.2), lineWidth: 1)
+        })
+        .clipShape(RoundedRectangle(cornerRadius: 15))
+        
+        
     }
 }
 
@@ -79,3 +55,13 @@ struct ToolComponents: View {
     let Ingredients = [Ingredients(name: "Cenoura", quantity: "1", unit: "", image: "carrot.fill")]
     ToolComponents(recipe: .constant(Recipe(id: 1, name: "Cenoura", time: "", recipeImage: "", security: [], tool: [Tool(name: "microondas", image: "microwave")], nutrients: [], ingredients: Ingredients, steps: [])))
 }
+
+struct DottedLine: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: 0, y: 0))
+        path.addLine(to: CGPoint(x: rect.width, y: 0))
+        return path
+    }
+}
+

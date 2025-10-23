@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SpecificationView: View {
-//    @StateObject var vm = ViewModel()
+    //    @StateObject var vm = ViewModel()
     var img: String = "suco de uva"
     @State var recipe: Recipe
     var body: some View {
@@ -18,24 +18,49 @@ struct SpecificationView: View {
                     .resizable()
                     .frame(maxWidth: .infinity, maxHeight: 250)
                 
-                Text("Nome da receita")
+                Text(recipe.name)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.leading)
+                    .font(.largeTitle)
                 Rectangle()
-                    .frame(height: 2)
+                    .frame(height: 4)
                     .foregroundStyle(Color.green)
                 
-                StatsComponent()
+                StatsComponent(recipe: $recipe)
+                    .padding(.top)
                 VStack(spacing: 13){
                     IngredientsComponents(recipe: $recipe)
+                        .padding(.top)
                     ToolComponents(recipe: $recipe)
                 }
+                
+                Button{
+                    
+                }
+                label: {
+                    ZStack{
+                        RoundedRectangle(cornerRadius: 30)
+                            .frame(width: 352, height: 50)
+                            .foregroundStyle(Color.green)
+                        Text("Começar a preparar")
+                            .foregroundStyle(Color.white)
+                            .font(.title2)
+                    }
+                }
+                .padding(.top)
+                
+                
+                
             }
         }
-            .ignoresSafeArea(.all)
+        .ignoresSafeArea(.all)
     }
 }
 
 #Preview {
     let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
-    SpecificationView(recipe: Recipe(id: 1, name: "", time: "", recipeImage: "suco de uva", security: [], tool: [], nutrients: [], ingredients: ingredients, steps: []))
-  
+    let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
+                        Tool(name: "microondas", image: "microwave")]
+    SpecificationView(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []))
+    
 }
