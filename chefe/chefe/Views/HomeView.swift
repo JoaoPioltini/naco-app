@@ -20,6 +20,7 @@ struct HomeView: View {
                 .tabItem{
                     Label("Rceitas", systemImage: "frying.pan.fill")
                 }
+            
             GalleryView()
                 .tabItem{
                     Label("Galeria", systemImage: "book.closed.fill")

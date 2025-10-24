@@ -35,21 +35,7 @@ struct SpecificationView: View {
                     ToolComponents(recipe: $recipe)
                 }
                 
-                Button{
-                    isPresented.toggle()
-                    
-                }
-                
-                label: {
-                    
-                    ZStack{
-                        RoundedRectangle(cornerRadius: 30)
-                            .frame(width: 352, height: 50)
-                            .foregroundStyle(Color.green)
-                        Text("Começar a preparar")
-                            .foregroundStyle(Color.white)
-                            .font(.title2)
-                    }
+               
                     
                 }
                 .fullScreenCover(isPresented: $isPresented){
@@ -57,10 +43,22 @@ struct SpecificationView: View {
                 }
                 
                 .padding(.top)
-                
-                
-                
-                
+    
+            }
+        Button{
+            isPresented.toggle()
+            
+        }
+        
+        label: {
+            
+            ZStack{
+                RoundedRectangle(cornerRadius: 30)
+                    .frame(width: 352, height: 50)
+                    .foregroundStyle(Color.green)
+                Text("Começar a preparar")
+                    .foregroundStyle(Color.white)
+                    .font(.title2)
             }
             
         }
