@@ -52,19 +52,18 @@ struct StepView: View {
                                 .foregroundStyle(.white)
                         }
                     }
-//                    Button{
-//                        ZStack{
-//                            Circle()
-//                                .frame(width: 86)
-//                            Image(systemName: "arrow.trianglehead.counterclockwise")
-//                                .foregroundStyle(.white)
-//                        }
-//                    }
-//                    label: {
-//                        
-//                    }
+                    Button{
+                        
+                    }
+                    label: {
+                        ZStack{
+                            Circle()
+                                .frame(width: 86)
+                            Image(systemName: "arrow.trianglehead.counterclockwise")
+                                .foregroundStyle(.white)
+                        }
+                    }
                    
-                    
                     Button{
                         if(stepCount < recipe.steps.count){
                             stepCount += 1
