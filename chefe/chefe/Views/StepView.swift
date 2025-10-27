@@ -14,12 +14,13 @@ struct StepView: View {
     @State var stepCount = 0
     @State var alert: Bool = false
     @State var audio: Bool = true
-    @State var microphone: Bool = true
+//    var activated: Bool
+    
     
     var body: some View {
         NavigationStack{
-            //ScrollView{
             VStack{
+                let _ = print(stepCount)
                 RoundedRectangle(cornerRadius: 0)
                     .frame(height: 8)
                 Image(recipe.steps[0].video)
@@ -108,22 +109,24 @@ struct StepView: View {
                             CircleToggle(symble: "speaker.wave.2",activated: audio)
                         }
                         else{
-                                CircleToggle(symble: "speaker.slash.fill",activated: audio)
+                            CircleToggle(symble: "speaker.slash.fill",activated: audio)
                         }
                     }
                 }
                 ToolbarItem(placement: .automatic){
-                    Button{
-                        microphone.toggle()
-                    }
-                    label:{
-                        if(microphone == true){
-                            CircleToggle(symble: "microphone.fill", activated: microphone)
-                        }
-                        else{
-                            CircleToggle(symble: "microphone.slash.fill",activated: microphone)
-                        }
-                    }
+                    MicrofoneToggle(stepCount: $stepCount)
+//                    Button{
+//                        microphone.toggle()
+//                    }
+//                    label:{
+//                        if(microphone == true){
+//                            MicrofoneToggle(symble: "microphone.fill", activated: microphone)
+//                        }
+//                        else{
+//                            MicrofoneToggle(symble: "microphone.slash.fill",activated: microphone)
+//                        }
+//                    }
+                    
                 }
             }
             .navigationBarTitleDisplayMode(.automatic)
