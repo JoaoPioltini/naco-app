@@ -1,92 +1,324 @@
 [
-  {
-    "id": 1,
-    "name": "Ovo mexido simples",
-    "time": "5 minutos",
-    "recipeImage": "suco de uva",
-    "security": [
-      {
-        "dificulty": 3,
-        "supervision": true
-      }
-    ],
-    "tool": [
-      "espatula",
-      "frigideira"
-    ],
-    "nutrients": [
-      "vitaminaA",
-      "ferro"
-    ],
-    "ingredients": [
-      {
-        "name": "ovos",
-        "quantity": "3",
-        "unit": "unidades",
-        "image": "suco de uva"
-      },
-      {
-        "name": "agua",
-        "quantity": "45",
-        "unit": "Ml",
-        "image": "suco de uva"
-      },
-      {
-        "name": "sal",
-        "quantity": "pitada",
-        "unit": "à gosto",
-        "image": "NULL"
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "desc": "Separe os ingredientes sobre a bancada",
-        "video": "NULL",
-        "textVoice": "NULL",
-        "voiceOver": "NULL",
-        "speech": "NULL"
-      },
-      {
-        "order": 2,
-        "desc": "Aqueça uma frigideira em fogo médio. Adicione a água e aguarde começar a borbulhar.",
-        "video": "NULL",
-        "textVoice": "NULL",
-        "voiceOver": "NULL",
-        "speech": "NULL"
-      },
-      {
-        "order": 3,
-        "desc": "Quebre o ovo dentro da frigideira e coloque sal, o quanto você achar necessário.",
-        "video": "NULL",
-        "textVoice": "NULL",
-        "voiceOver": "NULL",
-        "speech": "NULL"
-      },
-      {
-        "order": 4,
-        "desc": "Mexa sempre com uma espátula, para evitar que grude no fundo da frigideira.",
-        "video": "NULL",
-        "textVoice": "NULL",
-        "voiceOver": "NULL",
-        "speech": "NULL"
-      },
-      {
-        "order": 5,
-        "desc": "Continue mexendo até que os ovos estejam cozidos e soltinhos, desgrudando facilmente da frigideira.",
-        "video": "NULL",
-        "textVoice": "NULL",
-        "voiceOver": "NULL",
-        "speech": "NULL"
-      },
-      {
-        "order": 6,
-        "desc": "Coloque os ovos mexidos em um prato e sua receita está pronta!",
-        "video": "NULL",
-        "textVoice": "NULL",
-        "voiceOver": "NULL",
-        "speech": "NULL"
-      }
-    ]
-  }
+    {
+        "id": 1,
+        "name": "Ovo mexido simples",
+        "time": "5 minutos",
+        "recipeImage": "ovomexido",
+        "security": [
+            {
+                "dificulty": 3,
+                "supervision": true
+            }
+        ],
+        "tool": [
+            {
+                "name": "micro-ondas",
+                "image": "microwave"
+            },
+            {
+                "name": "frigideira",
+                "image": "frying.pan"
+            }
+        ],
+        "nutrients": [
+            "vitaminaA",
+            "ferro"
+        ],
+        "ingredients": [
+            {
+                "name": "ovos",
+                "quantity": "3",
+                "unit": "unidades",
+                "image": "drop.degreesign.fill"
+            },
+            {
+                "name": "agua",
+                "quantity": "45",
+                "unit": "Ml",
+                "image": "waterbottle"
+            },
+            {
+                "name": "sal",
+                "quantity": "pitada",
+                "unit": "à gosto",
+                "image": "cube.fill"
+            }
+        ],
+        "steps": [
+            {
+                "order": 1,
+                "desc": "Separe os ingredientes sobre a bancada",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 2,
+                "desc": "Aqueça uma frigideira em fogo médio. Adicione a água e aguarde começar a borbulhar.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 3,
+                "desc": "Quebre o ovo dentro da frigideira e coloque sal, o quanto você achar necessário.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 4,
+                "desc": "Mexa sempre com uma espátula, para evitar que grude no fundo da frigideira.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 5,
+                "desc": "Continue mexendo até que os ovos estejam cozidos e soltinhos, desgrudando facilmente da frigideira.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 6,
+                "desc": "Coloque os ovos mexidos em um prato e sua receita está pronta!",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            }
+        ]
+    },
+
+    {
+        "id": 2,
+        "name": "Pão com Requeijão e Orégano",
+        "time": "3 minutos",
+        "recipeImage": "paorequeijao",
+        "security": [
+            {
+                "dificulty": 1,
+                "supervision": false
+            }
+        ],
+        "tool": [
+            {
+                "name": "colher",
+                "image": "fork.knife"
+            },
+            {
+                "name": "prato",
+                "image": "circle.circle.fill"
+            }
+        ],
+        "nutrients": [
+            "Vitamina A",
+            "Vitamina B"
+        ],
+        "ingredients": [
+            {
+                "name": "Pao integral",
+                "quantity": "2",
+                "unit": "Fatias",
+                "image": "rectangle.ratio.4.to.3.fill"
+            },
+            {
+                "name": "Requeijão",
+                "quantity": "1",
+                "unit": "Colher",
+                "image": "NULrectangle.portrait.bottomhalf.filledL"
+            },
+            {
+                "name": "Oregano",
+                "quantity": "pitada",
+                "unit": "à gosto",
+                "image": "leaf.fill"
+            }
+        ],
+        "steps": [
+            {
+                "order": 1,
+                "desc": "Espalhe o requeijão sobre o pão com uma colher.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 2,
+                "desc": "Polvilhe orégano por cima e está pronto!",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            }
+        ]
+    },
+
+    {
+        "id": 3,
+        "name": "Batata Cozida no Micro-ondas",
+        "time": "8 Minutos",
+        "recipeImage": "batatacozida",
+        "security": [
+            {
+                "dificulty": 3,
+                "supervision": true
+            }
+        ],
+        "tool": [
+            {
+                "name": "micro-ondas",
+                "image": "microwave"
+            },
+            {
+                "name": "garfo",
+                "image": "fork.knife"
+            },
+            {
+                "name": "prato",
+                "image": "circle.circle.fill"
+            }
+        ],
+        "nutrients": [
+            "vitaminaA",
+            "ferro"
+        ],
+        "ingredients": [
+            {
+                "name": "Batata",
+                "quantity": "1",
+                "unit": "unidade",
+                "image": "oval.fill"
+            },
+            {
+                "name": "Azeite",
+                "quantity": "à gosto",
+                "unit": "Ml",
+                "image": "oilcan.fill"
+            },
+            {
+                "name": "sal",
+                "quantity": "pitada",
+                "unit": "à gosto",
+                "image": "NULL"
+            }
+        ],
+        "steps": [
+            {
+                "order": 1,
+                "desc": "Fure a batata com um garfo algumas vezes.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 2,
+                "desc": "Coloque-a no micro-ondas por 4 minutos, vire e aqueça por mais 4.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 3,
+                "desc": "Sirva com sal e um fio de azeite.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            }
+        ]
+    },
+
+    {
+        "id": 4,
+        "name": "Mingau de Aveia com Banana",
+        "time": "5 Minutos",
+        "recipeImage": "mingauaveia",
+        "security": [
+            {
+                "dificulty": 1,
+                "supervision": false
+            }
+        ],
+        "tool": [
+            {
+                "name": "colher",
+                "image": "fork.knife"
+            },
+            {
+                "name": "tigela",
+                "image": "circle.circle.fill"
+            },
+            {
+                "name": "micro-ondas",
+                "image": "microwave"
+            }
+        ],
+        "nutrients": [
+            "vitaminaA",
+            "ferro"
+        ],
+        "ingredients": [
+            {
+                "name": "aveia",
+                "quantity": "3",
+                "unit": "colheres",
+                "image": "soccerball"
+            },
+            {
+                "name": "leite",
+                "quantity": "200",
+                "unit": "ml",
+                "image": "takeoutbag.and.cup.and.straw.fill"
+            },
+            {
+                "name": "banana",
+                "quantity": "1",
+                "unit": "unidade",
+                "image": "inhaler.fill"
+            },
+            {
+                "name": "canela",
+                "quantity": "punhado",
+                "unit": "à gosto",
+                "image": "tree"
+            }
+        ],
+        "steps": [
+            {
+                "order": 1,
+                "desc": "Misture todos os ingredientes em uma tigela.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 2,
+                "desc": "Leve ao micro-ondas por 2 minutos.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 3,
+                "desc": "Mexa e, se quiser, aqueça por mais 30 segundos.",
+                "video": "NULL",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            }
+        ]
+    }
+
 ]
