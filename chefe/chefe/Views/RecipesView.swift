@@ -33,7 +33,7 @@ struct RecipesView: View {
                 LazyVGrid(columns: columns, spacing: 20){
                     ForEach(searchResults){ recipe in
                         NavigationLink(destination: SpecificationView(recipe: recipe).toolbar(.hidden, for: .tabBar)){
-                            GridComponent(name: recipe.recipeImage)
+                            GridComponent(recipe: recipe)
                                
                         }
                         

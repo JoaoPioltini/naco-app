@@ -46,7 +46,7 @@ struct StatsComponent: View {
                         .bold()
                     HStack{
                         let securityDificulty = recipe.security.compactMap{ $0.dificulty}
-                        if securityDificulty != []{
+                        if !securityDificulty.isEmpty{
                             //                        let quantity = securityDificulty[0]
                             ForEach(0..<5, id: \.self){ i in
                                 //                            let _ = print("\(i) < \(quantity)")
