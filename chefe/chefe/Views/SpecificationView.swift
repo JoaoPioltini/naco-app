@@ -34,8 +34,6 @@ struct SpecificationView: View {
                         .padding(.top)
                     ToolComponents(recipe: $recipe)
                 }
-                
-               
                     
                 }
                 .fullScreenCover(isPresented: $isPresented){
