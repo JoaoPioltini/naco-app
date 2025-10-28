@@ -1,97 +1,97 @@
-//
-//  CircleToggle.swift
-//  chefe
-//
-//  Created by Luigj Gu on 22/10/25.
-//
-
 import SwiftUI
 import Combine
 
 struct MicrofoneToggle: View {
-    private enum Constans {
-        static let recognizeButtonSide: CGFloat = 100
-    }
-    @ObservedObject private var speechAnalyzer = SpeechAnalyzer()
-    @State var microphone: Bool = false
+    @StateObject private var speechAnalyzer = SpeechAnalyzer()
+    @State private var microphone: Bool = false
+    @State private var processedNextCount: Int = 0
     @Binding var stepCount: Int
-    let timer = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
+    
+    let timer = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
+
     var body: some View {
-        VStack{
-            //            Text(speechAnalyzer.recognizedText ?? "Tap to begin")
-            //                .padding()
-            
-            Button{
+        VStack {
+            Button {
                 microphone.toggle()
-                if(microphone == true){
-                    toggleSpeechRecognition()
+                if microphone == true {
+                    speechAnalyzer.start()
+                    print("microfone ligado")
+                } else {
+                    speechAnalyzer.stop()
+                    print("microfone desligado")
                 }
-            }
-            label:{
-                if(microphone == true){
-                    ZStack{
+            } label: {
+                if microphone {
+                    ZStack {
                         Circle()
                             .foregroundStyle(.green)
-                            .ignoresSafeArea(.all)
                             .frame(width: 35, height: 35)
+
                         Image(systemName: "microphone.fill")
                             .foregroundStyle(.white)
                     }
-                }
-                else{
-                    ZStack{
+                } else {
+                    ZStack {
                         Circle()
                             .stroke(Color(.green), lineWidth: 1)
-                            .foregroundStyle(.white)
-                            .ignoresSafeArea(.all)
                             .frame(width: 35, height: 35)
-                        
+
                         Image(systemName: "microphone.slash")
                             .foregroundStyle(.green)
                     }
                 }
             }
         }
-        .onReceive(timer){ _ in
-            if microphone && speechAnalyzer.isProcessing{
+        .onReceive(timer) { _ in
+            print(
+                "mic:", microphone,
+                "processing:", speechAnalyzer.isProcessing,
+                "recognizedText:", speechAnalyzer.recognizedText ?? "nil"
+            )
+
+            if microphone && speechAnalyzer.isProcessing {
                 NextStep()
             }
-            
-        }
-        
-        
-        .onChange(of: stepCount){ i in
-            Task{
-                await NextStep()
-            }
-            
         }
     }
-    
-    var wordsNext: [String] = ["Próximo", "Próxima"]
-    private func NextStep()  {
-        guard let speech = speechAnalyzer.recognizedText else{
+
+    private func NextStep() {
+        guard let speechNormal = speechAnalyzer.recognizedText,
+              speechNormal.isEmpty == false else {
             return
         }
-        let speechDetector = wordsNext.contains{ word in
-            speech.lowercased().contains(word)
-        }
-        if speechDetector{
-            stepCount+=1
+
+        let speech = speechNormal
+            .lowercased()
+            .replacingOccurrences(of: ",", with: " ")
+            .replacingOccurrences(of: ".", with: " ")
+            .replacingOccurrences(of: "?", with: " ")
+            .replacingOccurrences(of: "!", with: " ")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        let tokens = speech
+            .split(separator: " ")
+            .map { String($0) }
+
+        let keys = ["proximo", "próximo", "proxima", "próxima"]
+
+        let totalKeys =
+        tokens.filter { token in
+            keys.contains(token)
+        }.count
+
+        let new = totalKeys - processedNextCount
+
+        if new > 0 {
+            stepCount += 1
+            processedNextCount = totalKeys
+
+            print("stepCount agora é \(stepCount)")
         }
     }
 }
 
-private extension MicrofoneToggle {
-    func toggleSpeechRecognition() {
-        if speechAnalyzer.isProcessing {
-            speechAnalyzer.stop()
-        } else {
-            speechAnalyzer.start()
-        }
-    }
-}
-
+// Preview
 #Preview {
-    MicrofoneToggle(microphone: false, stepCount: .constant(1))
+    MicrofoneToggle(stepCount: .constant(1))
 }
