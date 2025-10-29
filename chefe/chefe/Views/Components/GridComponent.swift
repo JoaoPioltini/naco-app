@@ -23,7 +23,6 @@ struct GridComponent: View {
                     UnevenRoundedRectangle(bottomLeadingRadius: 29)
                         .frame(width: 48, height: 48)
                         .foregroundStyle(.white)
-                        .border(.red)
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(.green)
                         .font(.largeTitle)
@@ -36,7 +35,6 @@ struct GridComponent: View {
                 ZStack{
                     UnevenRoundedRectangle(topTrailingRadius: 20)
                         .frame(width: 100, height: 28)
-                        .border(.red)
                         .foregroundStyle(.white)
                         .padding(.trailing, 60)
                     let securityDificulty = recipe.security.compactMap{ $0.dificulty}

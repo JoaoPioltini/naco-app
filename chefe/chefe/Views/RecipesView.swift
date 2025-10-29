@@ -34,7 +34,6 @@ struct RecipesView: View {
                     ForEach(searchResults){ recipe in
                         NavigationLink(destination: SpecificationView(recipe: recipe).toolbar(.hidden, for: .tabBar)){
                             GridComponent(recipe: recipe)
-                               
                         }
                         
                     }

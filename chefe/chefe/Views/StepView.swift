@@ -7,6 +7,8 @@
 
 import Foundation
 import SwiftUI
+import AVFoundation
+
 
 struct StepView: View {
     @Binding var recipe: Recipe
@@ -14,8 +16,6 @@ struct StepView: View {
     @State var stepCount = 0
     @State var alert: Bool = false
     @State var audio: Bool = true
-//    var activated: Bool
-    
     
     var body: some View {
         NavigationStack{
@@ -41,6 +41,7 @@ struct StepView: View {
                 }
                 HStack{
                     Button{
+                        
                         if(stepCount > 0){
                             stepCount -= 1
                         }
@@ -55,6 +56,7 @@ struct StepView: View {
                     }
                     Button{
                         
+                        playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
                     }
                     label: {
                         ZStack{
@@ -114,31 +116,31 @@ struct StepView: View {
                     }
                 }
                 ToolbarItem(placement: .automatic){
-                    MicrofoneToggle(stepCount: $stepCount)
-//                    Button{
-//                        microphone.toggle()
-//                    }
-//                    label:{
-//                        if(microphone == true){
-//                            MicrofoneToggle(symble: "microphone.fill", activated: microphone)
-//                        }
-//                        else{
-//                            MicrofoneToggle(symble: "microphone.slash.fill",activated: microphone)
-//                        }
-//                    }
+                    MicrofoneToggle(stepCount: $stepCount, recipe: $recipe)
                     
                 }
             }
             .navigationBarTitleDisplayMode(.automatic)
             .navigationTitle("\(recipe.name)")
         }
+        .onChange(of: stepCount){ _ in
+            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            
+        }
+        
     }
 }
 
+
+
+
+
+
+
 #Preview {
-    let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
-    let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
+    @Previewable let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
+    @Previewable let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                         Tool(name: "microondas", image: "microwave")]
-    let step: [Steps] = [Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: "")]
+    @Previewable let step: [Steps] = [Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: "")]
     StepView(recipe: .constant(Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: step)))
 }
