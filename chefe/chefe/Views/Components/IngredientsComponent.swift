@@ -32,7 +32,7 @@ struct IngredientsComponents: View {
                 
                 Rectangle()
                     .frame(width: 361, height: 1)
-                    .foregroundStyle(.clear)
+//                    .foregroundStyle(.clear)
                 
             }
             
