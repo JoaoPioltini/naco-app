@@ -13,27 +13,25 @@ struct SpecificationView: View {
     @State var recipe: Recipe
     @State var isPresented: Bool = false
     var body: some View {
+        ZStack{
+            VStack{
+                Image(recipe.recipeImage)
+                    .resizable()
+                    .frame(maxWidth: .infinity, maxHeight: 250)
+                Spacer()
+                
+            }
             ScrollView{
-                VStack{
-                    Image(recipe.recipeImage)
-                        .resizable()
-                        .frame(maxWidth: .infinity, maxHeight: 250)
-                    
-                }
-                ZStack(alignment: .top){
-                    Image("Background")
-                        .opacity(0.4)
-                        .ignoresSafeArea(.all)
                     VStack{
-                        
                         Text(recipe.name)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.leading)
                             .font(.largeTitle)
                             .bold()
                             .foregroundStyle(.mainGreen)
+                            .padding(.top)
                         Rectangle()
-                            .frame(height: 4)
+                            .frame(height: 8)
                             .foregroundStyle(.mainGreen)
                         
                         StatsComponent(recipe: $recipe)
@@ -44,12 +42,18 @@ struct SpecificationView: View {
                             ToolComponents(recipe: $recipe)
                         }
                         
-                    }}
-            .fullScreenCover(isPresented: $isPresented){
-                StepView(recipe: $recipe)
-            }
+                    }
+                    .background{
+                        Color.white
+                    }
+                    .padding(.vertical, 250)
+                }
+//            .scrollBounceBehavior(.basedOnSize, axes: .vertical)
+           
+                .fullScreenCover(isPresented: $isPresented){
+                    StepView(recipe: $recipe)
+                }
         }
-         
         .ignoresSafeArea(.all)
         Button{
             isPresented.toggle()
@@ -78,5 +82,19 @@ struct SpecificationView: View {
     
 }
 
+
+
+
+
+//
+//#Preview {
+//    DoubleSidedBackgroundScrollView(topColor: .blue, bottomColor: .red) {
+//        VStack {
+//
+//          
+//        }
+//        
+//    }
+//}
 
 
