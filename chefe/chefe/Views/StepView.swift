@@ -7,6 +7,8 @@
 
 import Foundation
 import SwiftUI
+import AVFoundation
+
 
 struct StepView: View {
     @Binding var recipe: Recipe
@@ -14,12 +16,11 @@ struct StepView: View {
     @State var stepCount = 0
     @State var alert: Bool = false
     @State var audio: Bool = true
-    @State var microphone: Bool = true
     
     var body: some View {
         NavigationStack{
-            //ScrollView{
             VStack{
+                let _ = print(stepCount)
                 RoundedRectangle(cornerRadius: 0)
                     .frame(height: 8)
                 Image(recipe.steps[0].video)
@@ -40,6 +41,7 @@ struct StepView: View {
                 }
                 HStack{
                     Button{
+                        
                         if(stepCount > 0){
                             stepCount -= 1
                         }
@@ -54,6 +56,7 @@ struct StepView: View {
                     }
                     Button{
                         
+                        playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
                     }
                     label: {
                         ZStack{
@@ -108,34 +111,36 @@ struct StepView: View {
                             CircleToggle(symble: "speaker.wave.2",activated: audio)
                         }
                         else{
-                                CircleToggle(symble: "speaker.slash.fill",activated: audio)
+                            CircleToggle(symble: "speaker.slash.fill",activated: audio)
                         }
                     }
                 }
                 ToolbarItem(placement: .automatic){
-                    Button{
-                        microphone.toggle()
-                    }
-                    label:{
-                        if(microphone == true){
-                            CircleToggle(symble: "microphone.fill", activated: microphone)
-                        }
-                        else{
-                            CircleToggle(symble: "microphone.slash.fill",activated: microphone)
-                        }
-                    }
+                    MicrofoneToggle(stepCount: $stepCount, recipe: $recipe)
+                    
                 }
             }
             .navigationBarTitleDisplayMode(.automatic)
             .navigationTitle("\(recipe.name)")
         }
+        .onChange(of: stepCount){ _ in
+            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            
+        }
+        
     }
 }
 
+
+
+
+
+
+
 #Preview {
-    let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
-    let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
+    @Previewable let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
+    @Previewable let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                         Tool(name: "microondas", image: "microwave")]
-    let step: [Steps] = [Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: "")]
+    @Previewable let step: [Steps] = [Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 1, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: "")]
     StepView(recipe: .constant(Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: step)))
 }
