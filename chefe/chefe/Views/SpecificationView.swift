@@ -6,50 +6,55 @@
 //
 
 import SwiftUI
-
+//
 struct SpecificationView: View {
     //    @StateObject var vm = ViewModel()
     var img: String = "suco de uva"
     @State var recipe: Recipe
     @State var isPresented: Bool = false
     var body: some View {
-        ScrollView{
-            VStack{
-                Image(recipe.recipeImage)
-                    .resizable()
-                    .frame(maxWidth: .infinity, maxHeight: 250)
-                    
-                    
-                
-                Text(recipe.name)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.leading)
-                    .font(.largeTitle)
-                
-                Rectangle()
-                    .frame(height: 4)
-                    .foregroundStyle(.mainGreen)
-                
-                StatsComponent(recipe: $recipe)
-                    .padding(.top)
-                VStack(spacing: 13){
-                    IngredientsComponents(recipe: $recipe)
-                        .padding(.top)
-                    ToolComponents(recipe: $recipe)
-                }
+            ScrollView{
+                VStack{
+                    Image(recipe.recipeImage)
+                        .resizable()
+                        .frame(maxWidth: .infinity, maxHeight: 250)
                     
                 }
-                .fullScreenCover(isPresented: $isPresented){
-                    StepView(recipe: $recipe)
-                }
-    
+                ZStack(alignment: .top){
+                    Image("Background")
+                        .opacity(0.4)
+                        .ignoresSafeArea(.all)
+                    VStack{
+                        
+                        Text(recipe.name)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.leading)
+                            .font(.largeTitle)
+                            .bold()
+                            .foregroundStyle(.mainGreen)
+                        Rectangle()
+                            .frame(height: 4)
+                            .foregroundStyle(.mainGreen)
+                        
+                        StatsComponent(recipe: $recipe)
+                            .padding(.top)
+                        VStack(spacing: 13){
+                            IngredientsComponents(recipe: $recipe)
+                                .padding(.top)
+                            ToolComponents(recipe: $recipe)
+                        }
+                        
+                    }}
+            .fullScreenCover(isPresented: $isPresented){
+                StepView(recipe: $recipe)
             }
-        .ignoresSafeArea()
+        }
+         
+        .ignoresSafeArea(.all)
         Button{
             isPresented.toggle()
             
         }
-      
         label: {
             
             ZStack{
@@ -61,8 +66,6 @@ struct SpecificationView: View {
                     .font(.title2)
             }
         }
-        
-      
     }
     
 }
@@ -74,3 +77,6 @@ struct SpecificationView: View {
     SpecificationView(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []))
     
 }
+
+
+

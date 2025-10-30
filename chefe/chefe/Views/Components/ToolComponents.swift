@@ -13,10 +13,9 @@ struct ToolComponents: View {
         VStack {
             Text("Utensílios:")
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal)
                 .padding(.top, 8)
-           
                 .foregroundStyle(.mainGreen)
+           
             
             DottedLine()
                 .stroke(style: StrokeStyle(lineWidth: 1, dash: [5]))
@@ -34,13 +33,13 @@ struct ToolComponents: View {
                             .foregroundStyle(.mainGreen)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.leading, 17)
+                    .padding(.leading, -3)
                     
                     
                     Rectangle()
                         .frame(width: 361, height: 1)
-                        .foregroundStyle(.clear)
-   
+//                        .foregroundStyle(.clear)
+//   
                 }
             
         }

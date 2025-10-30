@@ -32,10 +32,9 @@ struct RecipesView: View {
             ScrollView{
                 LazyVGrid(columns: columns, spacing: 20){
                     ForEach(searchResults){ recipe in
-                        NavigationLink(destination: SpecificationView(recipe: recipe).toolbar(.hidden, for: .tabBar)){
-                            GridComponent(recipe: recipe)
-                        }
-                        
+                            NavigationLink(destination: SpecificationView(recipe: recipe).toolbar(.hidden, for: .tabBar)){
+                                GridComponent(recipe: recipe)
+                            }
                     }
                 }
                 .padding(.horizontal)
