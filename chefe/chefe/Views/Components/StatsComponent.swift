@@ -15,7 +15,7 @@ struct StatsComponent: View {
         HStack(spacing: 20){
             ZStack{
                 RoundedRectangle(cornerRadius: 15)
-                    .foregroundStyle(Color.green)
+                    .foregroundStyle(.mainGreen)
                     .frame(width: 172, height: 104)
                 VStack(spacing: 20){
                     Text("Tempo de preparo")
@@ -24,7 +24,7 @@ struct StatsComponent: View {
                         .bold()
                     
                     HStack{
-                        Image(systemName: "clock")
+                        Image(systemName: "stopwatch")
                             .foregroundStyle(Color.white)
                             .font(.title3)
                             .bold()
@@ -37,7 +37,7 @@ struct StatsComponent: View {
             }
             ZStack{
                 RoundedRectangle(cornerRadius: 15)
-                    .foregroundStyle(Color.green)
+                    .foregroundStyle(.mainGreen)
                     .frame(width: 172, height: 104)
                 VStack(spacing: 20){
                     Text("Dificuldade:")

@@ -5,8 +5,9 @@ import Combine
 struct MicrofoneToggle: View {
     @StateObject private var speechAnalyzer = SpeechAnalyzer()
     @State private var microphone: Bool = false
-    @State private var nextCount: Int = 0
-    @State private var previousCount: Int = 0
+    @State private var nextCount: Int = 1
+    @State private var previousCount: Int = 1
+    @State private var keepCount: Int = 1
     @Binding var stepCount: Int
     @State private var lastFinalState = false
     @Binding var recipe: Recipe
@@ -33,7 +34,7 @@ struct MicrofoneToggle: View {
                 if microphone {
                     ZStack {
                         Circle()
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.mainGreen)
                             .frame(width: 35, height: 35)
                         
                         Image(systemName: "microphone.fill")
@@ -42,11 +43,11 @@ struct MicrofoneToggle: View {
                 } else {
                     ZStack {
                         Circle()
-                            .stroke(Color(.green), lineWidth: 1)
+                            .stroke(Color(.mainGreen), lineWidth: 1)
                             .frame(width: 35, height: 35)
                         
                         Image(systemName: "microphone.slash")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.mainGreen)
                     }
                 }
             }
@@ -100,9 +101,16 @@ struct MicrofoneToggle: View {
             "volta", "voltar", "anterior",
             "antes", "atras", "retorna", "retornar"
         ]
+        
+        let keepKeywords = [
+            "repete", "mantem", "novamente",
+            "refaz", "refazer", "replay"
+        ]
 
         let totalNextMatches = tokens.filter { nextKeywords.contains($0) }.count
         let totalPrevMatches = tokens.filter { prevKeywords.contains($0) }.count
+        let totalKeepMatches = tokens.filter { keepKeywords.contains($0) }.count
+
 
         print("next=\(totalNextMatches) prev=\(totalPrevMatches)")
         print("counters: nextCount=\(nextCount) previousCount=\(previousCount) stepCount=\(stepCount)")
@@ -124,6 +132,13 @@ struct MicrofoneToggle: View {
             previousCount = totalPrevMatches
             print("stepCount agora é \(stepCount)")
         }
+        
+        let keep = totalKeepMatches - keepCount
+        if keep>0{
+            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+        }
+        
+        
         tokens = [""]
     }
     

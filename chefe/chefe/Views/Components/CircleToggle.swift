@@ -14,7 +14,7 @@ struct CircleToggle: View {
         if(activated == true){
             ZStack{
                 Circle()
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.mainGreen)
                     .ignoresSafeArea(.all)
                     .frame(width: 35, height: 35)
                 Image(systemName: symble)
@@ -24,13 +24,13 @@ struct CircleToggle: View {
         else{
             ZStack{
                 Circle()
-                    .stroke(Color(.green), lineWidth: 1)
-                    .foregroundStyle(.white)
+                    .stroke(Color(.mainGreen), lineWidth: 1)
+                    .foregroundStyle(.offWhite)
                     .ignoresSafeArea(.all)
                     .frame(width: 35, height: 35)
                     
                 Image(systemName: symble)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.mainGreen)
             }
 
         }
