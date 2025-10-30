@@ -13,7 +13,7 @@ import AVFoundation
 struct StepView: View {
     @Binding var recipe: Recipe
     @Environment(\.dismiss) var dismiss
-    @State var stepCount = 0
+    @State var stepCount = 1
     @State var alert: Bool = false
     @State var audio: Bool = true
     
@@ -31,7 +31,7 @@ struct StepView: View {
                     .progressViewStyle(GaugeProgressStyle())
                 ZStack{
                     RoundedRectangle(cornerRadius: 15)
-                        .stroke(Color(.green), lineWidth: 1)
+                        .stroke(Color(.mainGreen), lineWidth: 1)
                         .foregroundStyle(.clear)
                         .frame(width: 360, height: 150)
                     Text("\(recipe.steps[0].desc)")
@@ -89,7 +89,7 @@ struct StepView: View {
                 Button("Desistir") {
                     alert.toggle()
                 }
-                .buttonStyle(.glassProminent)
+//                .buttonStyle(.glassProminent)
                 .alert("Gostaria de desistir da receita?", isPresented: $alert) {
                     Button("desistir realmente", role: .destructive) {
                         dismiss()
@@ -126,6 +126,9 @@ struct StepView: View {
         .onChange(of: stepCount){ _ in
             playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
             
+        }
+        .onAppear(){
+            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
         }
         
     }

@@ -24,7 +24,7 @@ struct GridComponent: View {
                         .frame(width: 48, height: 48)
                         .foregroundStyle(.white)
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.green)
+                        .foregroundStyle(.mainGreen)
                         .font(.largeTitle)
                         .padding(.leading, 8)
                         .padding(.bottom, 12)

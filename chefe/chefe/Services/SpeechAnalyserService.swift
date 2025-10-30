@@ -19,7 +19,7 @@ final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelega
     func start() {
         audioSession = AVAudioSession.sharedInstance()
         do {
-            try audioSession?.setCategory(.record, mode: .measurement, options: .duckOthers)
+            try audioSession?.setCategory(.playAndRecord, mode: .default, options: .defaultToSpeaker)
             try audioSession?.setActive(true, options: .notifyOthersOnDeactivation)
         } catch {
             print("Couldn't configure the audio session properly")
@@ -75,15 +75,14 @@ final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelega
             print("Couldn't start audio engine!")
             stop()
         }
-        
-        
-        
-       
     }
     
     func clearRecognizedText() {
         recognizedText = nil
         isFinalChunk = false
+        
+        
+        
     }
     func stop() {
         recognitionTask?.cancel()

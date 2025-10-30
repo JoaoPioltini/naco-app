@@ -11,23 +11,27 @@ struct ToolComponents: View {
     @Binding var recipe: Recipe
     var body: some View {
         VStack {
-            Text("Utensílios")
+            Text("Utensílios:")
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
                 .padding(.top, 8)
            
-                .foregroundStyle(Color.black)
+                .foregroundStyle(.mainGreen)
             
             DottedLine()
                 .stroke(style: StrokeStyle(lineWidth: 1, dash: [5]))
                 .frame(width: 361, height: 1)
+                .foregroundStyle(.mainGreen)
+            
       
                 ForEach(Array(recipe.tool.enumerated()), id: \.offset){ index,  tool in
                     HStack(spacing: 27){
                         Image(systemName: tool.image)
                             .font(.largeTitle)
+                            .foregroundStyle(.mainGreen)
                         Text(tool.name)
                             .font(.largeTitle)
+                            .foregroundStyle(.mainGreen)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.leading, 17)
@@ -35,6 +39,7 @@ struct ToolComponents: View {
                     
                     Rectangle()
                         .frame(width: 361, height: 1)
+                        .foregroundStyle(.clear)
    
                 }
             

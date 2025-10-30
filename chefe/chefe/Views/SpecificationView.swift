@@ -18,14 +18,17 @@ struct SpecificationView: View {
                 Image(recipe.recipeImage)
                     .resizable()
                     .frame(maxWidth: .infinity, maxHeight: 250)
+                    
+                    
                 
                 Text(recipe.name)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.leading)
                     .font(.largeTitle)
+                
                 Rectangle()
                     .frame(height: 4)
-                    .foregroundStyle(Color.green)
+                    .foregroundStyle(.mainGreen)
                 
                 StatsComponent(recipe: $recipe)
                     .padding(.top)
@@ -39,35 +42,33 @@ struct SpecificationView: View {
                 .fullScreenCover(isPresented: $isPresented){
                     StepView(recipe: $recipe)
                 }
-                
-                .padding(.top)
     
             }
+        .ignoresSafeArea()
         Button{
             isPresented.toggle()
             
         }
-        
+      
         label: {
             
             ZStack{
                 RoundedRectangle(cornerRadius: 30)
                     .frame(width: 352, height: 50)
-                    .foregroundStyle(Color.green)
+                    .foregroundStyle(.mainGreen)
                 Text("Começar a preparar")
                     .foregroundStyle(Color.white)
                     .font(.title2)
             }
-            
         }
-        .ignoresSafeArea(.all)
         
-       
+      
     }
+    
 }
 
 #Preview {
-    let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
+    let ingredients: [Ingredients] = [Ingredients(name: "Cenoura", quantity: "1", unit: "1", image: "carrot")]
     let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                         Tool(name: "microondas", image: "microwave")]
     SpecificationView(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []))

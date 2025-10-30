@@ -5,30 +5,34 @@ struct IngredientsComponents: View {
     @Binding var recipe: Recipe
     var body: some View {
         VStack {
-            Text("Ingredientes")
+            Text("Ingredientes:")
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal)
                 .padding(.top, 8)
-                .foregroundStyle(Color.black)
+                .foregroundStyle(.mainGreen)
             
             DottedLine()
                 .stroke(style: StrokeStyle(lineWidth: 1, dash: [5]))
                 .frame(width: 361, height: 1)
+                .foregroundStyle(.mainGreen)
             
             
             ForEach(Array(recipe.ingredients.enumerated()), id: \.offset){ index,  ingredient in
                 HStack(spacing: 27){
                     Image(systemName: ingredient.image)
                         .font(.largeTitle)
+                        .foregroundStyle(.mainGreen)
                     Text(ingredient.name)
                         .font(.largeTitle)
+                        .foregroundStyle(.mainGreen)
+                        
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading, 17)
+                .padding(.leading, -3)
                 
                 
                 Rectangle()
                     .frame(width: 361, height: 1)
+                    .foregroundStyle(.clear)
                 
             }
             
