@@ -103,4 +103,6 @@ final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelega
         
         print("isProcessing = false")
     }
+    
+    
 }

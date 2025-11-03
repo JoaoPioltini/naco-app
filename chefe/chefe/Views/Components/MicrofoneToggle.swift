@@ -4,7 +4,7 @@ import Combine
 
 struct MicrofoneToggle: View {
     @StateObject private var speechAnalyzer = SpeechAnalyzer()
-    @State private var microphone: Bool = false
+    @Binding var microphone: Bool
     @State private var nextCount: Int = 1
     @State private var previousCount: Int = 1
     @State private var keepCount: Int = 1
@@ -32,23 +32,12 @@ struct MicrofoneToggle: View {
                 
             } label: {
                 if microphone {
-                    ZStack {
-                        Circle()
-                            .foregroundStyle(.mainGreen)
-                            .frame(width: 35, height: 35)
-                        
-                        Image(systemName: "microphone.fill")
-                            .foregroundStyle(.white)
-                    }
+                    Image(systemName: "microphone.fill")
+                    Text("Controle por voz")
+                    
                 } else {
-                    ZStack {
-                        Circle()
-                            .stroke(Color(.mainGreen), lineWidth: 1)
-                            .frame(width: 35, height: 35)
-                        
-                        Image(systemName: "microphone.slash")
-                            .foregroundStyle(.mainGreen)
-                    }
+                    Image(systemName: "microphone.slash.fill")
+                    Text("Controle por voz")
                 }
             }
         }
@@ -58,6 +47,7 @@ struct MicrofoneToggle: View {
                speechAnalyzer.isProcessing &&
                currentText.isEmpty == false  {
                 nextStep()
+                
                 speechAnalyzer.clearRecognizedText()
             }
         }
@@ -143,3 +133,4 @@ struct MicrofoneToggle: View {
     }
     
 }
+
