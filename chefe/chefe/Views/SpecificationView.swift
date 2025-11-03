@@ -13,6 +13,7 @@ struct SpecificationView: View {
     @State var recipe: Recipe
     @State var isPresented: Bool = false
     var body: some View {
+        
         ZStack{
             VStack{
                 Image(recipe.recipeImage)
@@ -48,6 +49,8 @@ struct SpecificationView: View {
                     }
                     .padding(.vertical, 250)
                 }
+            .ignoresSafeArea(.all)
+           
 //            .scrollBounceBehavior(.basedOnSize, axes: .vertical)
            
                 .fullScreenCover(isPresented: $isPresented){
