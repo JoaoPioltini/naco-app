@@ -45,7 +45,7 @@ struct StepView: View {
                             .foregroundStyle(.mainGreen)
                         Spacer()
                         Menu("",systemImage: "ellipsis"){
-                            MicrofoneToggle(microphone: $microphone, stepCount: $stepCount, recipe: $recipe)
+                            MicrofoneToggle(stepCount: $stepCount, recipe: $recipe)
                             
                             Button(){
                                 audio.toggle()

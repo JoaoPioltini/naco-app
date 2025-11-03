@@ -3,8 +3,8 @@ import Foundation
 import Combine
 
 struct MicrofoneToggle: View {
-    @StateObject private var speechAnalyzer = SpeechAnalyzer()
-    @Binding var microphone: Bool
+    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
+    
     @State private var nextCount: Int = 1
     @State private var previousCount: Int = 1
     @State private var keepCount: Int = 1
@@ -16,36 +16,26 @@ struct MicrofoneToggle: View {
     var body: some View {
         VStack {
             Button {
-                microphone.toggle()
-                    if microphone {
-                        speechAnalyzer.start()
-                        nextCount = 0
-                        previousCount = 0
-                        lastFinalState = false
-                        speechAnalyzer.clearRecognizedText()
-                        
-                        print("microfone ligado")
-                    } else {
-                        speechAnalyzer.stop()
-                        print("microfone desligado")
-                    }
+                if speechAnalyzer.isOn {
+                    speechAnalyzer.stop()
+                    print("microfone desligado")
+                } else {
+                    speechAnalyzer.start()
+                    nextCount = 0
+                    previousCount = 0
+                    lastFinalState = false
+                    speechAnalyzer.clearRecognizedText()
+                }
                 
             } label: {
-                if microphone {
-                    Image(systemName: "microphone.fill")
-                    Text("Controle por voz")
-                    
-                } else {
-                    Image(systemName: "microphone.slash.fill")
-                    Text("Controle por voz")
-                }
+                Image(systemName: speechAnalyzer.isOn ? "microphone.fill": "microphone.slash.fill" )
             }
         }
         .onReceive(timer) { _ in
             let currentText = speechAnalyzer.recognizedText ?? ""
-            if microphone &&
-               speechAnalyzer.isProcessing &&
-               currentText.isEmpty == false  {
+            if speechAnalyzer.isOn &&
+                speechAnalyzer.isProcessing &&
+                currentText.isEmpty == false  {
                 nextStep()
                 
                 speechAnalyzer.clearRecognizedText()
@@ -75,18 +65,18 @@ struct MicrofoneToggle: View {
             .replacingOccurrences(of: "í", with: "i")
             .replacingOccurrences(of: "ó", with: "o")
             .trimmingCharacters(in: .whitespacesAndNewlines)
-
+        
         var tokens = cleaned
             .split(separator: " ")
             .map { String($0) }
-
+        
         print("nextStep: tokens =", tokens)
-
+        
         let nextKeywords = [
             "proximo", "proxima", "seguinte",
             "pula", "depois", "frente", "pronto"
         ]
-
+        
         let prevKeywords = [
             "volta", "voltar", "anterior",
             "antes", "atras", "retorna", "retornar"
@@ -96,15 +86,15 @@ struct MicrofoneToggle: View {
             "repete", "mantem", "novamente",
             "refaz", "refazer", "replay"
         ]
-
+        
         let totalNextMatches = tokens.filter { nextKeywords.contains($0) }.count
         let totalPrevMatches = tokens.filter { prevKeywords.contains($0) }.count
         let totalKeepMatches = tokens.filter { keepKeywords.contains($0) }.count
-
-
+        
+        
         print("next=\(totalNextMatches) prev=\(totalPrevMatches)")
         print("counters: nextCount=\(nextCount) previousCount=\(previousCount) stepCount=\(stepCount)")
-
+        
         let next = totalNextMatches - nextCount
         let securityDificulty = recipe.security.compactMap{ $0.dificulty}
         
@@ -113,7 +103,7 @@ struct MicrofoneToggle: View {
             nextCount = totalNextMatches
             print("stepCount agora é \(stepCount)")
         }
-
+        
         let prev = totalPrevMatches - previousCount
         if prev > 0 {
             if stepCount > 0 {

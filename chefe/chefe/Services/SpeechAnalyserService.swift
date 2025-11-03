@@ -2,7 +2,10 @@ import SwiftUI
 import Combine
 import Speech
 
+
 final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
+    static let shared = SpeechAnalyzer()
+    
     private let audioEngine = AVAudioEngine()
     private var inputNode: AVAudioInputNode?
     private var speechRecognizer: SFSpeechRecognizer?
@@ -10,14 +13,19 @@ final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelega
     private var recognitionTask: SFSpeechRecognitionTask?
     private var audioSession: AVAudioSession?
     
+    
     @Published var recognizedText: String?
     @Published var isProcessing: Bool = false
     @Published var isFinalChunk: Bool = false
+    @Published var isOn: Bool = false
     
 //    let timer = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
-
+    private override init(){}
     func start() {
         audioSession = AVAudioSession.sharedInstance()
+        
+        
+        
         do {
             try audioSession?.setCategory(.playAndRecord, mode: .default, options: .defaultToSpeaker)
             try audioSession?.setActive(true, options: .notifyOthersOnDeactivation)
@@ -70,6 +78,7 @@ final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelega
         do {
             try audioEngine.start()
             isProcessing = true
+            isOn = true
             print("isProcessing = true")
         } catch {
             print("Couldn't start audio engine!")
@@ -94,12 +103,14 @@ final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelega
         inputNode = nil
         
         isProcessing = false
+        isOn = false
         recognizedText = nil
         isFinalChunk = false
         
         recognitionRequest = nil
         recognitionTask = nil
         speechRecognizer = nil
+        
         
         print("isProcessing = false")
     }
