@@ -113,11 +113,11 @@ struct RecipesView: View {
         }
         .onReceive(speechAnalyzer.deltaText){ delta in
             if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                nextStep(delta: delta)
+                voiceCommands(delta: delta)
             }
         }
     }
-    private func nextStep(delta: String) {
+    private func voiceCommands(delta: String) {
         
         let normDelta = speechAnalyzer.normalize(delta)
         guard normDelta.isEmpty == false else { return }

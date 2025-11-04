@@ -76,13 +76,13 @@ struct SpecificationView: View {
         }
         .onReceive(speechAnalyzer.deltaText){ delta in
             if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                goBack(delta: delta)
+                voiceCommands(delta: delta)
             }
             
         }
     }
     
-    func goBack(delta: String){
+    func voiceCommands(delta: String){
         let tokens = delta
             .split(separator: " ")
             .map { String($0) }

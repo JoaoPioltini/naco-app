@@ -203,12 +203,12 @@ struct StepView: View {
         }
         .onReceive(speechAnalyzer.deltaText){ delta in
             if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                nextStep(delta: delta)
+                voiceCommands(delta: delta)
             }
             
         }
     }
-    private func nextStep(delta: String){
+    private func voiceCommands(delta: String){
         var tokens = delta
             .split(separator: " ")
             .map { String($0) }
@@ -252,10 +252,6 @@ struct StepView: View {
         if tokens.contains("sair"){
             dismiss()
         }
-        
-        
-        
-        
     }
 }
 
