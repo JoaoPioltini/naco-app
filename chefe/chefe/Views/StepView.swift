@@ -11,22 +11,24 @@ import AVFoundation
 
 
 struct StepView: View {
+    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
     @Binding var recipe: Recipe
     @Environment(\.dismiss) var dismiss
-    @State var stepCount = 0
+    @State var stepCount = 1
     @State var alert: Bool = false
     @State var audio: Bool = false
     @State var microphone: Bool = false
     @State var left: Bool = true
     @State var right: Bool = false
+    @State var endRecipe: Bool = false
     var body: some View {
-        
         NavigationStack{
             ZStack{
                 Image("Background")
+                    .resizable()
                     .opacity(0.8)
                     .ignoresSafeArea(.all)
-                  
+  
                 VStack{
                     HStack(spacing: .zero){
                         Button{
@@ -37,7 +39,6 @@ struct StepView: View {
                                 .font(Font.custom("SF Pro", size: 38))
                                 .foregroundStyle(.mainGreen)
                         }
-                        
                         .padding(.leading, 16)
                         Spacer()
                         Text("\(recipe.name)")
@@ -45,23 +46,21 @@ struct StepView: View {
                             .foregroundStyle(.mainGreen)
                         Spacer()
                         Menu("",systemImage: "ellipsis"){
-                            MicrofoneToggle(stepCount: $stepCount, recipe: $recipe)
-                            
+                            MicrofoneToggle(microphone: $microphone)
                             Button(){
                                 audio.toggle()
                             }
                             label:{
                                 if(audio == true){
                                     Image(systemName: "speaker.wave.2.fill")
-                                    Text("Leitura Assistida")
+                                    Text("Leitura ligada")
                                 }
                                 else{
                                     HStack{
                                         Image(systemName: "speaker.slash.fill")
-                                        Text("Leitura Assistida")
+                                        Text("Leitura desligada")
                                     }
                                 }
-                                
                             }
                         }
                         .menuStyle(.borderlessButton)
@@ -70,7 +69,7 @@ struct StepView: View {
                         .padding(.trailing, 19)
                         
                     }
-                    let _ = print(stepCount)
+        
                     ZStack{
                         RoundedRectangle(cornerRadius: 15)
                             .stroke(Color(.mainGreen), lineWidth: 2)
@@ -82,10 +81,6 @@ struct StepView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 15))
                     }
                     ZStack{
-                        //                    RoundedRectangle(cornerRadius: 15)
-                        //                        .stroke(Color(.mainGreen), lineWidth: 1)
-                        //                        .foregroundStyle(.clear)
-                        //                        .frame(width: 360, height: 150)
                         Image("balao")
                         Spacer()
                         Text("\(recipe.steps[0].desc)")
@@ -100,7 +95,6 @@ struct StepView: View {
                         .padding(.bottom, 32)
                     HStack{
                         Button{
-                            
                             if(stepCount > 0){
                                 stepCount -= 1
                                 right = false
@@ -122,10 +116,12 @@ struct StepView: View {
                         .disabled(left)
                         Button{
                             if(stepCount == recipe.steps.count){
-                                alert.toggle()
+                                endRecipe.toggle()
                             }
                             else{
-                                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+                                if audio{
+                                    playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+                                }
                             }
                         }
                         label: {
@@ -171,43 +167,105 @@ struct StepView: View {
                         }
                         .disabled(right)
                     }
-                    .alert("Gostaria de desistir da receita?", isPresented: $alert) {
-                        Button("desistir realmente", role: .destructive) {
+                    .alert("Você tem certeza que quer sair da receita?", isPresented: $alert) {
+                        Button("Sim", role: .destructive) {
                             dismiss()
                         }
-                        Button("continuar", role: .cancel) {
+                        Button("Não", role: .cancel) {
                             
+                        }
+                    }
+                    .alert("Gostaria de voltar ao menu?", isPresented: $endRecipe){
+                        Button("Continuar na receita", role: .cancel){
+                            
+                        }
+                        Button("Voltar ao menu"){
+                            dismiss()
                         }
                     }
                     Spacer()
                 }
                 .padding(.top, 40)
             }
-         
-            
         }
       
         
         .onChange(of: stepCount){ _ in
-            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            if stepCount > 0 && stepCount < recipe.steps.count && audio{
+                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            }
             
         }
         .onAppear(){
-            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            if audio{
+                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            }
         }
+        .onReceive(speechAnalyzer.deltaText){ delta in
+            if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
+                nextStep(delta: delta)
+            }
+            
+        }
+    }
+    private func nextStep(delta: String){
+        var tokens = delta
+            .split(separator: " ")
+            .map { String($0) }
+        
+        let nextKeywords = [
+            "proximo", "proxima", "seguinte",
+            "pula", "depois", "frente", "pronto"
+        ]
+        
+        let prevKeywords = [
+            "volta", "voltar", "anterior",
+            "antes", "atras", "retorna", "retornar"
+        ]
+        
+        let keepKeywords = [
+            "repete", "mantem", "novamente",
+            "refaz", "refazer", "replay"
+        ]
+        
+        
+        let totalNextMatches = tokens.contains{ nextKeywords.contains($0) }
+        let totalPrevMatches = tokens.contains { prevKeywords.contains($0) }
+        let totalKeepMatches = tokens.contains{ keepKeywords.contains($0) }
+        
+        
+        let securityDificulty = recipe.security.compactMap{ $0.dificulty}
+        
+        if totalNextMatches && securityDificulty[0] > 0{
+            stepCount+=1
+        }
+        if totalPrevMatches{
+            if stepCount > 0 {
+                stepCount-=1
+            }
+        }
+        if totalKeepMatches && audio{
+                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            
+        }
+        
+        if tokens.contains("sair"){
+            dismiss()
+        }
+        
+        
+        
+        
     }
 }
 
 
-
-
-
-
-
 #Preview {
+   
     @Previewable let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
     @Previewable let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                                      Tool(name: "microondas", image: "microwave")]
     @Previewable let step: [Steps] = [Steps(order: 1, desc: "é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 2, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 3, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: "")]
     StepView(recipe: .constant(Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: step)))
+        .environmentObject(SpeechAnalyzer.shared)
 }

@@ -12,7 +12,7 @@ struct RecipesView: View {
     
     @StateObject var vm = DataViewModel()
     @Environment(\.dismissSearch) var dismissSearch
-    @StateObject var speechAnalyzer: SpeechAnalyzer
+    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
     let columns = [
         GridItem(),
         GridItem()
@@ -22,10 +22,11 @@ struct RecipesView: View {
     @State private var searchActive = false
     @State private var audio: Bool = false
     @State var count: Int = 0
+    @State var speechBuffer: String = ""
+    @State var selectedRecipe: Recipe? = nil
     
     
     var searchResults: [Recipe]{
-        
         if searchText.isEmpty{
             return vm.recipes
         }
@@ -41,19 +42,18 @@ struct RecipesView: View {
         NavigationStack{
             ZStack{
                 Image("Background")
+                    .resizable()
                     .opacity(0.5)
                     .ignoresSafeArea(.all)
-                    .padding(.top, -200)
+                   
                 
                 ScrollView{
                     LazyVGrid(columns: columns, spacing: 20){
                         ForEach(searchResults){ recipe in
                             NavigationLink(destination: SpecificationView(recipe: recipe).toolbar(.hidden, for: .tabBar)){
                                 GridComponent(recipe: recipe)
-                                
                             }
-
-                            
+ 
                         }
                     }
                     .padding(.horizontal)
@@ -106,92 +106,54 @@ struct RecipesView: View {
             .task{
                 await vm.loadRecipes()
             }
-            
-        }
-        .onReceive(timer) { _ in
-            if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                speech()
-                speechAnalyzer.clearRecognizedText()
-        }
-    }
-    }
-    func speech(){
-        guard let rawText = speechAnalyzer.recognizedText,
-              rawText.isEmpty == false else {
-            print("nextStep: sem texto, saindo")
-            return
-        }
-        
-        let cleaned = rawText
-            .lowercased()
-            .replacingOccurrences(of: ",", with: " ")
-            .replacingOccurrences(of: ".", with: " ")
-            .replacingOccurrences(of: "!", with: " ")
-            .replacingOccurrences(of: "?", with: " ")
-            .replacingOccurrences(of: "á", with: "a")
-            .replacingOccurrences(of: "à", with: "a")
-            .replacingOccurrences(of: "â", with: "a")
-            .replacingOccurrences(of: "ã", with: "a")
-            .replacingOccurrences(of: "é", with: "e")
-            .replacingOccurrences(of: "ê", with: "e")
-            .replacingOccurrences(of: "í", with: "i")
-            .replacingOccurrences(of: "ó", with: "o")
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        
-        var tokens = cleaned
-            .split(separator: " ")
-            .map { String($0) }
-        
-        var recipesName: [String] = []
-        for receita in vm.recipes{
-            recipesName.append(receita.name)
-        }
-        print(recipesName)
-        
-        var nameTratado = ""
-        for name in recipesName{
-            nameTratado = name
-                .lowercased()
-                .replacingOccurrences(of: ",", with: " ")
-                .replacingOccurrences(of: ".", with: " ")
-                .replacingOccurrences(of: "!", with: " ")
-                .replacingOccurrences(of: "?", with: " ")
-                .replacingOccurrences(of: "á", with: "a")
-                .replacingOccurrences(of: "à", with: "a")
-                .replacingOccurrences(of: "â", with: "a")
-                .replacingOccurrences(of: "ã", with: "a")
-                .replacingOccurrences(of: "é", with: "e")
-                .replacingOccurrences(of: "ê", with: "e")
-                .replacingOccurrences(of: "í", with: "i")
-                .replacingOccurrences(of: "ó", with: "o")
-                .trimmingCharacters(in: .whitespacesAndNewlines)
-        }
-        
-
-//        for token in tokens{
-//            if nameTratado.contains(token){
-//                print("-----", nameTratado)
-//        }
-        
-        for name in recipesName{
-            for token in tokens{
-                var nameTratado = name.trimmingCharacters(in: .whitespacesAndNewlines)
-                var tokenTratado = token.trimmingCharacters(in: .whitespacesAndNewlines)
-//                print("name:", nameTratado)
-//                print("token",token)
-                if nameTratado.contains(tokenTratado){
-                    print("-----", nameTratado)
-                }
+            .navigationDestination(item: $selectedRecipe){ recipe in
+                SpecificationView(recipe: recipe)
+                
             }
         }
-       
-
-        
- 
+        .onReceive(speechAnalyzer.deltaText){ delta in
+            if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
+                nextStep(delta: delta)
+            }
+        }
     }
-    
+    private func nextStep(delta: String) {
+        
+        let normDelta = speechAnalyzer.normalize(delta)
+        guard normDelta.isEmpty == false else { return }
+        speechBuffer += " " + normDelta
+        let haystack = speechBuffer
+
+        let candidates: [(recipe: Recipe, norm: String, tokens: [String])] = vm.recipes.map { r in
+            let n = speechAnalyzer.normalize(r.name)
+            return (r, n, n.split(separator: " ").map(String.init))
+        }
+
+        let sorted = candidates.sorted { $0.norm.count > $1.norm.count }
+
+        let minTokenMatchesDefault = 2
+
+        if let hit = sorted.first(where: { cand in
+            if haystack.contains(cand.norm) {
+                return true
+            }
+            let tokens = cand.tokens
+            let minTokenMatches = max(minTokenMatchesDefault, tokens.count == 1 ? 1 : minTokenMatchesDefault)
+            let matches = tokens.filter { haystack.contains($0) }.count
+            return matches >= minTokenMatches
+        }) {
+            selectedRecipe = hit.recipe
+            speechBuffer = ""
+        }
+
+        if speechBuffer.count > 300 {
+            speechBuffer.removeFirst(speechBuffer.count - 300)
+        }
+    }
 }
 
+
 #Preview {
-    RecipesView(speechAnalyzer: .shared)
+    RecipesView()
+        .environmentObject(SpeechAnalyzer.shared)
 }

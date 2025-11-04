@@ -16,7 +16,7 @@ struct HomeView: View {
                 .tabItem{
                     Label("Minigames", systemImage: "brain.head.profile")
                 }
-            RecipesView(speechAnalyzer: .shared)
+            RecipesView()
                 .tabItem{
                     Label("Rceitas", systemImage: "frying.pan.fill")
                 }
