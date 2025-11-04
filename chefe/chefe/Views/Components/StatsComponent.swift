@@ -47,11 +47,9 @@ struct StatsComponent: View {
                     HStack{
                         let securityDificulty = recipe.security.compactMap{ $0.dificulty}
                         if !securityDificulty.isEmpty{
-                            //                        let quantity = securityDificulty[0]
+
                             ForEach(0..<5, id: \.self){ i in
-                                //                            let _ = print("\(i) < \(quantity)")
                                 if(i < securityDificulty[0]){
-                                    
                                     Image(systemName: "flame.fill")
                                         .foregroundStyle(Color.white)
                                 }

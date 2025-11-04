@@ -8,10 +8,11 @@
 import SwiftUI
 //
 struct SpecificationView: View {
-    //    @StateObject var vm = ViewModel()
     var img: String = "suco de uva"
     @State var recipe: Recipe
     @State var isPresented: Bool = false
+    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
+    @Environment(\.dismiss) var dismiss
     var body: some View {
         
         ZStack{
@@ -73,6 +74,32 @@ struct SpecificationView: View {
                     .font(.title2)
             }
         }
+        .onReceive(speechAnalyzer.deltaText){ delta in
+            if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
+                voiceCommands(delta: delta)
+            }
+            
+        }
+    }
+    
+    func voiceCommands(delta: String){
+        let tokens = delta
+            .split(separator: " ")
+            .map { String($0) }
+        
+        let backKeyWords = ["voltar", "volta", "antes", "receitas"]
+        let startKeyWords = ["comecar", "comeca", "iniciar", "inicia", "preparar", "cozinhar"]
+        
+        let backTotalMatches = tokens.contains{ backKeyWords.contains($0) }
+        let startTotalMatches = tokens.contains{ startKeyWords.contains($0) }
+        
+        if backTotalMatches{
+            dismiss()
+        }
+        if startTotalMatches{
+            isPresented = true
+        }
+  
     }
     
 }
