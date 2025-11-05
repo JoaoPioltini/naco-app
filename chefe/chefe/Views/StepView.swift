@@ -28,7 +28,7 @@ struct StepView: View {
                     .resizable()
                     .opacity(0.8)
                     .ignoresSafeArea(.all)
-  
+                
                 VStack{
                     HStack(spacing: .zero){
                         Button{
@@ -69,7 +69,7 @@ struct StepView: View {
                         .padding(.trailing, 19)
                         
                     }
-        
+                    
                     ZStack{
                         RoundedRectangle(cornerRadius: 15)
                             .stroke(Color(.mainGreen), lineWidth: 2)
@@ -81,15 +81,18 @@ struct StepView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 15))
                     }
                     ZStack{
-                        Image("balao")
-                        Spacer()
+                        Image("chef")
+                            .frame(width: 350,height: 200)
+                            .scaleEffect(0.33)
+                            .padding(.trailing, 16)
+                            .padding(.top,30)
+                        
                         Text("\(recipe.steps[0].desc)")
                             .font(Font.custom("SF Pro", size: 20))
                             .frame(width: 219, height: 118)
                             .multilineTextAlignment(.center)
                             .padding(.leading, 95)
                     }
-                    .padding(.bottom, 31)
                     ProgressView(value: Double(stepCount), total: Double(recipe.steps.count))
                         .progressViewStyle(GaugeProgressStyle())
                         .padding(.bottom, 32)
@@ -185,10 +188,9 @@ struct StepView: View {
                     }
                     Spacer()
                 }
-                .padding(.top, 40)
             }
         }
-      
+        
         
         .onChange(of: stepCount){ _ in
             if stepCount > 0 && stepCount < recipe.steps.count && audio{
@@ -245,7 +247,7 @@ struct StepView: View {
             }
         }
         if totalKeepMatches && audio{
-                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
             
         }
         
@@ -257,7 +259,7 @@ struct StepView: View {
 
 
 #Preview {
-   
+    
     @Previewable let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
     @Previewable let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                                      Tool(name: "microondas", image: "microwave")]
