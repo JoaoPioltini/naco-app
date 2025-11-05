@@ -8,8 +8,9 @@ import Combine
 import SwiftUI
 
 class SpeechViewModel: ObservableObject{
-    @StateObject private var speechAnalyzer = SpeechAnalyzer()
-    
+    @StateObject var speechAnalyzer = SpeechAnalyzer.shared
+    @Published var recognizedText: String?
+    @Published var isProcessing: Bool = false
     
     func start(){
         speechAnalyzer.start()
@@ -19,7 +20,7 @@ class SpeechViewModel: ObservableObject{
         speechAnalyzer.stop()
     }
     
-    func clear(){
+    func clearRecognizedText(){
         speechAnalyzer.clearRecognizedText()
     }
     

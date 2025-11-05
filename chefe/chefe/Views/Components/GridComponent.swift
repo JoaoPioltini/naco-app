@@ -11,49 +11,23 @@ struct GridComponent: View {
     @State var unStack: String?
     var recipe: Recipe
     var body: some View {
-        ZStack{
+        VStack{
             Image(recipe.recipeImage)
                 .resizable()
                 .frame(width: 160, height: 138)
                 .clipShape(RoundedRectangle(
                     cornerRadius: 16)
                 )
-            VStack(spacing: 62){
-                ZStack{
-                    UnevenRoundedRectangle(bottomLeadingRadius: 29)
-                        .frame(width: 48, height: 48)
-                        .foregroundStyle(.white)
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.mainGreen)
-                        .font(.largeTitle)
-                        .padding(.leading, 8)
-                        .padding(.bottom, 12)
-                }
-                .padding(.leading, 112)
-                
-                
-                ZStack{
-                    UnevenRoundedRectangle(topTrailingRadius: 20)
-                        .frame(width: 100, height: 28)
-                        .foregroundStyle(.white)
-                        .padding(.trailing, 60)
-                    let securityDificulty = recipe.security.compactMap{ $0.dificulty}
-                    if !securityDificulty.isEmpty{
-                        HStack(spacing: 0){
-                        ForEach(0...5, id: \.self){ i in
-                            if(i < securityDificulty[0]){
-                                    Image(systemName: "flame.fill")
-                                        .foregroundStyle(Color.black)
-                                    
-                                }
-                            }
-                            
-                        }
-                        .padding(.trailing)
-                    }
-                    
-                }
-            }
+            Text("\(recipe.name)\(recipe.name)")
+                .frame(width: 160)
+            
+                .lineLimit(2)
+                .foregroundStyle(.mainGreen)
+                .font(
+                Font.custom("SF Pro", size: 15)
+                .weight(.semibold))
+            
+            
         }
     }
 }
