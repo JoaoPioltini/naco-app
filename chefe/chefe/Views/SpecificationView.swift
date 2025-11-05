@@ -109,6 +109,7 @@ struct SpecificationView: View {
     let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                         Tool(name: "microondas", image: "microwave")]
     SpecificationView(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []))
+        .environmentObject(SpeechAnalyzer.shared)
     
 }
 

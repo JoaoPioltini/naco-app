@@ -8,6 +8,7 @@
 import SwiftUI
 import Combine
 
+
 struct RecipesView: View {
     
     @StateObject var vm = DataViewModel()
@@ -17,6 +18,11 @@ struct RecipesView: View {
         GridItem(),
         GridItem()
     ]
+   
+    init() {
+     UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.mainGreen]
+    
+   }
     @State var path = NavigationPath()
     @State private var searchText = ""
     @State private var searchActive = false
@@ -38,7 +44,7 @@ struct RecipesView: View {
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
     var body: some View {
-        
+    
         NavigationStack{
             ZStack{
                 Image("Background")
@@ -60,7 +66,8 @@ struct RecipesView: View {
                 }
                 
                 .toolbar{
-                    Menu("",systemImage: "ellipsis"){
+               
+                    Menu{
                         Button{
                             if speechAnalyzer.isOn{
                                 speechAnalyzer.stop()
@@ -90,17 +97,24 @@ struct RecipesView: View {
                             
                         }
                     }
+                    label: {
+                        Image(systemName: "ellipsis")
+                            .foregroundStyle(.mainGreen)
+                    }
+                    
                     .menuStyle(.borderlessButton)
                     .font(Font.custom("SF Pro", size: 22))
-                    .foregroundStyle(Color.mainGreen)
-                    .padding(.trailing, 19)
+                  
                     
                     
                 }
                 
                 .searchable(text: $searchText, isPresented: $searchActive, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "pesquise")
                 .navigationTitle("Receitas")
+                
                 .toolbarTitleDisplayMode(.inlineLarge)
+//              
+               
             }
             
             .task{
