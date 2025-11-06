@@ -44,19 +44,17 @@ struct RecipesView: View {
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
     var body: some View {
-    
         NavigationStack{
             ZStack{
                 Image("Background")
                     .resizable()
                     .opacity(0.5)
                     .ignoresSafeArea(.all)
-                   
                 
                 ScrollView{
                     LazyVGrid(columns: columns, spacing: 20){
                         ForEach(searchResults){ recipe in
-                            NavigationLink(destination: SpecificationView(recipe: recipe).toolbar(.hidden, for: .tabBar)){
+                            NavigationLink(destination: SpecificationView(recipe: recipe, audio: $audio).toolbar(.hidden, for: .tabBar)){
                                 GridComponent(recipe: recipe)
                             }
  
@@ -78,7 +76,8 @@ struct RecipesView: View {
                             }
                         }
                         label:{
-                            Image(systemName: speechAnalyzer.isOn ? "microphone.fill": "microphone.slash.fill" )
+                            Label(speechAnalyzer.isOn ? "Microfone ligado" : "Microfone desligado",
+                                  systemImage: speechAnalyzer.isOn ? "microphone.fill" : "microphone.slash.fill")
                         }
                         Button(){
                             audio.toggle()
@@ -121,7 +120,7 @@ struct RecipesView: View {
                 await vm.loadRecipes()
             }
             .navigationDestination(item: $selectedRecipe){ recipe in
-                SpecificationView(recipe: recipe)
+                SpecificationView(recipe: recipe, audio: $audio)
                 
             }
         }

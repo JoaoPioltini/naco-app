@@ -12,16 +12,19 @@ struct GridComponent: View {
     var recipe: Recipe
     var body: some View {
         VStack{
-            Image(recipe.recipeImage)
-                .resizable()
-                .frame(width: 160, height: 138)
-                .clipShape(RoundedRectangle(
-                    cornerRadius: 16)
-                )
-            Text("\(recipe.name)\(recipe.name)")
+            if !recipe.recipeImage.isEmpty{
+                Image(recipe.recipeImage)
+                    .resizable()
+                    .frame(width: 160, height: 138)
+                    .clipShape(RoundedRectangle(
+                        cornerRadius: 16))
+            }
+            
+                
+            Text("\(recipe.name)")
                 .frame(width: 160)
             
-                .lineLimit(2)
+                .lineLimit(1)
                 .foregroundStyle(.mainGreen)
                 .font(
                 Font.custom("SF Pro", size: 15)

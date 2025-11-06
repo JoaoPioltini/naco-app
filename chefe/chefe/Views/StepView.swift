@@ -14,9 +14,9 @@ struct StepView: View {
     @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
     @Binding var recipe: Recipe
     @Environment(\.dismiss) var dismiss
-    @State var stepCount = 1
+    @State var stepCount = 0
     @State var alert: Bool = false
-    @State var audio: Bool = false
+    @Binding var audio: Bool
     @State var microphone: Bool = false
     @State var left: Bool = true
     @State var right: Bool = false
@@ -75,10 +75,12 @@ struct StepView: View {
                             .stroke(Color(.mainGreen), lineWidth: 2)
                             .frame(width: 363,height: 346)
                         
-                        Image(recipe.steps[0].video)
-                            .resizable()
-                            .frame(width: 362,height: 345)
-                            .clipShape(RoundedRectangle(cornerRadius: 15))
+                        if recipe.steps.indices.contains(stepCount){
+                            Image("\(recipe.id)_\(recipe.steps[stepCount].order)")
+                                .resizable()
+                                .frame(width: 362,height: 345)
+                                .clipShape(RoundedRectangle(cornerRadius: 15))
+                        }
                     }
                     ZStack{
                         Image("chef")
@@ -86,16 +88,20 @@ struct StepView: View {
                             .scaleEffect(0.33)
                             .padding(.trailing, 16)
                             .padding(.top,30)
-                        
-                        Text("\(recipe.steps[0].desc)")
-                            .font(Font.custom("SF Pro", size: 20))
-                            .frame(width: 219, height: 118)
-                            .multilineTextAlignment(.center)
-                            .padding(.leading, 95)
+                        if recipe.steps.indices.contains(stepCount){
+                            Text("\(recipe.steps[stepCount].desc)")
+                                .font(Font.custom("SF Pro", size: 20))
+                                .frame(width: 219, height: 118)
+                                .multilineTextAlignment(.center)
+                                .padding(.leading, 95)
+                        }
                     }
-                    ProgressView(value: Double(stepCount), total: Double(recipe.steps.count))
-                        .progressViewStyle(GaugeProgressStyle())
-                        .padding(.bottom, 32)
+                    ProgressView(
+                        value: Double(min(stepCount + 1, recipe.steps.count)),
+                        total: Double(max(1, recipe.steps.count))
+                    )
+                    .progressViewStyle(GaugeProgressStyle())
+                    .padding(.bottom, 32)
                     HStack{
                         Button{
                             if(stepCount > 0){
@@ -118,17 +124,16 @@ struct StepView: View {
                         }
                         .disabled(left)
                         Button{
-                            if(stepCount == recipe.steps.count){
+                            if(stepCount == recipe.steps.count-1){
                                 endRecipe.toggle()
                             }
-                            else{
-                                if audio{
-                                    playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
-                                }
+                            else if audio{
+                                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
                             }
+                            
                         }
                         label: {
-                            if(stepCount == recipe.steps.count){
+                            if(stepCount == recipe.steps.count - 1){
                                 ZStack{
                                     Circle()
                                         .frame(width: 86)
@@ -151,13 +156,14 @@ struct StepView: View {
                         }
                         
                         Button{
-                            if(stepCount < recipe.steps.count ){
+                            if(stepCount < recipe.steps.count - 1 ){
                                 stepCount += 1
                                 left = false
-                                if(stepCount == recipe.steps.count){
-                                    right = true
-                                }
                             }
+                            else{
+                                endRecipe.toggle()
+                            }
+                            
                         }
                         label:{
                             ZStack{
@@ -193,15 +199,16 @@ struct StepView: View {
         
         
         .onChange(of: stepCount){ _ in
-            if stepCount > 0 && stepCount < recipe.steps.count && audio{
+            if audio, recipe.steps.indices.contains(stepCount){
                 playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
             }
             
         }
         .onAppear(){
-            if audio{
+            if audio, recipe.steps.indices.contains(stepCount){
                 playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
             }
+            print("\(recipe.id)_\(recipe.steps[stepCount].order)")
         }
         .onReceive(speechAnalyzer.deltaText){ delta in
             if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
@@ -264,6 +271,6 @@ struct StepView: View {
     @Previewable let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                                      Tool(name: "microondas", image: "microwave")]
     @Previewable let step: [Steps] = [Steps(order: 1, desc: "é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 2, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 3, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: "")]
-    StepView(recipe: .constant(Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: step)))
+    StepView(recipe: .constant(Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: step)), audio: .constant(true))
         .environmentObject(SpeechAnalyzer.shared)
 }
