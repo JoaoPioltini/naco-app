@@ -20,7 +20,7 @@ struct StatsComponent: View {
                 VStack(spacing: 20){
                     Text("Tempo de preparo")
                         .foregroundStyle(Color.white)
-                        .font(.subheadline)
+                        .font(.callout)
                         .bold()
                     
                     HStack{
@@ -30,7 +30,7 @@ struct StatsComponent: View {
                             .bold()
                         Text(recipe.time)
                             .foregroundStyle(Color.white)
-                            .font(.title3)
+                            .font(.title)
                             .bold()
                     }
                 }
@@ -42,20 +42,23 @@ struct StatsComponent: View {
                 VStack(spacing: 20){
                     Text("Dificuldade:")
                         .foregroundStyle(Color.white)
-                        .font(.subheadline)
                         .bold()
-                    HStack{
+                        .font(.callout)
+                        
+                    HStack(spacing: 2){
                         let securityDificulty = recipe.security.compactMap{ $0.dificulty}
                         if !securityDificulty.isEmpty{
 
                             ForEach(0..<5, id: \.self){ i in
                                 if(i < securityDificulty[0]){
-                                    Image(systemName: "flame.fill")
+                                    Image(systemName: "exclamationmark.triangle.fill")
                                         .foregroundStyle(Color.white)
+                                        .font(.title2)
                                 }
                                 else{
-                                    Image(systemName: "flame")
+                                    Image(systemName: "exclamationmark.triangle")
                                         .foregroundStyle(Color.white)
+                                        .font(.title2)
                                 }
                             }
                         }

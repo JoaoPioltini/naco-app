@@ -76,7 +76,7 @@ struct StepView: View {
                             .frame(width: 363,height: 346)
                         
                         if recipe.steps.indices.contains(stepCount){
-                            Image(recipe.steps[stepCount].video)
+                            Image("\(recipe.id)_\(recipe.steps[stepCount].order)")
                                 .resizable()
                                 .frame(width: 362,height: 345)
                                 .clipShape(RoundedRectangle(cornerRadius: 15))
@@ -124,7 +124,7 @@ struct StepView: View {
                         }
                         .disabled(left)
                         Button{
-                            if(stepCount == recipe.steps.count){
+                            if(stepCount == recipe.steps.count-1){
                                 endRecipe.toggle()
                             }
                             else if audio{
@@ -208,6 +208,7 @@ struct StepView: View {
             if audio, recipe.steps.indices.contains(stepCount){
                 playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
             }
+            print("\(recipe.id)_\(recipe.steps[stepCount].order)")
         }
         .onReceive(speechAnalyzer.deltaText){ delta in
             if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
