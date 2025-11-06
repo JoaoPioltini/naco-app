@@ -18,7 +18,7 @@ struct GridComponent: View {
                 .clipShape(RoundedRectangle(
                     cornerRadius: 16)
                 )
-            Text("\(recipe.name)\(recipe.name)")
+            Text("\(recipe.name)")
                 .frame(width: 160)
             
                 .lineLimit(2)

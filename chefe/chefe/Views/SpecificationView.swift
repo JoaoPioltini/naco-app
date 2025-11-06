@@ -13,6 +13,7 @@ struct SpecificationView: View {
     @State var isPresented: Bool = false
     @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
     @Environment(\.dismiss) var dismiss
+    @Binding var audio: Bool
     var body: some View {
         
         ZStack{
@@ -55,7 +56,7 @@ struct SpecificationView: View {
 //            .scrollBounceBehavior(.basedOnSize, axes: .vertical)
            
                 .fullScreenCover(isPresented: $isPresented){
-                    StepView(recipe: $recipe)
+                    StepView(recipe: $recipe, audio: $audio)
                 }
         }
         .ignoresSafeArea(.all)
@@ -87,7 +88,7 @@ struct SpecificationView: View {
             .split(separator: " ")
             .map { String($0) }
         
-        let backKeyWords = ["voltar", "volta", "antes", "receitas"]
+        let backKeyWords = ["sair"]
         let startKeyWords = ["comecar", "comeca", "iniciar", "inicia", "preparar", "cozinhar"]
         
         let backTotalMatches = tokens.contains{ backKeyWords.contains($0) }
@@ -108,24 +109,13 @@ struct SpecificationView: View {
     let ingredients: [Ingredients] = [Ingredients(name: "Cenoura", quantity: "1", unit: "1", image: "carrot")]
     let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                         Tool(name: "microondas", image: "microwave")]
-    SpecificationView(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []))
+    SpecificationView(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []), audio: .constant(true))
         .environmentObject(SpeechAnalyzer.shared)
     
 }
 
 
 
-
-
-//
-//#Preview {
-//    DoubleSidedBackgroundScrollView(topColor: .blue, bottomColor: .red) {
-//        VStack {
-//
-//          
-//        }
-//        
-//    }
-//}
+ 
 
 
