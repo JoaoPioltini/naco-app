@@ -75,19 +75,20 @@ struct StepView: View {
                         ZStack{
                             RoundedRectangle(cornerRadius: 15)
                                 .stroke(Color(.mainGreen), lineWidth: 2)
-                                .frame(width: geo.size.width * 0.8, height: geo.size.height * 0.4)
+                                .frame(width: geo.size.width * 0.9, height: geo.size.height * 0.4)
                             
                             if recipe.steps.indices.contains(stepCount){
                                 Image("\(recipe.id)_\(recipe.steps[stepCount].order)")
                                     .resizable()
-                                    .frame(width: geo.size.width * 0.8, height: geo.size.height * 0.4)
+                                    .frame(width: geo.size.width * 0.9, height: geo.size.height * 0.4)
                                     .clipShape(RoundedRectangle(cornerRadius: 15))
                             }
                         }
+                        .padding(.bottom, -geo.size.height * 0.02)
                         ZStack{
                             Image("chef")
-                                .frame(width: geo.size.width * 1, height: geo.size.height * 0.25)
-                                .scaleEffect(0.3)
+                                .resizable()
+                                .frame(width: geo.size.width * 1, height: geo.size.height * 0.3)
                                 .padding(.trailing, 16)
                                 .padding(.top,30)
                             if recipe.steps.indices.contains(stepCount){
@@ -103,8 +104,10 @@ struct StepView: View {
                             total: Double(max(1, recipe.steps.count))
                         )
                         .progressViewStyle(GaugeProgressStyle())
-                        .padding(.bottom, 22)
-                        .padding(.top, 10)
+//                        .padding(.bottom, 22)
+//                        .padding(.top, 10)
+                     
+                       
                         HStack{
                             Button{
                                 if(stepCount > 0){
@@ -127,6 +130,7 @@ struct StepView: View {
                             }
                             .disabled(left)
                             Button{
+                             
                                 if(stepCount == recipe.steps.count-1){
                                     endRecipe.toggle()
                                 }
@@ -179,6 +183,9 @@ struct StepView: View {
                             }
                             .disabled(right)
                         }
+                        
+                        .frame(width: geo.size.width * 1, height: geo.size.height * 0.1)
+                        .padding(.top, geo.size.height * 0.05)
                         .alert("Você tem certeza que quer sair da receita?", isPresented: $alert) {
                             Button("Sim", role: .destructive) {
                                 dismiss()
