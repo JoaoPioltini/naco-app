@@ -48,7 +48,6 @@ final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelega
         else {
             assertionFailure("Unable to start the speech recognition!")
             return
-            return
         }
         
         speechRecognizer.delegate = self

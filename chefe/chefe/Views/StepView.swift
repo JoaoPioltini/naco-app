@@ -218,7 +218,7 @@ struct StepView: View {
         }
     }
     private func voiceCommands(delta: String){
-        var tokens = delta
+        let tokens = delta
             .split(separator: " ")
             .map { String($0) }
         
