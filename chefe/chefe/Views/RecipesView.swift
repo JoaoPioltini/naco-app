@@ -55,7 +55,9 @@ struct RecipesView: View {
                     LazyVGrid(columns: columns, spacing: 20){
                         ForEach(searchResults){ recipe in
                             NavigationLink(destination: SpecificationView(recipe: recipe, audio: $audio).toolbar(.hidden, for: .tabBar)){
-                                GridComponent(recipe: recipe)
+                                if !recipe.recipeImage.isEmpty{
+                                    GridComponent(recipe: recipe)
+                                }
                             }
  
                         }
