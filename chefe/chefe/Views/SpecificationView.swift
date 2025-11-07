@@ -16,14 +16,15 @@ struct SpecificationView: View {
     @Binding var audio: Bool
     var body: some View {
         GeometryReader{ geo in
+            
             ZStack{
                 VStack{
                     Image(recipe.recipeImage)
                         .resizable()
-                        .frame(maxWidth: .infinity, maxHeight: 250)
+                        .frame(maxWidth: geo.size.width * 1, maxHeight: 255)
                     Spacer()
-                    
                 }
+    
                 ScrollView{
                     VStack{
                         Text(recipe.name)
@@ -44,16 +45,15 @@ struct SpecificationView: View {
                                 .padding(.top)
                             ToolComponents(recipe: $recipe)
                         }
-                        
                     }
                     .background{
                         Color.white
                     }
                     .padding(.vertical, 250)
+                    
+                  
                 }
                 .ignoresSafeArea(.all)
-                
-                //            .scrollBounceBehavior(.basedOnSize, axes: .vertical)
                 
                 .fullScreenCover(isPresented: $isPresented){
                     StepView(recipe: $recipe, audio: $audio)
@@ -75,7 +75,8 @@ struct SpecificationView: View {
                         .font(.title2)
                 }
             }
-            .frame(width: geo.size.width * 1, height: geo.size.height * 1.87)
+           
+            .frame(width: geo.size.width * 1, height: geo.size.height * 1.9)
             
             .onReceive(speechAnalyzer.deltaText){ delta in
                 if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
@@ -83,7 +84,10 @@ struct SpecificationView: View {
                 }
                 
             }
-        }}
+        }
+//
+      
+    }
     
     func voiceCommands(delta: String){
         let tokens = delta
@@ -111,7 +115,7 @@ struct SpecificationView: View {
     let ingredients: [Ingredients] = [Ingredients(name: "Cenoura", quantity: "1", unit: "1", image: "carrot")]
     let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                         Tool(name: "microondas", image: "microwave")]
-    SpecificationView(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []), audio: .constant(true))
+    SpecificationView(recipe: Recipe(id: 1, name: "ovo mexico", time: "", recipeImage: "sanduiche", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []), audio: .constant(true))
         .environmentObject(SpeechAnalyzer.shared)
     
 }
