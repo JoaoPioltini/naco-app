@@ -40,5 +40,5 @@ struct GridComponent: View {
     let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                         Tool(name: "microondas", image: "microwave")]
     var security: Security = Security(dificulty: 3, supervision: true)
-    GridComponent(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [security], tool: tool, nutrients: [], ingredients: ingredients, steps: []))
+    GridComponent(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "sanduiche", security: [security], tool: tool, nutrients: [], ingredients: ingredients, steps: []))
 }

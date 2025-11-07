@@ -15,16 +15,16 @@ struct SpecificationView: View {
     @Environment(\.dismiss) var dismiss
     @Binding var audio: Bool
     var body: some View {
-        
-        ZStack{
-            VStack{
-                Image(recipe.recipeImage)
-                    .resizable()
-                    .frame(maxWidth: .infinity, maxHeight: 250)
-                Spacer()
-                
-            }
-            ScrollView{
+        GeometryReader{ geo in
+            ZStack{
+                VStack{
+                    Image(recipe.recipeImage)
+                        .resizable()
+                        .frame(maxWidth: .infinity, maxHeight: 250)
+                    Spacer()
+                    
+                }
+                ScrollView{
                     VStack{
                         Text(recipe.name)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -51,37 +51,39 @@ struct SpecificationView: View {
                     }
                     .padding(.vertical, 250)
                 }
-            .ignoresSafeArea(.all)
-           
-//            .scrollBounceBehavior(.basedOnSize, axes: .vertical)
-           
+                .ignoresSafeArea(.all)
+                
+                //            .scrollBounceBehavior(.basedOnSize, axes: .vertical)
+                
                 .fullScreenCover(isPresented: $isPresented){
                     StepView(recipe: $recipe, audio: $audio)
                 }
-        }
-        .ignoresSafeArea(.all)
-        Button{
-            isPresented.toggle()
-            
-        }
-        label: {
-            
-            ZStack{
-                RoundedRectangle(cornerRadius: 30)
-                    .frame(width: 352, height: 50)
-                    .foregroundStyle(.mainGreen)
-                Text("Começar a preparar")
-                    .foregroundStyle(Color.white)
-                    .font(.title2)
             }
-        }
-        .onReceive(speechAnalyzer.deltaText){ delta in
-            if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                voiceCommands(delta: delta)
+            .ignoresSafeArea(.all)
+            Button{
+                isPresented.toggle()
+                
             }
+            label: {
+                
+                ZStack{
+                    RoundedRectangle(cornerRadius: 30)
+                        .frame(width: 352, height: 50)
+                        .foregroundStyle(.mainGreen)
+                    Text("Começar a preparar")
+                        .foregroundStyle(Color.white)
+                        .font(.title2)
+                }
+            }
+            .frame(width: geo.size.width * 1, height: geo.size.height * 1.87)
             
-        }
-    }
+            .onReceive(speechAnalyzer.deltaText){ delta in
+                if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
+                    voiceCommands(delta: delta)
+                }
+                
+            }
+        }}
     
     func voiceCommands(delta: String){
         let tokens = delta
@@ -100,7 +102,7 @@ struct SpecificationView: View {
         if startTotalMatches{
             isPresented = true
         }
-  
+        
     }
     
 }
@@ -116,6 +118,6 @@ struct SpecificationView: View {
 
 
 
- 
+
 
 

@@ -44,6 +44,7 @@ struct RecipesView: View {
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
     var body: some View {
+        GeometryReader{ geo in
         NavigationStack{
             ZStack{
                 Image("Background")
@@ -57,10 +58,12 @@ struct RecipesView: View {
                             NavigationLink(destination: SpecificationView(recipe: recipe, audio: $audio).toolbar(.hidden, for: .tabBar)){
                                 if !recipe.recipeImage.isEmpty{
                                     GridComponent(recipe: recipe)
+                                    
                                 }
                             }
  
                         }
+                        .frame(width: geo.size.width * 0, height: geo.size.height * 0.25)
                     }
                     .padding(.horizontal)
                 }
@@ -125,6 +128,8 @@ struct RecipesView: View {
                 SpecificationView(recipe: recipe, audio: $audio)
                 
             }
+        
+        }
         }
         .onReceive(speechAnalyzer.deltaText){ delta in
             if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
