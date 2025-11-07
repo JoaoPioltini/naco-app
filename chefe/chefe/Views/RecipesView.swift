@@ -53,7 +53,7 @@ struct RecipesView: View {
                     .ignoresSafeArea(.all)
                 
                 ScrollView{
-                    LazyVGrid(columns: columns, spacing: 20){
+                    LazyVGrid(columns: columns, spacing: 16){
                         ForEach(searchResults){ recipe in
                             NavigationLink(destination: SpecificationView(recipe: recipe, audio: $audio).toolbar(.hidden, for: .tabBar)){
                                 if !recipe.recipeImage.isEmpty{
@@ -63,8 +63,8 @@ struct RecipesView: View {
                             }
  
                         }
-                        .frame(width: geo.size.width * 0, height: geo.size.height * 0.25)
                     }
+                    
                     .padding(.horizontal)
                 }
                 
