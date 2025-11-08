@@ -11,6 +11,7 @@ import AVFoundation
 
 
 struct StepView: View {
+    @Environment(\.horizontalSizeClass) var hSize
     @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
     @Binding var recipe: Recipe
     @Environment(\.dismiss) var dismiss
@@ -45,6 +46,9 @@ struct StepView: View {
                             Text("\(recipe.name)")
                                 .font(Font.custom("SF Pro", size: 28))
                                 .foregroundStyle(.mainGreen)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                                
                             Spacer()
                             Menu("",systemImage: "ellipsis"){
                                 MicrofoneToggle(microphone: $microphone)
@@ -75,39 +79,74 @@ struct StepView: View {
                         ZStack{
                             RoundedRectangle(cornerRadius: 15)
                                 .stroke(Color(.mainGreen), lineWidth: 2)
-                                .frame(width: geo.size.width * 0.9, height: geo.size.height * 0.4)
-                            
                             if recipe.steps.indices.contains(stepCount){
                                 Image("\(recipe.id)_\(recipe.steps[stepCount].order)")
                                     .resizable()
-                                    .frame(width: geo.size.width * 0.9, height: geo.size.height * 0.4)
                                     .clipShape(RoundedRectangle(cornerRadius: 15))
+                                
+                                    
                             }
+                            
                         }
-                        .padding(.bottom, -geo.size.height * 0.02)
-                        ZStack{
-                            Image("chef")
+                        
+                        .scaledToFit()
+                        .aspectRatio(16/9, contentMode: .fit)
+                        .frame(maxWidth: 900, maxHeight: 300)
+                        
+        
+                        Group {
+                          if hSize == .regular {
+                           
+                            ZStack(alignment: .center) {
+                              Image("chef")
                                 .resizable()
-                                .frame(width: geo.size.width * 1, height: geo.size.height * 0.3)
-                                .padding(.trailing, 16)
-                                .padding(.top,30)
-                            if recipe.steps.indices.contains(stepCount){
-                                Text("\(recipe.steps[stepCount].desc)")
-                                    .font(Font.custom("SF Pro", size: 20))
-                                    .frame(width: 219, height: 118)
-                                    .multilineTextAlignment(.center)
-                                    .padding(.leading, 95)
+                                .scaledToFit()
+                                .frame(maxWidth: 480)
+                                .layoutPriority(0)
+
+                              if recipe.steps.indices.contains(stepCount) {
+                                Text(recipe.steps[stepCount].desc)
+                                  .font(.system(.title3, design: .rounded))
+                                  .multilineTextAlignment(.center)
+                                  .padding(.vertical, 14)
+                                  .padding(.horizontal, 16)
+                                  .frame(maxWidth: 520)
+                                  .fixedSize(horizontal: false, vertical: true)
+                                  .layoutPriority(1)
+                              }
                             }
+                            .padding(.horizontal)
+                          } else {
+                       
+                            ZStack {
+                              Image("chef")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(maxHeight: 240)
+                                .padding(.trailing)
+
+                              if recipe.steps.indices.contains(stepCount) {
+                                Text(recipe.steps[stepCount].desc)
+                                  .font(.system(.body, design: .rounded))
+                                  .multilineTextAlignment(.center)
+                                  .padding(.vertical, 10)
+                                  .padding(.leading, 80)
+                                  .frame(maxWidth: 200)
+                                  .fixedSize(horizontal: false, vertical: true)
+                              }
+                            }
+//                            .padding(.horizontal)
+                          }
                         }
+                        .padding(.top, 6)
                         ProgressView(
                             value: Double(min(stepCount + 1, recipe.steps.count)),
                             total: Double(max(1, recipe.steps.count))
                         )
                         .progressViewStyle(GaugeProgressStyle())
-//                        .padding(.bottom, 22)
-//                        .padding(.top, 10)
-                     
-                       
+                        .frame(maxWidth: 800)
+                        .padding(.horizontal)
+
                         HStack{
                             Button{
                                 if(stepCount > 0){
@@ -183,9 +222,10 @@ struct StepView: View {
                             }
                             .disabled(right)
                         }
-                        
-                        .frame(width: geo.size.width * 1, height: geo.size.height * 0.1)
-                        .padding(.top, geo.size.height * 0.05)
+                        .padding(.horizontal)
+                        .padding(.top, 8)
+                      
+                    
                         .alert("Você tem certeza que quer sair da receita?", isPresented: $alert) {
                             Button("Sim", role: .destructive) {
                                 dismiss()
