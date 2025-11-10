@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		D63B7F052EA194A2000FD4F1 /* Naco - Receitas passo a passo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Naco - Receitas passo a passo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D63B7F052EA194A2000FD4F1 /* chefe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = chefe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -40,7 +40,7 @@
 		D63B7F062EA194A2000FD4F1 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D63B7F052EA194A2000FD4F1 /* Naco - Receitas passo a passo.app */,
+				D63B7F052EA194A2000FD4F1 /* chefe.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,9 +48,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		D63B7F042EA194A2000FD4F1 /* Naco - Receitas passo a passo */ = {
+		D63B7F042EA194A2000FD4F1 /* chefe */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D63B7F102EA194A3000FD4F1 /* Build configuration list for PBXNativeTarget "Naco - Receitas passo a passo" */;
+			buildConfigurationList = D63B7F102EA194A3000FD4F1 /* Build configuration list for PBXNativeTarget "chefe" */;
 			buildPhases = (
 				D63B7F012EA194A2000FD4F1 /* Sources */,
 				D63B7F022EA194A2000FD4F1 /* Frameworks */,
@@ -63,11 +63,11 @@
 			fileSystemSynchronizedGroups = (
 				D63B7F072EA194A2000FD4F1 /* chefe */,
 			);
-			name = "Naco - Receitas passo a passo";
+			name = chefe;
 			packageProductDependencies = (
 			);
 			productName = chefe;
-			productReference = D63B7F052EA194A2000FD4F1 /* Naco - Receitas passo a passo.app */;
+			productReference = D63B7F052EA194A2000FD4F1 /* chefe.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -99,7 +99,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D63B7F042EA194A2000FD4F1 /* Naco - Receitas passo a passo */,
+				D63B7F042EA194A2000FD4F1 /* chefe */,
 			);
 		};
 /* End PBXProject section */
@@ -254,11 +254,9 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LCN93X22N5;
+				DEVELOPMENT_TEAM = 8S8P228G9V;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Naco - Receitas passo a passo";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "O microfone é necessário para navegar pelo aplicativo por comando de voz.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "This app uses speech recognition to enable voice commands for hands-free operation.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -298,11 +296,9 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LCN93X22N5;
+				DEVELOPMENT_TEAM = 8S8P228G9V;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Naco - Receitas passo a passo";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "O microfone é necessário para navegar pelo aplicativo por comando de voz.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "This app uses speech recognition to enable voice commands for hands-free operation.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -346,7 +342,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D63B7F102EA194A3000FD4F1 /* Build configuration list for PBXNativeTarget "Naco - Receitas passo a passo" */ = {
+		D63B7F102EA194A3000FD4F1 /* Build configuration list for PBXNativeTarget "chefe" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D63B7F112EA194A3000FD4F1 /* Debug */,

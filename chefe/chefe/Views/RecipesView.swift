@@ -18,11 +18,11 @@ struct RecipesView: View {
         GridItem(),
         GridItem()
     ]
-   
-    init() {
-     UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.mainGreen]
     
-   }
+    init() {
+        UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.mainGreen]
+        
+    }
     @State var path = NavigationPath()
     @State private var searchText = ""
     @State private var searchActive = false
@@ -31,6 +31,9 @@ struct RecipesView: View {
     @State var speechBuffer: String = ""
     @State var selectedRecipe: Recipe? = nil
     
+    var safeSearchResults: [Recipe] {
+        searchResults.filter { assetExists($0.recipeImage) }
+    }
     
     var searchResults: [Recipe]{
         if searchText.isEmpty{
@@ -44,85 +47,87 @@ struct RecipesView: View {
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
     var body: some View {
-        NavigationStack{
-            ZStack{
-                Image("Background")
-                    .resizable()
-                    .opacity(0.5)
-                    .ignoresSafeArea(.all)
-                
-                ScrollView{
-                    LazyVGrid(columns: columns, spacing: 20){
-                        ForEach(searchResults){ recipe in
-                            NavigationLink(destination: SpecificationView(recipe: recipe, audio: $audio).toolbar(.hidden, for: .tabBar)){
-                                if !recipe.recipeImage.isEmpty{
+        GeometryReader{ geo in
+            NavigationStack{
+                ZStack{
+                    Image("Background")
+                        .resizable()
+                        .opacity(0.5)
+                        .ignoresSafeArea(.all)
+                    
+                    ScrollView{
+                        LazyVGrid(columns: columns, spacing: 16){
+                            ForEach(safeSearchResults){ recipe in
+                                NavigationLink(destination: SpecificationView(recipe: recipe, audio: $audio).toolbar(.hidden, for: .tabBar)){
+                                    
                                     GridComponent(recipe: recipe)
                                 }
+                                
                             }
- 
                         }
+                        .padding(.horizontal)
                     }
-                    .padding(.horizontal)
-                }
-                
-                .toolbar{
-               
-                    Menu{
-                        Button{
-                            if speechAnalyzer.isOn{
-                                speechAnalyzer.stop()
-                                speechAnalyzer.clearRecognizedText()
-                            }
-                            else{
-                                speechAnalyzer.start()
-                            }
-                        }
-                        label:{
-                            Label(speechAnalyzer.isOn ? "Microfone ligado" : "Microfone desligado",
-                                  systemImage: speechAnalyzer.isOn ? "microphone.fill" : "microphone.slash.fill")
-                        }
-                        Button(){
-                            audio.toggle()
-                        }
-                        label:{
-                            if(audio == true){
-                                Image(systemName: "speaker.wave.2.fill")
-                                Text("Leitura Assistida")
-                            }
-                            else{
-                                HStack{
-                                    Image(systemName: "speaker.slash.fill")
-                                    Text("Leitura Assistida")
+                    
+                    .toolbar{
+                        
+                        Menu{
+                            Button{
+                                if speechAnalyzer.isOn{
+                                    speechAnalyzer.stop()
+                                    speechAnalyzer.clearRecognizedText()
+                                }
+                                else{
+                                    speechAnalyzer.start()
                                 }
                             }
-                            
+                            label:{
+                                Label(speechAnalyzer.isOn ? "Microfone ligado" : "Microfone desligado",
+                                      systemImage: speechAnalyzer.isOn ? "microphone.fill" : "microphone.slash.fill")
+                            }
+                            Button(){
+                                audio.toggle()
+                            }
+                            label:{
+                                if(audio == true){
+                                    Image(systemName: "speaker.wave.2.fill")
+                                    Text("Leitura Assistida")
+                                }
+                                else{
+                                    HStack{
+                                        Image(systemName: "speaker.slash.fill")
+                                        Text("Leitura Assistida")
+                                    }
+                                }
+                                
+                            }
                         }
-                    }
-                    label: {
-                        Image(systemName: "ellipsis")
-                            .foregroundStyle(.mainGreen)
+                        label: {
+                            Image(systemName: "ellipsis")
+                                .foregroundStyle(.mainGreen)
+                        }
+                        
+                        .menuStyle(.borderlessButton)
+                        .font(Font.custom("SF Pro", size: 22))
+                        
+                        
+                        
                     }
                     
-                    .menuStyle(.borderlessButton)
-                    .font(Font.custom("SF Pro", size: 22))
-                  
+                    .searchable(text: $searchText, isPresented: $searchActive, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "pesquise")
+                    .navigationTitle("Receitas")
                     
+                    .toolbarTitleDisplayMode(.inlineLarge)
+                    //
                     
                 }
                 
-                .searchable(text: $searchText, isPresented: $searchActive, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "pesquise")
-                .navigationTitle("Receitas")
-                
-                .toolbarTitleDisplayMode(.inlineLarge)
-//              
-               
-            }
-            
-            .task{
-                await vm.loadRecipes()
-            }
-            .navigationDestination(item: $selectedRecipe){ recipe in
-                SpecificationView(recipe: recipe, audio: $audio)
+                .task{
+                    await vm.loadRecipes()
+                }
+                .navigationDestination(item: $selectedRecipe){ recipe in
+                    SpecificationView(recipe: recipe, audio: $audio)
+                    
+                }
                 
             }
         }
@@ -138,16 +143,16 @@ struct RecipesView: View {
         guard normDelta.isEmpty == false else { return }
         speechBuffer += " " + normDelta
         let haystack = speechBuffer
-
+        
         let candidates: [(recipe: Recipe, norm: String, tokens: [String])] = vm.recipes.map { r in
             let n = speechAnalyzer.normalize(r.name)
             return (r, n, n.split(separator: " ").map(String.init))
         }
-
+        
         let sorted = candidates.sorted { $0.norm.count > $1.norm.count }
-
+        
         let minTokenMatchesDefault = 2
-
+        
         if let hit = sorted.first(where: { cand in
             if haystack.contains(cand.norm) {
                 return true
@@ -160,11 +165,17 @@ struct RecipesView: View {
             selectedRecipe = hit.recipe
             speechBuffer = ""
         }
-
+        
         if speechBuffer.count > 300 {
             speechBuffer.removeFirst(speechBuffer.count - 300)
         }
     }
+    
+    private func assetExists(_ name: String) -> Bool {
+        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        return UIImage(named: name) != nil
+    }
+    
 }
 
 
