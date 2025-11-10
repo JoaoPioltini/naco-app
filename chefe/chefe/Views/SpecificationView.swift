@@ -6,31 +6,122 @@
 //
 
 import SwiftUI
-
+//
 struct SpecificationView: View {
-//    @StateObject var vm = ViewModel()
     var img: String = "suco de uva"
-    var recipe: Recipe
-    @Binding var changeScreen: String?
+    @State var recipe: Recipe
+    @State var isPresented: Bool = false
+    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
+    @Environment(\.dismiss) var dismiss
+    @Binding var audio: Bool
     var body: some View {
-            VStack{
-                Image(recipe.recipeImage)
-                    .resizable()
-                    .frame(maxWidth: .infinity, maxHeight: 250)
+        GeometryReader{ geo in
+            
+            ZStack{
+                VStack{
+                    Image(recipe.recipeImage)
+                        .resizable()
+                        .frame(maxWidth: geo.size.width * 1, maxHeight: 255)
+                    Spacer()
+                }
+    
+                ScrollView{
+                    VStack{
+                        Text(recipe.name)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.leading)
+                            .font(.largeTitle)
+                            .bold()
+                            .foregroundStyle(.mainGreen)
+                            .padding(.top)
+                        Rectangle()
+                            .frame(height: 8)
+                            .foregroundStyle(.mainGreen)
+                        
+                        StatsComponent(recipe: $recipe)
+                            .padding(.top)
+                        VStack(spacing: 13){
+                            IngredientsComponents(recipe: $recipe)
+                                .padding(.top)
+                            ToolComponents(recipe: $recipe)
+                        }
+                    }
+                    .background{
+                        Color.white
+                    }
+                    .padding(.vertical, 250)
+                    
+                  
+                }
+                .ignoresSafeArea(.all)
                 
-                Text("Nome da receita")
-                Rectangle()
-                    .frame(height: 2)
-                    .foregroundStyle(Color.green)
+                .fullScreenCover(isPresented: $isPresented){
+                    StepView(recipe: $recipe, audio: $audio)
+                }
+            }
+            .ignoresSafeArea(.all)
+            Button{
+                isPresented.toggle()
                 
-                StatsComponent()
-                ListIngredientsComponent()
+            }
+            label: {
+                
+                ZStack{
+                    RoundedRectangle(cornerRadius: 30)
+                        .frame(width: 352, height: 50)
+                        .foregroundStyle(.mainGreen)
+                    Text("Começar a preparar")
+                        .foregroundStyle(Color.white)
+                        .font(.title2)
+                }
+            }
+           
+            .frame(width: geo.size.width * 1, height: geo.size.height * 1.9)
+            
+            .onReceive(speechAnalyzer.deltaText){ delta in
+                if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
+                    voiceCommands(delta: delta)
+                }
+                
+            }
         }
+//
+      
     }
+    
+    func voiceCommands(delta: String){
+        let tokens = delta
+            .split(separator: " ")
+            .map { String($0) }
+        
+        let backKeyWords = ["sair"]
+        let startKeyWords = ["comecar", "comeca", "iniciar", "inicia", "preparar", "cozinhar"]
+        
+        let backTotalMatches = tokens.contains{ backKeyWords.contains($0) }
+        let startTotalMatches = tokens.contains{ startKeyWords.contains($0) }
+        
+        if backTotalMatches{
+            dismiss()
+        }
+        if startTotalMatches{
+            isPresented = true
+        }
+        
+    }
+    
 }
 
 #Preview {
-    let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
-    SpecificationView(recipe: Recipe(id: 1, name: "", time: "", recipeImage: "suco de uva", security: [], tool: [], nutrients: [], ingredients: ingredients, steps: []), changeScreen: .constant(""))
-  
+    let ingredients: [Ingredients] = [Ingredients(name: "Cenoura", quantity: "1", unit: "1", image: "carrot")]
+    let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
+                        Tool(name: "microondas", image: "microwave")]
+    SpecificationView(recipe: Recipe(id: 1, name: "ovo mexico", time: "", recipeImage: "sanduiche", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []), audio: .constant(true))
+        .environmentObject(SpeechAnalyzer.shared)
+    
 }
+
+
+
+
+
+

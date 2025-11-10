@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct chefeApp: App {
+    @StateObject private var speechAnalyser = SpeechAnalyzer.shared
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            RecipesView()
+                .environmentObject(speechAnalyser)
         }
     }
 }

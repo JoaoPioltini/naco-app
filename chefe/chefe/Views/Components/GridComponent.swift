@@ -8,19 +8,37 @@
 import SwiftUI
 
 struct GridComponent: View {
-    @State var name: String
     @State var unStack: String?
+    var recipe: Recipe
     var body: some View {
-
-            Image(name)
-                .resizable()
-                .frame(width: 160, height: 138)
-                .clipShape(RoundedRectangle(
-                    cornerRadius: 16)
-                )
+        VStack{
+            if !recipe.recipeImage.isEmpty{
+                Image(recipe.recipeImage)
+                    .resizable()
+                    .frame(width: 160, height: 138)
+                    .clipShape(RoundedRectangle(
+                        cornerRadius: 16))
+            }
+            
+                
+            Text("\(recipe.name)")
+                .frame(width: 160)
+            
+                .lineLimit(1)
+                .foregroundStyle(.mainGreen)
+                .font(
+                Font.custom("SF Pro", size: 15)
+                .weight(.semibold))
+            
+            
+        }
     }
 }
 
 #Preview {
-    GridComponent(name: "suco de uva")
+    let ingredients: [Ingredients] = [Ingredients(name: "a", quantity: "1", unit: "1", image: "suco de uva")]
+    let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
+                        Tool(name: "microondas", image: "microwave")]
+    var security: Security = Security(dificulty: 3, supervision: true)
+    GridComponent(recipe: Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "sanduiche", security: [security], tool: tool, nutrients: [], ingredients: ingredients, steps: []))
 }
