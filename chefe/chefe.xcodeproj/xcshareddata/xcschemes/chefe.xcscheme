@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "D63B7F042EA194A2000FD4F1"
-               BuildableName = "Naco - Receitas passo a passo.app"
-               BlueprintName = "Naco - Receitas passo a passo"
+               BuildableName = "chefe.app"
+               BlueprintName = "chefe"
                ReferencedContainer = "container:chefe.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "D63B7F042EA194A2000FD4F1"
-            BuildableName = "Naco - Receitas passo a passo.app"
-            BlueprintName = "Naco - Receitas passo a passo"
+            BuildableName = "chefe.app"
+            BlueprintName = "chefe"
             ReferencedContainer = "container:chefe.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -62,8 +62,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "D63B7F042EA194A2000FD4F1"
-            BuildableName = "Naco - Receitas passo a passo.app"
-            BlueprintName = "Naco - Receitas passo a passo"
+            BuildableName = "chefe.app"
+            BlueprintName = "chefe"
             ReferencedContainer = "container:chefe.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
