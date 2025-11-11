@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 import AVFoundation
+import AVKit
 
 
 struct StepView: View {
@@ -22,6 +23,7 @@ struct StepView: View {
     @State var left: Bool = true
     @State var right: Bool = false
     @State var endRecipe: Bool = false
+    @State var isLoading: Bool = true
     var body: some View {
         GeometryReader{ geo in
             NavigationStack{
@@ -48,7 +50,7 @@ struct StepView: View {
                                 .foregroundStyle(.mainGreen)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.7)
-                                
+                            
                             Spacer()
                             Menu("",systemImage: "ellipsis"){
                                 MicrofoneToggle(microphone: $microphone)
@@ -76,67 +78,61 @@ struct StepView: View {
                         }
                         
                         
-                        ZStack{
-                            RoundedRectangle(cornerRadius: 15)
-                                .stroke(Color(.mainGreen), lineWidth: 2)
-                            if recipe.steps.indices.contains(stepCount){
-                                Image("\(recipe.id)_\(recipe.steps[stepCount].order)")
-                                    .resizable()
-                                    .clipShape(RoundedRectangle(cornerRadius: 15))
+                        
+                        if recipe.steps.indices.contains(stepCount){
+                            
+                            GifView(source: recipe.steps[stepCount].video, isLoading: $isLoading)
+                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(Color.mainGreen, lineWidth: 3))
+                                .frame(maxWidth: 900, maxHeight: 300)
+                                .padding(.horizontal)
                                 
-                                    
-                            }
+                            
                             
                         }
                         
-                        .scaledToFit()
-                        .aspectRatio(16/9, contentMode: .fit)
-                        .frame(maxWidth: 900, maxHeight: 300)
-                        
-        
                         Group {
-                          if hSize == .regular {
-                           
-                            ZStack(alignment: .center) {
-                              Image("chef")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(maxWidth: 480)
-                                .layoutPriority(0)
-
-                              if recipe.steps.indices.contains(stepCount) {
-                                Text(recipe.steps[stepCount].desc)
-                                  .font(.system(.title3, design: .rounded))
-                                  .multilineTextAlignment(.center)
-                                  .padding(.vertical, 14)
-                                  .padding(.horizontal, 16)
-                                  .frame(maxWidth: 520)
-                                  .fixedSize(horizontal: false, vertical: true)
-                                  .layoutPriority(1)
-                              }
+                            if hSize == .regular {
+                                
+                                ZStack(alignment: .center) {
+                                    Image("chef")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(maxWidth: 480)
+                                        .layoutPriority(0)
+                                    
+                                    if recipe.steps.indices.contains(stepCount) {
+                                        Text(recipe.steps[stepCount].desc)
+                                            .font(.system(.title3, design: .rounded))
+                                            .multilineTextAlignment(.center)
+                                            .padding(.vertical, 14)
+                                            .padding(.horizontal, 16)
+                                            .frame(maxWidth: 520)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                            .layoutPriority(1)
+                                    }
+                                }
+                                .padding(.horizontal)
+                            } else {
+                                
+                                ZStack {
+                                    Image("chef")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(maxHeight: 240)
+                                        .padding(.trailing)
+                                    
+                                    if recipe.steps.indices.contains(stepCount) {
+                                        Text(recipe.steps[stepCount].desc)
+                                            .font(.system(.body, design: .rounded))
+                                            .multilineTextAlignment(.center)
+                                            .padding(.bottom, 15)
+                                            .padding(.leading, 90)
+                                            .frame(maxWidth: 230)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                                //                            .padding(.horizontal)
                             }
-                            .padding(.horizontal)
-                          } else {
-                       
-                            ZStack {
-                              Image("chef")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(maxHeight: 240)
-                                .padding(.trailing)
-
-                              if recipe.steps.indices.contains(stepCount) {
-                                Text(recipe.steps[stepCount].desc)
-                                  .font(.system(.body, design: .rounded))
-                                  .multilineTextAlignment(.center)
-                                  .padding(.vertical, 10)
-                                  .padding(.leading, 80)
-                                  .frame(maxWidth: 200)
-                                  .fixedSize(horizontal: false, vertical: true)
-                              }
-                            }
-//                            .padding(.horizontal)
-                          }
                         }
                         .padding(.top, 6)
                         ProgressView(
@@ -146,8 +142,8 @@ struct StepView: View {
                         .progressViewStyle(GaugeProgressStyle())
                         .frame(maxWidth: 800)
                         .padding(.horizontal)
-
-                        HStack{
+                        
+                        HStack(spacing: 32){
                             Button{
                                 if(stepCount > 0){
                                     stepCount -= 1
@@ -161,7 +157,7 @@ struct StepView: View {
                             label:{
                                 ZStack{
                                     Circle()
-                                        .frame(width: 46)
+                                        .frame(maxWidth: 60)
                                         .foregroundStyle(!left ? Color(.mainGreen) : Color(.white))
                                     Image(systemName: "arrow.left")
                                         .foregroundStyle(!left ? Color(.white) : Color(.black))
@@ -169,10 +165,11 @@ struct StepView: View {
                             }
                             .disabled(left)
                             Button{
-                             
+                                
                                 if(stepCount == recipe.steps.count-1){
                                     endRecipe.toggle()
                                 }
+                                
                                 else if audio{
                                     playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
                                 }
@@ -182,7 +179,7 @@ struct StepView: View {
                                 if(stepCount == recipe.steps.count - 1){
                                     ZStack{
                                         Circle()
-                                            .frame(width: 86)
+                                            .frame(maxWidth: 100)
                                             .foregroundStyle(.mainGreen)
                                         Image(systemName: "checkmark")
                                             .font(Font.custom("", size: 32))
@@ -192,7 +189,7 @@ struct StepView: View {
                                 else{
                                     ZStack{
                                         Circle()
-                                            .frame(width: 86)
+                                            .frame(maxWidth: 100)
                                             .foregroundStyle(.mainGreen)
                                         Image(systemName: "arrow.trianglehead.clockwise")
                                             .font(Font.custom("", size: 32))
@@ -205,16 +202,20 @@ struct StepView: View {
                                 if(stepCount < recipe.steps.count - 1 ){
                                     stepCount += 1
                                     left = false
+                                    if (stepCount == recipe.steps.count - 1){
+                                        right = true
+                                    }
                                 }
                                 else{
                                     endRecipe.toggle()
+                                    
                                 }
                                 
                             }
                             label:{
                                 ZStack{
                                     Circle()
-                                        .frame(width: 46)
+                                        .frame(maxWidth: 60)
                                         .foregroundStyle(!right ? Color(.mainGreen) : Color(.white))
                                     Image(systemName: "arrow.right")
                                         .foregroundStyle(!right ? Color(.white) : Color(.black))
@@ -224,8 +225,8 @@ struct StepView: View {
                         }
                         .padding(.horizontal)
                         .padding(.top, 8)
-                      
-                    
+                        
+                        
                         .alert("Você tem certeza que quer sair da receita?", isPresented: $alert) {
                             Button("Sim", role: .destructive) {
                                 dismiss()
@@ -244,11 +245,10 @@ struct StepView: View {
                         }
                         Spacer()
                     }
-                
+                    
                 }
             }
         }
-        
         
         .onChange(of: stepCount){ _ in
             if audio, recipe.steps.indices.contains(stepCount){
@@ -266,9 +266,9 @@ struct StepView: View {
             if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
                 voiceCommands(delta: delta)
             }
-            
         }
     }
+    
     private func voiceCommands(delta: String){
         let tokens = delta
             .split(separator: " ")
@@ -280,6 +280,7 @@ struct StepView: View {
         ]
         
         let prevKeywords = [
+            
             "volta", "voltar", "anterior",
             "antes", "atras", "retorna", "retornar"
         ]
@@ -298,11 +299,25 @@ struct StepView: View {
         let securityDificulty = recipe.security.compactMap{ $0.dificulty}
         
         if totalNextMatches && securityDificulty[0] > 0{
-            stepCount+=1
+            if(stepCount < recipe.steps.count - 1 ){
+                stepCount += 1
+                left = false
+                if (stepCount == recipe.steps.count - 1){
+                    right = true
+                }
+            }
+            else{
+                endRecipe.toggle()
+                
+            }
         }
         if totalPrevMatches{
-            if stepCount > 0 {
-                stepCount-=1
+            if(stepCount > 0){
+                stepCount -= 1
+                right = false
+                if (stepCount == 0){
+                    left = true
+                }
             }
         }
         if totalKeepMatches && audio{
@@ -323,6 +338,6 @@ struct StepView: View {
     @Previewable let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                                      Tool(name: "microondas", image: "microwave")]
     @Previewable let step: [Steps] = [Steps(order: 1, desc: "é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 2, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 3, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: "")]
-    StepView(recipe: .constant(Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: step)), audio: .constant(true))
+    StepView(recipe: .constant(Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: step)), audio: .constant(true), isLoading: true)
         .environmentObject(SpeechAnalyzer.shared)
 }

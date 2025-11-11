@@ -45,7 +45,7 @@
             {
                 "order": 1,
                 "desc": "Pegue o saco de pão e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V1/1_1.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -53,55 +53,63 @@
             {
                 "order": 2,
                 "desc": "Pegue um prato e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V1/1_2.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
             },
             {
                 "order": 3,
-                "desc": "Pegue o queijo e o peito de peru e coloque sobre a mesa",
-                "video": "NULL",
+                "desc": "Pegue o pão e coloque no prato.",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_3.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
             },
             {
                 "order": 4,
-                "desc": "Pegue uma fatia de queijo e Dobre a fatia de queijo",
-                "video": "NULL",
+                "desc": "Pegue o queijo e o peito de peru e coloque sobre a mesa",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V1/1_3.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
             },
             {
                 "order": 5,
-                "desc": "Pegue duas fatias de peito de peru e Dobre as duas fatias de peito de peru.",
-                "video": "NULL",
+                "desc": "Pegue uma fatia de queijo e Dobre a fatia de queijo",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V1/1_4.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
             },
             {
                 "order": 6,
-                "desc": "Pegue uma fatia do pão e coloque uma em cima da outra.",
-                "video": "NULL",
+                "desc": "Pegue duas fatias de peito de peru e Dobre as duas fatias de peito de peru.",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V1/1_5.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
             },
             {
                 "order": 7,
-                "desc": "Pressione levemente com as mãos para fixar os ingredientes.",
-                "video": "NULL",
+                "desc": "Pegue uma fatia do pão e coloque uma em cima da outra.",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V1/1_6.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
             },
             {
                 "order": 8,
+                "desc": "Pressione levemente com as mãos para fixar os ingredientes.",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V1/1_7.gif",
+                "textVoice": "NULL",
+                "voiceOver": "NULL",
+                "speech": "NULL"
+            },
+            {
+                "order": 9,
                 "desc": "E está pronto, aproveite seu sanduíche! E não esqueça de arrumar a bagunça depois!",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V1/1_8.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -111,7 +119,7 @@
  
     {
         "id": 2,
-        "name": "Pão com Requeijão e Orégano",
+        "name": "Pão com Requeijão",
         "time": "3 minutos",
         "recipeImage": "paocomrequeijaoeoregano",
         "recipeDesc": "desc",
@@ -159,7 +167,7 @@
             {
                 "order": 1,
                 "desc": "Pegue um prato. E Coloque o prato sobre a bancada.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_1.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -167,7 +175,7 @@
             {
                 "order": 2,
                 "desc": "Pegue o saco de pão e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_2.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -175,7 +183,7 @@
             {
                 "order": 3,
                 "desc": "Abra o saco de pão, pegue duas fatias de pão e coloque as duas fatias de pão em cima do prato, colocando-as lado a lado.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_3.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -183,7 +191,7 @@
             {
                 "order": 4,
                 "desc": "Pegue o requeijão, coloque o requeijão sobre a bancada.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_4.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -191,7 +199,7 @@
             {
                 "order": 5,
                 "desc": "Abra o requeijão com cuidado para não derrubar.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_5.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -199,7 +207,7 @@
             {
                 "order": 6,
                 "desc": "Pegue uma colher para te auxiliar .",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_6.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -207,7 +215,7 @@
             {
                 "order": 7,
                 "desc": "Com a colher, pegue um pouco de requeijão e espalhe o requeijão em uma fatia de pão.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_7.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -215,7 +223,7 @@
             {
                 "order": 8,
                 "desc": "Pegue mais um pouco de requeijão e espalhe na outra fatia do pão.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_8.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -223,7 +231,7 @@
             {
                 "order": 9,
                 "desc": "Pegue o orégano e abra o pacote com cuidado.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_9.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -231,7 +239,7 @@
             {
                 "order": 10,
                 "desc": "Polvilhe uma pitada orégano por cima do requeijão.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_10.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -239,7 +247,7 @@
             {
                 "order": 11,
                 "desc": "Junte as duas fatias de pão.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_11.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -247,7 +255,7 @@
             {
                 "order": 12,
                 "desc": "Esta pronto! Aproveite sua receita!",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V2/2_12.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -302,7 +310,7 @@
             {
                 "order": 1,
                 "desc": "Pegue um prato e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V3/3_1.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -310,15 +318,15 @@
             {
                 "order": 2,
                 "desc": "Pegue uma banana, descasque a banana e coloque a banana sobre o prato",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V3/3_2.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
             },
             {
                 "order": 3,
-                "desc": "MPegue um garfo e amasse a banana com o garfo.",
-                "video": "NULL",
+                "desc": "Pegue um garfo e amasse a banana com o garfo.",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V3/3_3.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -326,7 +334,7 @@
             {
                 "order": 4,
                 "desc": "Pegue o saquinho de canela em pó e abra o saquinho de canela em pó.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V3/3_4.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -334,7 +342,7 @@
             {
                 "order": 5,
                 "desc": "Com a ponta dos dedos, coloque canela sobre a banana. Tenha cuidado com a quantidade de canela!",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V3/3_5.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -342,7 +350,7 @@
             {
                 "order": 6,
                 "desc": "Esta pronto! Aproveite a sua receita de banana com canela!",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V3/3_6.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -351,7 +359,7 @@
     },
     {
         "id": 4,
-        "name": "Torrada com manteiga e mel",
+        "name": "Torrada especial",
         "time": "2 Minutos",
         "recipeImage": "torradacommanteigaemel",
         "recipeDesc": "desc",
@@ -401,7 +409,7 @@
             {
                 "order": 1,
                 "desc": "Pegue um prato e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_1.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -409,7 +417,7 @@
             {
                 "order": 2,
                 "desc": "Coloque sobre a mesa a embalagem de torrada e abra.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_2.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -417,7 +425,7 @@
             {
                 "order": 3,
                 "desc": "Pegue duas fatias de torrada e coloque sobre o prato.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_3.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -425,7 +433,7 @@
             {
                 "order": 4,
                 "desc": "Pegue uma colher e coloque sobre a mesa .",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_4.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -433,7 +441,7 @@
             {
                 "order": 5,
                 "desc": "Pegue a manteiga/margarina, coloque sobre a mesa e abra.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_5.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -441,7 +449,7 @@
             {
                 "order": 6,
                 "desc": "Com a colher, pegue um pouco de margarina e passe sobre a torrada.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_6.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -449,7 +457,7 @@
             {
                 "order": 7,
                 "desc": "Pegue o pote de mel e deixe escorrer mel sobre a torrada.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_7.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -457,7 +465,7 @@
             {
                 "order": 8,
                 "desc": "Com a colher, ajude o mel a se espalhar sobre a torrada.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_8.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -465,7 +473,7 @@
             {
                 "order": 9,
                 "desc": "Não esqueça de organizar a cozinha!",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_9.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -473,7 +481,7 @@
             {
                 "order": 10,
                 "desc": "Está pronto! Aproveite seu lanche!",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V4/4_10.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -526,7 +534,7 @@
             {
                 "order": 1,
                 "desc": "Pegue uma bacia e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_1.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -534,7 +542,7 @@
             {
                 "order": 2,
                 "desc": "Pegue o leite e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_2.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -542,7 +550,7 @@
             {
                 "order": 3,
                 "desc": "Coloque um pouco leite na bacia, cuidado para não derrubar.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_3.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -550,7 +558,7 @@
             {
                 "order": 4,
                 "desc": "Pegue uma colher e a farinha láctea.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_4.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -558,7 +566,7 @@
             {
                 "order": 5,
                 "desc": "Adicione 2 colheres de farinha láctea na bacia.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_5.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -566,7 +574,7 @@
             {
                 "order": 6,
                 "desc": "Misture bem o leite e a farinha com a colher.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_6.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -574,7 +582,7 @@
             {
                 "order": 7,
                 "desc": "Misture até ficar homogêneo.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_7.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -582,7 +590,7 @@
             {
                 "order": 8,
                 "desc": "Pegue 3 morangos.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_8.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -590,7 +598,7 @@
             {
                 "order": 9,
                 "desc": "Com as pontas dos os dedos, puxe o cabo de cada morango.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_9.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -598,7 +606,7 @@
             {
                 "order": 10,
                 "desc": "Coloque os morangos na bacia.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_10.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -606,7 +614,7 @@
             {
                 "order": 11,
                 "desc": "Não esqueça de arrumar a sua bancada.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_11.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -614,7 +622,7 @@
             {
                 "order": 12,
                 "desc": "Está pronto seu mingau! Aproveite!",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V5/5_12.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -672,7 +680,7 @@
             {
                 "order": 1,
                 "desc": "Pegue o leite e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_1.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -680,7 +688,7 @@
             {
                 "order": 2,
                 "desc": "Pegue um copo e coloque sobre a mesa.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_2.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -688,7 +696,7 @@
             {
                 "order": 3,
                 "desc": "Preencha o copo com leite, cuidado para não derrubar.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_3.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -696,7 +704,7 @@
             {
                 "order": 4,
                 "desc": "Não esqueça de fechar o leite. ",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_4.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -704,7 +712,7 @@
             {
                 "order": 5,
                 "desc": "pegue o achocolatado e uma colher.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_5.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -712,7 +720,7 @@
             {
                 "order": 6,
                 "desc": "Adicione duas colheres de achocolatado no copo.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_6.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -720,7 +728,7 @@
             {
                 "order": 7,
                 "desc": "Misture bem o leite e o achocolatado com a colher.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_7.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -728,7 +736,7 @@
             {
                 "order": 8,
                 "desc": "Pegue duas pedras de gelo e adicione no copo.",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_8.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
@@ -736,7 +744,7 @@
             {
                 "order": 9,
                 "desc": "Está pronto! Aproveite sua bebida refrescante! E não se esqueça de arrumar a bagunça depois!",
-                "video": "NULL",
+                "video": "https://github.com/JoaoPioltini/chefe_dudu_videos/releases/download/V6/6_9.gif",
                 "textVoice": "NULL",
                 "voiceOver": "NULL",
                 "speech": "NULL"
