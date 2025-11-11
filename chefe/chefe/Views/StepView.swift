@@ -25,244 +25,250 @@ struct StepView: View {
     @State var endRecipe: Bool = false
     @State var isLoading: Bool = true
     var body: some View {
-            GeometryReader{ geo in
-                NavigationStack{
-                    ZStack{
-                        Image("Background")
-                            .resizable()
-                            .opacity(0.8)
-                            .ignoresSafeArea(.all)
-                        
-                        VStack{
-                            HStack(spacing: .zero){
-                                Button{
-                                    alert.toggle()
-                                }
-                                label: {
-                                    Image(systemName: "x.circle")
-                                        .font(Font.custom("SF Pro", size: 38))
-                                        .foregroundStyle(.mainGreen)
-                                }
-                                .padding(.leading, 16)
-                                Spacer()
-                                Text("\(recipe.name)")
-                                    .font(Font.custom("SF Pro", size: 28))
+        GeometryReader{ geo in
+            NavigationStack{
+                ZStack{
+                    Image("Background")
+                        .resizable()
+                        .opacity(0.8)
+                        .ignoresSafeArea(.all)
+                    
+                    VStack{
+                        HStack(spacing: .zero){
+                            Button{
+                                alert.toggle()
+                            }
+                            label: {
+                                Image(systemName: "x.circle")
+                                    .font(Font.custom("SF Pro", size: 38))
                                     .foregroundStyle(.mainGreen)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.7)
-                                
-                                Spacer()
-                                Menu("",systemImage: "ellipsis"){
-                                    MicrofoneToggle(microphone: $microphone)
-                                    Button(){
-                                        audio.toggle()
-                                    }
-                                    label:{
-                                        if(audio == true){
-                                            Image(systemName: "speaker.wave.2.fill")
-                                            Text("Leitura ligada")
-                                        }
-                                        else{
-                                            HStack{
-                                                Image(systemName: "speaker.slash.fill")
-                                                Text("Leitura desligada")
-                                            }
-                                        }
-                                    }
-                                }
-                                .menuStyle(.borderlessButton)
-                                .font(Font.custom("SF Pro", size: 22))
-                                .foregroundStyle(Color.mainGreen)
-                                .padding(.trailing, 19)
-                                
                             }
-                            
-                            
-                            
-                            if recipe.steps.indices.contains(stepCount){
-                                
-                                GifView(source: recipe.steps[stepCount].video, isLoading: $isLoading)
-                                    .overlay(RoundedRectangle(cornerRadius: 15).stroke(Color.mainGreen, lineWidth: 3))
-                                    .frame(maxWidth: 900, maxHeight: 300)
-                                    .padding(.horizontal)
-                                
-                                
-                            }
-                            
-                            Group {
-                                if hSize == .regular {
-                                    
-                                    ZStack(alignment: .center) {
-                                        Image("chef")
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(maxWidth: 480)
-                                            .layoutPriority(0)
-                                        
-                                        if recipe.steps.indices.contains(stepCount) {
-                                            Text(recipe.steps[stepCount].desc)
-                                                .font(.system(.title3, design: .rounded))
-                                                .multilineTextAlignment(.center)
-                                                .padding(.vertical, 14)
-                                                .padding(.horizontal, 16)
-                                                .frame(maxWidth: 520)
-                                                .fixedSize(horizontal: false, vertical: true)
-                                                .layoutPriority(1)
-                                        }
-                                    }
-                                    .padding(.horizontal)
-                                } else {
-                                    
-                                    ZStack {
-                                        Image("chef")
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(maxHeight: 240)
-                                            .padding(.trailing)
-                                        
-                                        if recipe.steps.indices.contains(stepCount) {
-                                            Text(recipe.steps[stepCount].desc)
-                                                .font(.system(.body, design: .rounded))
-                                                .multilineTextAlignment(.center)
-                                                .padding(.vertical, 10)
-                                                .padding(.leading, 80)
-                                                .frame(maxWidth: 200)
-                                                .fixedSize(horizontal: false, vertical: true)
-                                        }
-                                    }
-                                    //                            .padding(.horizontal)
-                                }
-                            }
-                            .padding(.top, 6)
-                            ProgressView(
-                                value: Double(min(stepCount + 1, recipe.steps.count)),
-                                total: Double(max(1, recipe.steps.count))
-                            )
-                            .progressViewStyle(GaugeProgressStyle())
-                            .frame(maxWidth: 800)
-                            .padding(.horizontal)
-                            
-                            HStack{
-                                Button{
-                                    if(stepCount > 0){
-                                        stepCount -= 1
-                                        right = false
-                                        if (stepCount == 0){
-                                            left = true
-                                        }
-                                    }
-                                    
-                                }
-                                label:{
-                                    ZStack{
-                                        Circle()
-                                            .frame(width: 46)
-                                            .foregroundStyle(!left ? Color(.mainGreen) : Color(.white))
-                                        Image(systemName: "arrow.left")
-                                            .foregroundStyle(!left ? Color(.white) : Color(.black))
-                                    }
-                                }
-                                .disabled(left)
-                                Button{
-                                    
-                                    if(stepCount == recipe.steps.count-1){
-                                        endRecipe.toggle()
-                                    }
-                                    else if audio{
-                                        playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
-                                    }
-                                    
-                                }
-                                label: {
-                                    if(stepCount == recipe.steps.count - 1){
-                                        ZStack{
-                                            Circle()
-                                                .frame(width: 86)
-                                                .foregroundStyle(.mainGreen)
-                                            Image(systemName: "checkmark")
-                                                .font(Font.custom("", size: 32))
-                                                .foregroundStyle(.white)
-                                        }
-                                    }
-                                    else{
-                                        ZStack{
-                                            Circle()
-                                                .frame(width: 86)
-                                                .foregroundStyle(.mainGreen)
-                                            Image(systemName: "arrow.trianglehead.clockwise")
-                                                .font(Font.custom("", size: 32))
-                                                .foregroundStyle(.white)
-                                        }
-                                    }
-                                }
-                                
-                                Button{
-                                    if(stepCount < recipe.steps.count - 1 ){
-                                        stepCount += 1
-                                        left = false
-                                    }
-                                    else{
-                                        endRecipe.toggle()
-                                    }
-                                    
-                                }
-                                label:{
-                                    ZStack{
-                                        Circle()
-                                            .frame(width: 46)
-                                            .foregroundStyle(!right ? Color(.mainGreen) : Color(.white))
-                                        Image(systemName: "arrow.right")
-                                            .foregroundStyle(!right ? Color(.white) : Color(.black))
-                                    }
-                                }
-                                .disabled(right)
-                            }
-                            .padding(.horizontal)
-                            .padding(.top, 8)
-                            
-                            
-                            .alert("Você tem certeza que quer sair da receita?", isPresented: $alert) {
-                                Button("Sim", role: .destructive) {
-                                    dismiss()
-                                }
-                                Button("Não", role: .cancel) {
-                                    
-                                }
-                            }
-                            .alert("Gostaria de voltar ao menu?", isPresented: $endRecipe){
-                                Button("Continuar na receita", role: .cancel){
-                                    
-                                }
-                                Button("Voltar ao menu"){
-                                    dismiss()
-                                }
-                            }
+                            .padding(.leading, 16)
                             Spacer()
+                            Text("\(recipe.name)")
+                                .font(Font.custom("SF Pro", size: 28))
+                                .foregroundStyle(.mainGreen)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                            
+                            Spacer()
+                            Menu("",systemImage: "ellipsis"){
+                                MicrofoneToggle(microphone: $microphone)
+                                Button(){
+                                    audio.toggle()
+                                }
+                                label:{
+                                    if(audio == true){
+                                        Image(systemName: "speaker.wave.2.fill")
+                                        Text("Leitura ligada")
+                                    }
+                                    else{
+                                        HStack{
+                                            Image(systemName: "speaker.slash.fill")
+                                            Text("Leitura desligada")
+                                        }
+                                    }
+                                }
+                            }
+                            .menuStyle(.borderlessButton)
+                            .font(Font.custom("SF Pro", size: 22))
+                            .foregroundStyle(Color.mainGreen)
+                            .padding(.trailing, 19)
+                            
                         }
                         
+                        
+                        
+                        if recipe.steps.indices.contains(stepCount){
+                            
+                            GifView(source: recipe.steps[stepCount].video, isLoading: $isLoading)
+                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(Color.mainGreen, lineWidth: 3))
+                                .frame(maxWidth: 900, maxHeight: 300)
+                                .padding(.horizontal)
+                                
+                            
+                            
+                        }
+                        
+                        Group {
+                            if hSize == .regular {
+                                
+                                ZStack(alignment: .center) {
+                                    Image("chef")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(maxWidth: 480)
+                                        .layoutPriority(0)
+                                    
+                                    if recipe.steps.indices.contains(stepCount) {
+                                        Text(recipe.steps[stepCount].desc)
+                                            .font(.system(.title3, design: .rounded))
+                                            .multilineTextAlignment(.center)
+                                            .padding(.vertical, 14)
+                                            .padding(.horizontal, 16)
+                                            .frame(maxWidth: 520)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                            .layoutPriority(1)
+                                    }
+                                }
+                                .padding(.horizontal)
+                            } else {
+                                
+                                ZStack {
+                                    Image("chef")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(maxHeight: 240)
+                                        .padding(.trailing)
+                                    
+                                    if recipe.steps.indices.contains(stepCount) {
+                                        Text(recipe.steps[stepCount].desc)
+                                            .font(.system(.body, design: .rounded))
+                                            .multilineTextAlignment(.center)
+                                            .padding(.bottom, 15)
+                                            .padding(.leading, 90)
+                                            .frame(maxWidth: 230)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                                //                            .padding(.horizontal)
+                            }
+                        }
+                        .padding(.top, 6)
+                        ProgressView(
+                            value: Double(min(stepCount + 1, recipe.steps.count)),
+                            total: Double(max(1, recipe.steps.count))
+                        )
+                        .progressViewStyle(GaugeProgressStyle())
+                        .frame(maxWidth: 800)
+                        .padding(.horizontal)
+                        
+                        HStack(spacing: 32){
+                            Button{
+                                if(stepCount > 0){
+                                    stepCount -= 1
+                                    right = false
+                                    if (stepCount == 0){
+                                        left = true
+                                    }
+                                }
+                                
+                            }
+                            label:{
+                                ZStack{
+                                    Circle()
+                                        .frame(maxWidth: 60)
+                                        .foregroundStyle(!left ? Color(.mainGreen) : Color(.white))
+                                    Image(systemName: "arrow.left")
+                                        .foregroundStyle(!left ? Color(.white) : Color(.black))
+                                }
+                            }
+                            .disabled(left)
+                            Button{
+                                
+                                if(stepCount == recipe.steps.count-1){
+                                    endRecipe.toggle()
+                                }
+                                
+                                else if audio{
+                                    playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+                                }
+                                
+                            }
+                            label: {
+                                if(stepCount == recipe.steps.count - 1){
+                                    ZStack{
+                                        Circle()
+                                            .frame(maxWidth: 100)
+                                            .foregroundStyle(.mainGreen)
+                                        Image(systemName: "checkmark")
+                                            .font(Font.custom("", size: 32))
+                                            .foregroundStyle(.white)
+                                    }
+                                }
+                                else{
+                                    ZStack{
+                                        Circle()
+                                            .frame(maxWidth: 100)
+                                            .foregroundStyle(.mainGreen)
+                                        Image(systemName: "arrow.trianglehead.clockwise")
+                                            .font(Font.custom("", size: 32))
+                                            .foregroundStyle(.white)
+                                    }
+                                }
+                            }
+                            
+                            Button{
+                                if(stepCount < recipe.steps.count - 1 ){
+                                    stepCount += 1
+                                    left = false
+                                    if (stepCount == recipe.steps.count - 1){
+                                        right = true
+                                    }
+                                }
+                                else{
+                                    endRecipe.toggle()
+                                    
+                                }
+                                
+                            }
+                            label:{
+                                ZStack{
+                                    Circle()
+                                        .frame(maxWidth: 60)
+                                        .foregroundStyle(!right ? Color(.mainGreen) : Color(.white))
+                                    Image(systemName: "arrow.right")
+                                        .foregroundStyle(!right ? Color(.white) : Color(.black))
+                                }
+                            }
+                            .disabled(right)
+                        }
+                        .padding(.horizontal)
+                        .padding(.top, 8)
+                        
+                        
+                        .alert("Você tem certeza que quer sair da receita?", isPresented: $alert) {
+                            Button("Sim", role: .destructive) {
+                                dismiss()
+                            }
+                            Button("Não", role: .cancel) {
+                                
+                            }
+                        }
+                        .alert("Gostaria de voltar ao menu?", isPresented: $endRecipe){
+                            Button("Continuar na receita", role: .cancel){
+                                
+                            }
+                            Button("Voltar ao menu"){
+                                dismiss()
+                            }
+                        }
+                        Spacer()
                     }
-                }
-            }
-            
-            .onChange(of: stepCount){ _ in
-                if audio, recipe.steps.indices.contains(stepCount){
-                    playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
-                }
-                
-            }
-            .onAppear(){
-                if audio, recipe.steps.indices.contains(stepCount){
-                    playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
-                }
-                print("\(recipe.id)_\(recipe.steps[stepCount].order)")
-            }
-            .onReceive(speechAnalyzer.deltaText){ delta in
-                if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                    voiceCommands(delta: delta)
+                    
                 }
             }
         }
         
+        .onChange(of: stepCount){ _ in
+            if audio, recipe.steps.indices.contains(stepCount){
+                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            }
+            
+        }
+        .onAppear(){
+            if audio, recipe.steps.indices.contains(stepCount){
+                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            }
+            print("\(recipe.id)_\(recipe.steps[stepCount].order)")
+        }
+        .onReceive(speechAnalyzer.deltaText){ delta in
+            if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
+                voiceCommands(delta: delta)
+            }
+        }
+    }
+    
     private func voiceCommands(delta: String){
         let tokens = delta
             .split(separator: " ")
@@ -274,6 +280,7 @@ struct StepView: View {
         ]
         
         let prevKeywords = [
+            
             "volta", "voltar", "anterior",
             "antes", "atras", "retorna", "retornar"
         ]
@@ -292,11 +299,25 @@ struct StepView: View {
         let securityDificulty = recipe.security.compactMap{ $0.dificulty}
         
         if totalNextMatches && securityDificulty[0] > 0{
-            stepCount+=1
+            if(stepCount < recipe.steps.count - 1 ){
+                stepCount += 1
+                left = false
+                if (stepCount == recipe.steps.count - 1){
+                    right = true
+                }
+            }
+            else{
+                endRecipe.toggle()
+                
+            }
         }
         if totalPrevMatches{
-            if stepCount > 0 {
-                stepCount-=1
+            if(stepCount > 0){
+                stepCount -= 1
+                right = false
+                if (stepCount == 0){
+                    left = true
+                }
             }
         }
         if totalKeepMatches && audio{
