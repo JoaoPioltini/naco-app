@@ -22,13 +22,12 @@ struct GaugeProgressStyle: ProgressViewStyle {
     func makeBody(configuration: Configuration) -> some View {
         return ZStack(alignment: .leading) {
             RoundedRectangle(cornerRadius: 30)
+                .foregroundStyle(cor)
+                .frame(width: 300 * CGFloat(configuration.fractionCompleted ?? 0.0), height: 10)
+            RoundedRectangle(cornerRadius: 30)
                 .stroke(strokeColor, style: StrokeStyle(lineWidth: strokeWidth, lineCap: .square))
                 .frame(width: 300, height: 10)
             
-            RoundedRectangle(cornerRadius: 30)
-                .foregroundStyle(cor)
-                
-                .frame(width: 300 * CGFloat(configuration.fractionCompleted ?? 0.0), height: 10)
         }
     }
 }
