@@ -27,8 +27,8 @@ struct DataService {
         
         do{
             let data = try Data(contentsOf: url)
-            let exerciseObjects = try JSONDecoder().decode([Recipe].self, from: data)
-            return .success(exerciseObjects)
+            let objects = try JSONDecoder().decode([Recipe].self, from: data)
+            return .success(objects)
         }
         catch{
             throw RequestError.errorRequest(error: error.localizedDescription)

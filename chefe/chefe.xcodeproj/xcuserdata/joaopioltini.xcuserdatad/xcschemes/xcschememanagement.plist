@@ -12,6 +12,14 @@
 		<key>chefe.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
+<<<<<<< Updated upstream
+=======
+			<integer>0</integer>
+		</dict>
+		<key>no_debug.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+>>>>>>> Stashed changes
 			<integer>1</integer>
 		</dict>
 	</dict>

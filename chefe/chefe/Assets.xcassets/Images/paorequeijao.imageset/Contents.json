@@ -1,7 +1,11 @@
 {
   "images" : [
     {
+<<<<<<< Updated upstream:chefe/chefe/Assets.xcassets/Images/paorequeijao.imageset/Contents.json
       "filename" : "paorequeijao.jpg",
+=======
+      "filename" : "Imagem 11-11-2025 às 14.20 2.png",
+>>>>>>> Stashed changes:chefe/chefe/Assets.xcassets/Images/mingaucommorangos.imageset/Contents.json
       "idiom" : "universal",
       "scale" : "1x"
     },

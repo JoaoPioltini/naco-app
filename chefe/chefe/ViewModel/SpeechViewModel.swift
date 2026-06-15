@@ -4,104 +4,163 @@
 //
 //  Created by João Pedro Pioltini de Oliveira on 03/11/25.
 //
-import Combine
-import SwiftUI
 
-class SpeechViewModel: ObservableObject{
-    @StateObject var speechAnalyzer = SpeechAnalyzer.shared
-    @Published var recognizedText: String?
-    @Published var isProcessing: Bool = false
-    
-    func start(){
+import Combine
+import Foundation
+
+///enum with all the actions that the app can do with the user's speech
+enum SpeechCommand {
+    case openRecipe(Recipe)
+    case startCooking
+    case nextStep
+    case previousStep
+    case repeatStep
+    case exit
+    case none
+}
+
+/// Interprets recognized speech and converts it into app commands.
+final class SpeechViewModel: ObservableObject {
+    /// Shared speech recognition service used to start, stop and clear recognition.
+    private let speechAnalyzer = SpeechAnalyzer.shared
+    private var speechBuffer = ""
+
+    private let nextKeywords = [
+        "proximo", "proxima", "seguinte",
+        "pula", "depois", "frente", "pronto"
+    ]
+
+    private let previousKeywords = [
+        "volta", "voltar", "anterior",
+        "antes", "atras", "retorna", "retornar"
+    ]
+
+    private let repeatKeywords = [
+        "repete", "mantem", "novamente",
+        "refaz", "refazer", "replay"
+    ]
+
+    private let startKeywords = [
+        "comecar", "comeca", "iniciar",
+        "inicia", "preparar", "cozinhar"
+    ]
+
+    private let exitKeywords = [
+        "sair", "fechar"
+    ]
+
+    func start() {
         speechAnalyzer.start()
     }
-    
-    func stop(){
+
+    func stop() {
         speechAnalyzer.stop()
     }
-    
-    func clearRecognizedText(){
+
+    func clearRecognizedText() {
         speechAnalyzer.clearRecognizedText()
     }
-    
-     func nextStep(stepCount: inout Int, nextCount: inout Int, previousCount: inout Int, keepCount: inout Int, recipe: Recipe) {
-        guard let rawText = speechAnalyzer.recognizedText,
-              rawText.isEmpty == false else {
-            print("nextStep: sem texto, saindo")
-            return
+
+    func command(from delta: String) -> SpeechCommand {
+        ///splits text into tokens
+        let tokens = tokenize(delta)
+
+        if containsAny(tokens, in: exitKeywords) {
+            return .exit
         }
-        
-        let cleaned = rawText
+
+        if containsAny(tokens, in: startKeywords) {
+            return .startCooking
+        }
+
+        if containsAny(tokens, in: nextKeywords) {
+            return .nextStep
+        }
+
+        if containsAny(tokens, in: previousKeywords) {
+            return .previousStep
+        }
+
+        if containsAny(tokens, in: repeatKeywords) {
+            return .repeatStep
+        }
+
+        return .none
+    }
+
+    /// The method normalizes the recognized text, appends it to an internal
+
+     /// buffer and compares the result with the available recipe names.
+    func recipeCommand(from delta: String, recipes: [Recipe]) -> SpeechCommand {
+        let normalizedDelta = normalize(delta)
+
+        guard normalizedDelta.isEmpty == false else {
+            return .none
+        }
+        guard speechAnalyzer.isOn, speechAnalyzer.isProcessing else {
+               return .none
+           }
+        //accumulates in the buffer
+        speechBuffer += " " + normalizedDelta
+        trimBuffer()
+
+        let candidates = recipes.map { recipe in
+            let normalizedName = normalize(recipe.name)
+            let tokens = normalizedName.split(separator: " ").map(String.init)
+
+            return (recipe: recipe, name: normalizedName, tokens: tokens)
+        }
+        .sorted { $0.name.count > $1.name.count }
+
+        for candidate in candidates {
+            if speechBuffer.contains(candidate.name) {
+                speechBuffer = ""
+                return .openRecipe(candidate.recipe)
+            }
+
+            let requiredMatches = candidate.tokens.count == 1 ? 1 : 2
+
+            let matches = candidate.tokens.filter {
+                speechBuffer.contains($0)
+            }.count
+
+            if matches >= requiredMatches {
+                speechBuffer = ""
+                return .openRecipe(candidate.recipe)
+            }
+        }
+
+        return .none
+    }
+
+    /// Normalizes text to improve speech command matching.
+    func normalize(_ text: String) -> String {
+        text
             .lowercased()
+            .folding(options: .diacriticInsensitive, locale: .current)
             .replacingOccurrences(of: ",", with: " ")
             .replacingOccurrences(of: ".", with: " ")
             .replacingOccurrences(of: "!", with: " ")
             .replacingOccurrences(of: "?", with: " ")
-            .replacingOccurrences(of: "á", with: "a")
-            .replacingOccurrences(of: "à", with: "a")
-            .replacingOccurrences(of: "â", with: "a")
-            .replacingOccurrences(of: "ã", with: "a")
-            .replacingOccurrences(of: "é", with: "e")
-            .replacingOccurrences(of: "ê", with: "e")
-            .replacingOccurrences(of: "í", with: "i")
-            .replacingOccurrences(of: "ó", with: "o")
             .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
-        var tokens = cleaned
+    /// Splits a normalized text into individual word tokens.
+    private func tokenize(_ text: String) -> [String] {
+        normalize(text)
             .split(separator: " ")
-            .map { String($0) }
+            .map(String.init)
+    }
 
-        print("nextStep: tokens =", tokens)
+    ///checks if there is any word present in the keywords
+    private func containsAny(_ tokens: [String], in keywords: [String]) -> Bool {
+        tokens.contains { keywords.contains($0) }
+    }
 
-        let nextKeywords = [
-            "proximo", "proxima", "seguinte",
-            "pula", "depois", "frente", "pronto"
-        ]
-
-        let prevKeywords = [
-            "volta", "voltar", "anterior",
-            "antes", "atras", "retorna", "retornar"
-        ]
-        
-        let keepKeywords = [
-            "repete", "mantem", "novamente",
-            "refaz", "refazer", "replay"
-        ]
-
-        let totalNextMatches = tokens.filter { nextKeywords.contains($0) }.count
-        let totalPrevMatches = tokens.filter { prevKeywords.contains($0) }.count
-        let totalKeepMatches = tokens.filter { keepKeywords.contains($0) }.count
-
-
-        print("next=\(totalNextMatches) prev=\(totalPrevMatches)")
-        print("counters: nextCount=\(nextCount) previousCount=\(previousCount) stepCount=\(stepCount)")
-
-        let next = totalNextMatches - nextCount
-        let securityDificulty = recipe.security.compactMap{ $0.dificulty}
-        
-        if next > 0  && next < securityDificulty[0]{
-            stepCount += 1
-            nextCount = totalNextMatches
-            print("stepCount agora é \(stepCount)")
+    /// Keeps the speech buffer within a safe size limit.
+    private func trimBuffer() {
+        if speechBuffer.count > 300 {
+            speechBuffer.removeFirst(speechBuffer.count - 300)
         }
-
-        let prev = totalPrevMatches - previousCount
-        if prev > 0 {
-            if stepCount > 0 {
-                stepCount -= 1
-            }
-            previousCount = totalPrevMatches
-            print("stepCount agora é \(stepCount)")
-        }
-        
-        let keep = totalKeepMatches - keepCount
-        if keep>0{
-            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
-        }
-        
-        
-        tokens = [""]
     }
 }
-
-

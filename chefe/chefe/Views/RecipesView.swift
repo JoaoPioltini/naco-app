@@ -8,24 +8,49 @@
 import SwiftUI
 import Combine
 
+<<<<<<< Updated upstream
+=======
+
+///Main screen responsible for displaying and searching the avaliable recipes
+////// The view integrates three main features:
+
+/// - Grid visualization of recipes loaded from `DataViewModel`.
+
+/// - Text-based search using SwiftUI's native search interface.
+
+/// - Voice command navigation through `SpeechViewModel`
+>>>>>>> Stashed changes
 struct RecipesView: View {
-    
     @StateObject var vm = DataViewModel()
+    @StateObject var speechVM = SpeechViewModel()
     @Environment(\.dismissSearch) var dismissSearch
     @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
     let columns = [
         GridItem(),
         GridItem()
     ]
+<<<<<<< Updated upstream
+=======
+    init() {
+        UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.mainGreen]
+    }
+>>>>>>> Stashed changes
     @State var path = NavigationPath()
     @State private var searchText = ""
     @State private var searchActive = false
     @State private var audio: Bool = false
     @State var count: Int = 0
-    @State var speechBuffer: String = ""
     @State var selectedRecipe: Recipe? = nil
     
+<<<<<<< Updated upstream
     
+=======
+    /// Returns only recipes whose associated image asset exists in the project.
+    var safeSearchResults: [Recipe] {
+        searchResults.filter { assetExists($0.recipeImage) }
+    }
+    /// Returns the list of recipes filtered by the current search text.
+>>>>>>> Stashed changes
     var searchResults: [Recipe]{
         if searchText.isEmpty{
             return vm.recipes
@@ -35,9 +60,9 @@ struct RecipesView: View {
         }
     }
     
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
     var body: some View {
+<<<<<<< Updated upstream
         
         NavigationStack{
             ZStack{
@@ -80,15 +105,65 @@ struct RecipesView: View {
                             if(audio == true){
                                 Image(systemName: "speaker.wave.2.fill")
                                 Text("Leitura Assistida")
+=======
+        GeometryReader{ geo in
+            NavigationStack{
+                ZStack{
+                    Image("Background")
+                        .resizable()
+                        .opacity(0.5)
+                        .ignoresSafeArea(.all)
+                    ScrollView{
+                        LazyVGrid(columns: columns, spacing: 16){
+                            ForEach(safeSearchResults){ recipe in
+                                NavigationLink(destination: SpecificationView(recipe: recipe, audio: $audio).toolbar(.hidden, for: .tabBar)){
+                                    
+                                    GridComponent(recipe: recipe)
+                                }
+                            }
+                        }
+                        .padding(.horizontal)
+                    }
+                    .toolbar{
+                        Menu{
+                            Button{
+                                if speechAnalyzer.isOn{
+                                    speechAnalyzer.stop()
+                                    speechAnalyzer.clearRecognizedText()
+                                }
+                                else{
+                                    speechAnalyzer.start()
+                                }
+>>>>>>> Stashed changes
                             }
                             else{
                                 HStack{
                                     Image(systemName: "speaker.slash.fill")
                                     Text("Leitura Assistida")
                                 }
+<<<<<<< Updated upstream
+=======
+                                else{
+                                    HStack{
+                                        Image(systemName: "speaker.slash.fill")
+                                        Text("Leitura Assistida")
+                                    }
+                                }
+>>>>>>> Stashed changes
                             }
                             
                         }
+<<<<<<< Updated upstream
+=======
+                        label: {
+                            Image(systemName: "ellipsis")
+                                .foregroundStyle(.mainGreen)
+                        }
+                        
+                        .menuStyle(.borderlessButton)
+                        .font(Font.custom("SF Pro", size: 22))
+                        
+>>>>>>> Stashed changes
                     }
                     .menuStyle(.borderlessButton)
                     .font(Font.custom("SF Pro", size: 22))
@@ -112,9 +187,10 @@ struct RecipesView: View {
             }
         }
         .onReceive(speechAnalyzer.deltaText){ delta in
-            if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                voiceCommands(delta: delta)
+            if case .openRecipe(let recipe) = speechVM.recipeCommand(from: delta, recipes: vm.recipes) {
+                selectedRecipe = recipe
             }
+<<<<<<< Updated upstream
         }
     }
     private func voiceCommands(delta: String) {
@@ -148,6 +224,9 @@ struct RecipesView: View {
 
         if speechBuffer.count > 300 {
             speechBuffer.removeFirst(speechBuffer.count - 300)
+=======
+            
+>>>>>>> Stashed changes
         }
     }
 }

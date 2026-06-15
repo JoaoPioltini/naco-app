@@ -11,9 +11,11 @@ struct SpecificationView: View {
     var img: String = "suco de uva"
     @State var recipe: Recipe
     @State var isPresented: Bool = false
+    @StateObject var speechVM = SpeechViewModel()
     @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
     @Environment(\.dismiss) var dismiss
     var body: some View {
+<<<<<<< Updated upstream
         
         ZStack{
             VStack{
@@ -24,6 +26,19 @@ struct SpecificationView: View {
                 
             }
             ScrollView{
+=======
+        GeometryReader{ geo in
+            
+            ZStack{
+                VStack{
+                    Image(recipe.recipeImage)
+                        .resizable()
+                        .frame(maxWidth: geo.size.width * 1, maxHeight: 255)
+                    Spacer()
+                }
+                
+                ScrollView{
+>>>>>>> Stashed changes
                     VStack{
                         Text(recipe.name)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -49,8 +64,14 @@ struct SpecificationView: View {
                         Color.white
                     }
                     .padding(.vertical, 250)
+<<<<<<< Updated upstream
+=======
+                    
+                    
+>>>>>>> Stashed changes
                 }
             .ignoresSafeArea(.all)
+<<<<<<< Updated upstream
            
 //            .scrollBounceBehavior(.basedOnSize, axes: .vertical)
            
@@ -100,6 +121,39 @@ struct SpecificationView: View {
             isPresented = true
         }
   
+=======
+            Button{
+                isPresented.toggle()
+                
+            }
+            label: {
+                
+                ZStack{
+                    RoundedRectangle(cornerRadius: 30)
+                        .frame(width: 352, height: 50)
+                        .foregroundStyle(.mainGreen)
+                    Text("Começar a preparar")
+                        .foregroundStyle(Color.white)
+                        .font(.title2)
+                }
+            }
+            
+            .frame(width: geo.size.width * 1, height: geo.size.height * 1.9)
+            
+            .onReceive(speechAnalyzer.deltaText){ delta in
+                switch speechVM.command(from: delta) {
+                case .startCooking:
+                    isPresented = true
+                case .exit:
+                    dismiss()
+                default:
+                    break
+                }
+            }
+        }
+        //
+        
+>>>>>>> Stashed changes
     }
     
 }
@@ -115,6 +169,7 @@ struct SpecificationView: View {
 
 
 
+<<<<<<< Updated upstream
 
 //
 //#Preview {
@@ -128,3 +183,5 @@ struct SpecificationView: View {
 //}
 
 
+=======
+>>>>>>> Stashed changes

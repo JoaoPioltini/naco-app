@@ -5,23 +5,29 @@
 //  Created by João Pedro Pioltini de Oliveira on 23/10/25.
 //
 
-import Foundation
 import SwiftUI
+<<<<<<< Updated upstream
 import AVFoundation
 
+=======
+>>>>>>> Stashed changes
 
 struct StepView: View {
     @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
     @Binding var recipe: Recipe
     @Environment(\.dismiss) var dismiss
+<<<<<<< Updated upstream
     @State var stepCount = 1
+=======
+    @StateObject var speechVM = SpeechViewModel()
+    @State var stepCount = 0
+>>>>>>> Stashed changes
     @State var alert: Bool = false
     @State var audio: Bool = false
     @State var microphone: Bool = false
-    @State var left: Bool = true
-    @State var right: Bool = false
     @State var endRecipe: Bool = false
     var body: some View {
+<<<<<<< Updated upstream
         NavigationStack{
             ZStack{
                 Image("Background")
@@ -38,6 +44,104 @@ struct StepView: View {
                             Image(systemName: "x.circle")
                                 .font(Font.custom("SF Pro", size: 38))
                                 .foregroundStyle(.mainGreen)
+=======
+            NavigationStack{
+                ZStack{
+                    Image("Background")
+                        .resizable()
+                        .opacity(0.8)
+                        .ignoresSafeArea(.all)
+                    
+                    VStack{
+                        StepHeaderView(recipeName: recipe.name, audio: $audio, microphone: $microphone) {
+                            alert.toggle()
+                        }
+                        
+                        if recipe.steps.indices.contains(stepCount){
+                            GifView(source: recipe.steps[stepCount].video, isLoading: $isLoading)
+                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(Color.mainGreen, lineWidth: 3))
+                                .frame(maxWidth: 900, maxHeight: 300)
+                                .padding(.horizontal)
+                        }
+                        if recipe.steps.indices.contains(stepCount) {
+                            StepDescriptionComponent(description: recipe.steps[stepCount].desc, horizontalSizeClass: hSize
+                            )
+                        }
+                        ProgressView(
+                            value: Double(min(stepCount + 1, recipe.steps.count)),
+                            total: Double(max(1, recipe.steps.count))
+                        )
+                        .progressViewStyle(GaugeProgressStyle())
+                        .frame(maxWidth: 800)
+                        .padding(.horizontal)
+                        
+                        HStack(spacing: 32) {
+                            Button {
+                                if stepCount > 0 {
+                                    stepCount -= 1
+                                }
+                            } label: {
+                                CircleButton(
+                                    systemImage: "arrow.left",
+                                    size: 60,
+                                    isDisabled: stepCount == 0
+                                )
+                            }
+                            .disabled(stepCount == 0)
+
+                            Button {
+                                if stepCount == recipe.steps.count - 1 {
+                                    endRecipe.toggle()
+                                } else if audio {
+                                    playSound(
+                                        sound: "\(recipe.id)_\(recipe.steps[stepCount].order)"
+                                    )
+                                }
+                            } label: {
+                                CircleButton(
+                                    systemImage: stepCount == recipe.steps.count - 1
+                                        ? "checkmark"
+                                        : "arrow.trianglehead.clockwise",
+                                    size: 100,
+                                    isDisabled: false
+                                )
+                            }
+
+                            Button {
+                                if stepCount < recipe.steps.count - 1 {
+                                    stepCount += 1
+                                } else {
+                                    endRecipe.toggle()
+                                }
+                            } label: {
+                                CircleButton(
+                                    systemImage: "arrow.right",
+                                    size: 60,
+                                    isDisabled: stepCount == recipe.steps.count - 1
+                                )
+                            }
+                            .disabled(stepCount == recipe.steps.count - 1)
+                        }
+                        .padding(.horizontal)
+                        .padding(.top, 8)
+                        
+                        
+                        .alert("Você tem certeza que quer sair da receita?", isPresented: $alert) {
+                            Button("Sim", role: .destructive) {
+                                dismiss()
+                            }
+                            Button("Não", role: .cancel) {
+                                
+                            }
+                        }
+                        .alert("Gostaria de voltar ao menu?", isPresented: $endRecipe){
+                            Button("Continuar na receita", role: .cancel){
+                                
+                            }
+                            Button("Voltar ao menu"){
+                                dismiss()
+                            }
+>>>>>>> Stashed changes
                         }
                         .padding(.leading, 16)
                         Spacer()
@@ -189,7 +293,6 @@ struct StepView: View {
                     Spacer()
                 }
             }
-        }
         
         
         .onChange(of: stepCount){ _ in
@@ -203,6 +306,7 @@ struct StepView: View {
                 playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
             }
         }
+<<<<<<< Updated upstream
         .onReceive(speechAnalyzer.deltaText){ delta in
             if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
                 voiceCommands(delta: delta)
@@ -244,15 +348,36 @@ struct StepView: View {
         if totalPrevMatches{
             if stepCount > 0 {
                 stepCount-=1
+=======
+        .onReceive(speechAnalyzer.deltaText) { delta in
+            switch speechVM.command(from: delta) {
+
+            case .nextStep:
+                    if stepCount < recipe.steps.count - 1 {
+                        stepCount += 1
+                    } else {
+                        endRecipe.toggle()
+                    }
+
+            case .previousStep:
+                if stepCount > 0 {
+                    stepCount -= 1
+                }
+
+            case .repeatStep:
+                if audio, recipe.steps.indices.contains(stepCount) {
+                    playSound(
+                        sound: "\(recipe.id)_\(recipe.steps[stepCount].order)"
+                    )
+                }
+
+            case .exit:
+                dismiss()
+
+            default:
+                break
+>>>>>>> Stashed changes
             }
-        }
-        if totalKeepMatches && audio{
-            playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
-            
-        }
-        
-        if tokens.contains("sair"){
-            dismiss()
         }
     }
 }
