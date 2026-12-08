@@ -22,9 +22,9 @@ struct chefeApp: App {
     var body: some Scene {
         WindowGroup {
             RecipesView()
+                .speechFeedback()
                 .environmentObject(speechAnalyser)
                 .environmentObject(narration)
-                .speechFeedback()
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .background {
                         speechAnalyser.stop()

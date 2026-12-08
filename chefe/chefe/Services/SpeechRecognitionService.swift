@@ -21,6 +21,7 @@ final class SpeechRecognitionService: ObservableObject {
     let utterances = PassthroughSubject<String, Never>()
 
     private let audioEngine = AVAudioEngine()
+    private var speechRecognizer: SFSpeechRecognizer?
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
     private var permissionTask: Task<Void, Never>?
@@ -29,6 +30,7 @@ final class SpeechRecognitionService: ObservableObject {
     private var observations = Set<AnyCancellable>()
     private var sessionID = UUID()
     private var hasTap = false
+    private var ownsAudioSession = false
     private var wantsListening = false
     private var narrationIsPlaying = false
     private var utteranceTask: Task<Void, Never>?
@@ -115,6 +117,7 @@ final class SpeechRecognitionService: ObservableObject {
             fail("O reconhecimento de fala está indisponível. Tente novamente mais tarde.")
             return
         }
+        speechRecognizer = recognizer
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.shouldReportPartialResults = true
         // Offline recognition is preferred when this device supports the selected locale.
@@ -125,6 +128,7 @@ final class SpeechRecognitionService: ObservableObject {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
             try session.setActive(true)
+            ownsAudioSession = true
             let input = audioEngine.inputNode
             let format = input.outputFormat(forBus: 0)
             guard format.sampleRate > 0, format.channelCount > 0 else {
@@ -216,7 +220,11 @@ final class SpeechRecognitionService: ObservableObject {
         recognitionTask?.cancel()
         recognitionTask = nil
         recognitionRequest = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        speechRecognizer = nil
+        if ownsAudioSession {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            ownsAudioSession = false
+        }
     }
 
     private func fail(_ message: String) {
