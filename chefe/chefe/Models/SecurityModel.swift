@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Security:  Hashable, Codable{
+struct Security:  Hashable, Codable, Sendable{
     let dificulty: Int
     let supervision: Bool
  

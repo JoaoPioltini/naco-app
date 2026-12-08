@@ -8,7 +8,7 @@
 import Foundation
 
 
-struct Ingredients: Hashable, Codable{
+struct Ingredients: Hashable, Codable, Sendable{
     let name: String
     let quantity: String
     let unit: String
