@@ -11,7 +11,6 @@ struct MicrofoneToggle: View {
             Button {
                 if speechAnalyzer.isOn {
                     speechAnalyzer.stop()
-                    print("microfone desligado")
                 } else {
                     speechAnalyzer.start()
                 }
@@ -19,7 +18,9 @@ struct MicrofoneToggle: View {
             } label: {
                 HStack{
                     Image(systemName: speechAnalyzer.isOn ? "microphone.fill": "microphone.slash.fill" )
-                    Text(speechAnalyzer.isOn ? "Microfone ligado" : "Microfone desligado")
+                    Text(speechAnalyzer.state == .pausedForNarration
+                         ? "Escuta pausada durante a leitura"
+                         : (speechAnalyzer.isOn ? "Microfone ligado" : "Microfone desligado"))
                 }
             }
         }

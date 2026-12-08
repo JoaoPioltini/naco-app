@@ -14,6 +14,7 @@ import AVKit
 struct StepView: View {
     @Environment(\.horizontalSizeClass) var hSize
     @EnvironmentObject var speechAnalyzer: SpeechRecognitionService
+    @EnvironmentObject private var narration: NarrationService
     @Binding var recipe: Recipe
     @Environment(\.dismiss) var dismiss
     @StateObject private var sessionVM: CookingSessionViewModel
@@ -171,7 +172,7 @@ struct StepView: View {
                                 }
                                 
                                 else if audio, recipe.steps.indices.contains(stepCount) {
-                                    playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+                                    narration.play(resource: "\(recipe.id)_\(recipe.steps[stepCount].order)")
                                 }
                                 
                             }
@@ -245,24 +246,36 @@ struct StepView: View {
         .speechFeedback()
         .onChange(of: stepCount){ _, _ in
             if audio, recipe.steps.indices.contains(stepCount){
-                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+                narration.play(resource: "\(recipe.id)_\(recipe.steps[stepCount].order)")
             }
             
         }
         .onAppear(){
             if audio, recipe.steps.indices.contains(stepCount){
-                playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+                narration.play(resource: "\(recipe.id)_\(recipe.steps[stepCount].order)")
             }
 
         }
+        .onChange(of: audio) { _, enabled in
+            if enabled, recipe.steps.indices.contains(stepCount) {
+                narration.play(resource: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+            } else { narration.stop() }
+        }
+        .onDisappear { narration.stop() }
+        .alert("Leitura assistida", isPresented: Binding(
+            get: { narration.errorMessage != nil },
+            set: { if !$0 { narration.errorMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) { narration.errorMessage = nil }
+        } message: { Text(narration.errorMessage ?? "") }
         .onReceive(speechAnalyzer.utterances) { text in
-            guard speechAnalyzer.isOn, !alert, !sessionVM.session.isCompletionPresented else { return }
+            guard speechAnalyzer.isOn, !narration.isPlaying, !alert, !sessionVM.session.isCompletionPresented else { return }
             switch sessionVM.command(from: text) {
             case .nextStep: sessionVM.next()
             case .previousStep: sessionVM.previous()
             case .repeatStep:
                 if audio, recipe.steps.indices.contains(stepCount) {
-                    playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
+                    narration.play(resource: "\(recipe.id)_\(recipe.steps[stepCount].order)")
                 }
             case .exit: alert = true
             default: break
@@ -281,4 +294,5 @@ struct StepView: View {
     @Previewable let step: [Steps] = [Steps(order: 1, desc: "é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 2, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: ""), Steps(order: 3, desc: "isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,isso é um texto,", video: "suco de uva", textVoice: "", voiceOver: "", speech: "")]
     StepView(recipe: .constant(Recipe(id: 1, name: "Ovo mexido simples", time: "", recipeImage: "suco de uva", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: step)), audio: .constant(true), isLoading: true)
         .environmentObject(SpeechRecognitionService())
+        .environmentObject(NarrationService(speech: SpeechRecognitionService()))
 }
