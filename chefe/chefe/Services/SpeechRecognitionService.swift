@@ -4,8 +4,7 @@ import Speech
 
 /// Owns the legacy Speech API session. All UI state and lifecycle changes are serialized.
 @MainActor
-final class SpeechAnalyzer: ObservableObject {
-    static let shared = SpeechAnalyzer()
+final class SpeechRecognitionService: ObservableObject {
 
     enum State: Equatable {
         case idle, requestingPermission, listening, interrupted
@@ -19,7 +18,7 @@ final class SpeechAnalyzer: ObservableObject {
 
     var isProcessing: Bool { state == .listening }
     var isOn: Bool { wantsListening }
-    let deltaText = PassthroughSubject<String, Never>()
+    let utterances = PassthroughSubject<String, Never>()
 
     private let audioEngine = AVAudioEngine()
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
@@ -31,7 +30,7 @@ final class SpeechAnalyzer: ObservableObject {
     private var sessionID = UUID()
     private var hasTap = false
     private var wantsListening = false
-    private var lastCount = 0
+    private var utteranceTask: Task<Void, Never>?
     private var recoveryAttempts = 0
 
     init() {
@@ -88,7 +87,8 @@ final class SpeechAnalyzer: ObservableObject {
     func clearRecognizedText() {
         recognizedText = nil
         isFinalChunk = false
-        lastCount = 0
+        utteranceTask?.cancel()
+        utteranceTask = nil
     }
 
     private func beginRecognition() {
@@ -129,14 +129,18 @@ final class SpeechAnalyzer: ObservableObject {
                         self.recoveryAttempts = 0
                         self.recognizedText = text
                         self.isFinalChunk = isFinal
-                        if text.count > self.lastCount {
-                            let delta = text.suffix(text.count - self.lastCount)
-                            self.lastCount = text.count
-                            self.deltaText.send(self.normalize(String(delta)))
+                        self.utteranceTask?.cancel()
+                        if !isFinal {
+                            // Use a complete, stable hypothesis, never a character-count delta.
+                            self.utteranceTask = Task { [weak self] in
+                                try? await Task.sleep(for: .milliseconds(900))
+                                guard !Task.isCancelled, let self, self.sessionID == token else { return }
+                                self.emitUtterance(text)
+                            }
                         }
                     }
                     if isFinal {
-                        self.scheduleRestart()
+                        if let text { self.emitUtterance(text) } else { self.scheduleRestart() }
                     } else if failed {
                         self.recoveryAttempts += 1
                         if self.recoveryAttempts <= 2 {
@@ -160,6 +164,14 @@ final class SpeechAnalyzer: ObservableObject {
         }
     }
 
+    private func emitUtterance(_ text: String) {
+        guard state == .listening else { return }
+        let normalized = VoiceCommandParser.normalize(text)
+        // Reset before publishing so view transitions cannot consume this utterance twice.
+        scheduleRestart()
+        if !normalized.isEmpty { utterances.send(normalized) }
+    }
+
     private func scheduleRestart() {
         guard wantsListening else { return }
         tearDown()
@@ -175,6 +187,8 @@ final class SpeechAnalyzer: ObservableObject {
     private func tearDown() {
         // Invalidate callbacks before cancellation: an old task must never stop a newer session.
         sessionID = UUID()
+        utteranceTask?.cancel()
+        utteranceTask = nil
         rotationTask?.cancel()
         rotationTask = nil
         audioEngine.stop()
@@ -224,10 +238,4 @@ final class SpeechAnalyzer: ObservableObject {
         }
     }
 
-    func normalize(_ text: String) -> String {
-        text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "pt-BR"))
-            .lowercased()
-            .replacingOccurrences(of: "[^a-z0-9]+", with: " ", options: .regularExpression)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-    }
 }

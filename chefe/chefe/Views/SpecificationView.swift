@@ -11,7 +11,8 @@ struct SpecificationView: View {
     var img: String = "suco de uva"
     @State var recipe: Recipe
     @State var isPresented: Bool = false
-    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
+    @State private var confirmsExit = false
+    @EnvironmentObject var speechAnalyzer: SpeechRecognitionService
     @Environment(\.dismiss) var dismiss
     @Binding var audio: Bool
     var body: some View {
@@ -78,37 +79,20 @@ struct SpecificationView: View {
            
             .frame(width: geo.size.width * 1, height: geo.size.height * 1.9)
             
-            .onReceive(speechAnalyzer.deltaText){ delta in
-                if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                    voiceCommands(delta: delta)
+            .onReceive(speechAnalyzer.utterances) { text in
+                guard speechAnalyzer.isOn, !isPresented, !confirmsExit else { return }
+                switch VoiceCommandParser().command(from: text) {
+                case .exit: confirmsExit = true
+                case .startCooking: isPresented = true
+                default: break
                 }
-                
+            }
+            .alert("Sair da receita?", isPresented: $confirmsExit) {
+                Button("Sair", role: .destructive) { dismiss() }
+                Button("Continuar", role: .cancel) { }
             }
         }
-//
-      
     }
-    
-    func voiceCommands(delta: String){
-        let tokens = delta
-            .split(separator: " ")
-            .map { String($0) }
-        
-        let backKeyWords = ["sair"]
-        let startKeyWords = ["comecar", "comeca", "iniciar", "inicia", "preparar", "cozinhar"]
-        
-        let backTotalMatches = tokens.contains{ backKeyWords.contains($0) }
-        let startTotalMatches = tokens.contains{ startKeyWords.contains($0) }
-        
-        if backTotalMatches{
-            dismiss()
-        }
-        if startTotalMatches{
-            isPresented = true
-        }
-        
-    }
-    
 }
 
 #Preview {
@@ -116,7 +100,7 @@ struct SpecificationView: View {
     let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
                         Tool(name: "microondas", image: "microwave")]
     SpecificationView(recipe: Recipe(id: 1, name: "ovo mexico", time: "", recipeImage: "sanduiche", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []), audio: .constant(true))
-        .environmentObject(SpeechAnalyzer.shared)
+        .environmentObject(SpeechRecognitionService())
     
 }
 
