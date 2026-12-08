@@ -10,10 +10,16 @@ import SwiftUI
 @main
 struct chefeApp: App {
     @StateObject private var speechAnalyser = SpeechAnalyzer.shared
+    @Environment(\.scenePhase) private var scenePhase
+
     var body: some Scene {
         WindowGroup {
             RecipesView()
                 .environmentObject(speechAnalyser)
+                .speechFeedback()
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .background { speechAnalyser.stop() }
+                }
         }
     }
 }

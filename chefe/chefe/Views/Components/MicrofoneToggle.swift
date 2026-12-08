@@ -28,3 +28,23 @@ struct MicrofoneToggle: View {
     
 }
 
+
+private struct SpeechFeedback: ViewModifier {
+    @EnvironmentObject private var speech: SpeechAnalyzer
+
+    func body(content: Content) -> some View {
+        content.alert("Comandos de voz", isPresented: Binding(
+            get: { speech.errorMessage != nil },
+            set: { if !$0 { speech.errorMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) { speech.errorMessage = nil }
+            Link("Abrir Ajustes", destination: URL(string: UIApplication.openSettingsURLString)!)
+        } message: {
+            Text(speech.errorMessage ?? "")
+        }
+    }
+}
+
+extension View {
+    func speechFeedback() -> some View { modifier(SpeechFeedback()) }
+}

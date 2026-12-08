@@ -250,6 +250,7 @@ struct StepView: View {
             }
         }
         
+        .speechFeedback()
         .onChange(of: stepCount){ _ in
             if audio, recipe.steps.indices.contains(stepCount){
                 playSound(sound: "\(recipe.id)_\(recipe.steps[stepCount].order)")
