@@ -9,16 +9,27 @@ import SwiftUI
 
 @main
 struct chefeApp: App {
-    @StateObject private var speechAnalyser = SpeechRecognitionService()
+    @StateObject private var speechAnalyser: SpeechRecognitionService
+    @StateObject private var narration: NarrationService
+
+    init() {
+        let speech = SpeechRecognitionService()
+        _speechAnalyser = StateObject(wrappedValue: speech)
+        _narration = StateObject(wrappedValue: NarrationService(speech: speech))
+    }
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             RecipesView()
                 .environmentObject(speechAnalyser)
+                .environmentObject(narration)
                 .speechFeedback()
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .background { speechAnalyser.stop() }
+                    if phase == .background {
+                        speechAnalyser.stop()
+                        narration.stop(resumeListening: false)
+                    }
                 }
         }
     }

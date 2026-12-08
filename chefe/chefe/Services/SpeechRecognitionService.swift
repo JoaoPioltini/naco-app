@@ -7,7 +7,7 @@ import Speech
 final class SpeechRecognitionService: ObservableObject {
 
     enum State: Equatable {
-        case idle, requestingPermission, listening, interrupted
+        case idle, requestingPermission, listening, interrupted, pausedForNarration
         case failed(String)
     }
 
@@ -30,6 +30,7 @@ final class SpeechRecognitionService: ObservableObject {
     private var sessionID = UUID()
     private var hasTap = false
     private var wantsListening = false
+    private var narrationIsPlaying = false
     private var utteranceTask: Task<Void, Never>?
     private var recoveryAttempts = 0
 
@@ -69,8 +70,23 @@ final class SpeechRecognitionService: ObservableObject {
                 self.fail("Permita o acesso ao microfone e ao reconhecimento de fala nos Ajustes para usar comandos de voz.")
                 return
             }
-            self.beginRecognition()
+            if self.narrationIsPlaying { self.state = .pausedForNarration }
+            else { self.beginRecognition() }
         }
+    }
+
+    func suspendForNarration() {
+        narrationIsPlaying = true
+        guard wantsListening, state != .requestingPermission else { return }
+        restartTask?.cancel()
+        tearDown()
+        state = .pausedForNarration
+    }
+
+    func resumeAfterNarration(allowed: Bool = true) {
+        narrationIsPlaying = false
+        guard wantsListening, state == .pausedForNarration else { return }
+        if allowed { scheduleRestart() } else { state = .interrupted }
     }
 
     func stop() {
@@ -92,7 +108,7 @@ final class SpeechRecognitionService: ObservableObject {
     }
 
     private func beginRecognition() {
-        guard wantsListening else { return }
+        guard wantsListening, !narrationIsPlaying else { return }
         tearDown()
         clearRecognizedText()
         guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "pt-BR")), recognizer.isAvailable else {
@@ -173,7 +189,7 @@ final class SpeechRecognitionService: ObservableObject {
     }
 
     private func scheduleRestart() {
-        guard wantsListening else { return }
+        guard wantsListening, !narrationIsPlaying else { return }
         tearDown()
         state = .interrupted
         restartTask?.cancel()
