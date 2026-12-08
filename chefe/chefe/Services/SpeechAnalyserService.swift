@@ -1,148 +1,233 @@
-import SwiftUI
+import AVFoundation
 import Combine
 import Speech
 
-
-final class SpeechAnalyzer: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
+/// Owns the legacy Speech API session. All UI state and lifecycle changes are serialized.
+@MainActor
+final class SpeechAnalyzer: ObservableObject {
     static let shared = SpeechAnalyzer()
-    
+
+    enum State: Equatable {
+        case idle, requestingPermission, listening, interrupted
+        case failed(String)
+    }
+
+    @Published private(set) var state: State = .idle
+    @Published private(set) var recognizedText: String?
+    @Published private(set) var isFinalChunk = false
+    @Published var errorMessage: String?
+
+    var isProcessing: Bool { state == .listening }
+    var isOn: Bool { wantsListening }
+    let deltaText = PassthroughSubject<String, Never>()
+
     private let audioEngine = AVAudioEngine()
-    private var inputNode: AVAudioInputNode?
-    private var speechRecognizer: SFSpeechRecognizer?
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
-    private var audioSession: AVAudioSession?
-    
-    
-    @Published var recognizedText: String?
-    @Published var isProcessing: Bool = false
-    @Published var isFinalChunk: Bool = false
-    @Published var isOn: Bool = false
-    private var lastCount: Int = 0
-    var deltaText = PassthroughSubject<String, Never>()
-    
-    private override init(){}
-    
+    private var permissionTask: Task<Void, Never>?
+    private var restartTask: Task<Void, Never>?
+    private var rotationTask: Task<Void, Never>?
+    private var observations = Set<AnyCancellable>()
+    private var sessionID = UUID()
+    private var hasTap = false
+    private var wantsListening = false
+    private var lastCount = 0
+    private var recoveryAttempts = 0
+
+    init() {
+        NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .sink { [weak self] notification in
+                let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+                let options = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+                Task { @MainActor [weak self] in
+                    self?.handleInterruption(type: type, options: options)
+                }
+            }.store(in: &observations)
+        NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)
+            .sink { [weak self] notification in
+                let reason = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+                guard reason == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue ||
+                      reason == AVAudioSession.RouteChangeReason.newDeviceAvailable.rawValue else { return }
+                Task { @MainActor [weak self] in
+                    guard let self, self.state == .listening else { return }
+                    self.scheduleRestart()
+                }
+            }.store(in: &observations)
+    }
+
     func start() {
-        lastCount = 0
-        audioSession = AVAudioSession.sharedInstance()
-        
-    
-        do {
-            try audioSession?.setCategory(.playAndRecord, mode: .default, options: .defaultToSpeaker)
-            try audioSession?.setActive(true, options: .notifyOthersOnDeactivation)
-        } catch {
-            print("Couldn't configure the audio session properly")
+        guard !wantsListening else { return }
+        wantsListening = true
+        state = .requestingPermission
+        errorMessage = nil
+        recoveryAttempts = 0
+        permissionTask = Task { [weak self] in
+            let speechAllowed = await Self.speechPermission()
+            guard !Task.isCancelled else { return }
+            let microphoneAllowed = speechAllowed ? await Self.microphonePermission() : false
+            guard !Task.isCancelled, let self, self.wantsListening else { return }
+            guard speechAllowed, microphoneAllowed else {
+                self.fail("Permita o acesso ao microfone e ao reconhecimento de fala nos Ajustes para usar comandos de voz.")
+                return
+            }
+            self.beginRecognition()
         }
-        
-        inputNode = audioEngine.inputNode
-        speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "pt-BR"))
-        
-        recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
-        recognitionRequest?.shouldReportPartialResults = true
-        
-        guard let speechRecognizer = speechRecognizer,
-            speechRecognizer.isAvailable,
-            let recognitionRequest = recognitionRequest,
-            var inputNode = inputNode
-        else {
-            assertionFailure("Unable to start the speech recognition!")
+    }
+
+    func stop() {
+        wantsListening = false
+        permissionTask?.cancel()
+        permissionTask = nil
+        restartTask?.cancel()
+        restartTask = nil
+        tearDown()
+        state = .idle
+        clearRecognizedText()
+    }
+
+    func clearRecognizedText() {
+        recognizedText = nil
+        isFinalChunk = false
+        lastCount = 0
+    }
+
+    private func beginRecognition() {
+        guard wantsListening else { return }
+        tearDown()
+        clearRecognizedText()
+        guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "pt-BR")), recognizer.isAvailable else {
+            fail("O reconhecimento de fala está indisponível. Tente novamente mais tarde.")
             return
         }
-        
-        speechRecognizer.delegate = self
-        
-        inputNode = audioEngine.inputNode
-        inputNode.removeTap(onBus: 0)
-        let format = inputNode.outputFormat(forBus: 0)
-        inputNode.installTap(
-            onBus: 0,
-            bufferSize: 51200,
-            format: format
-        ) { buffer, when in
-            recognitionRequest.append(buffer)
-        }
-        
-        recognitionTask = speechRecognizer.recognitionTask(with: recognitionRequest) { result, error in
-            if let result = result {
-                self.recognizedText = result.bestTranscription.formattedString
-                self.isFinalChunk = result.isFinal
-                print("RECOGNIZED:", self.recognizedText ?? "nil", "| final:", result.isFinal)
-                
-                DispatchQueue.main.async{
-                    if let recognized = self.recognizedText{
-                        if recognized.count>self.lastCount{
-                            let delta = recognized.suffix(recognized.count - self.lastCount)
-                            self.lastCount = recognized.count
-                            
-                            let cleaned = self.normalize(String(delta))
-                            self.deltaText.send(cleaned)
-                            
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        // Offline recognition is preferred when this device supports the selected locale.
+        request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
+        recognitionRequest = request
+        let token = sessionID
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+            try session.setActive(true)
+            let input = audioEngine.inputNode
+            let format = input.outputFormat(forBus: 0)
+            guard format.sampleRate > 0, format.channelCount > 0 else {
+                fail("Nenhum microfone está disponível. Verifique a conexão do dispositivo.")
+                return
+            }
+            input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+                request.append(buffer)
+            }
+            hasTap = true
+            recognitionTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
+                let text = result?.bestTranscription.formattedString
+                let isFinal = result?.isFinal ?? false
+                let failed = error != nil
+                Task { @MainActor [weak self] in
+                    guard let self, self.sessionID == token, self.wantsListening else { return }
+                    if let text {
+                        self.recoveryAttempts = 0
+                        self.recognizedText = text
+                        self.isFinalChunk = isFinal
+                        if text.count > self.lastCount {
+                            let delta = text.suffix(text.count - self.lastCount)
+                            self.lastCount = text.count
+                            self.deltaText.send(self.normalize(String(delta)))
                         }
-                        if result.isFinal{
-                            self.lastCount = 0
+                    }
+                    if isFinal {
+                        self.scheduleRestart()
+                    } else if failed {
+                        self.recoveryAttempts += 1
+                        if self.recoveryAttempts <= 2 {
+                            self.scheduleRestart()
+                        } else {
+                            self.fail("Não foi possível manter a escuta. Toque no microfone para tentar novamente.")
                         }
                     }
                 }
             }
-              
-            if let error = error {
-                print("Erro no reconhecimento:", error.localizedDescription)
-                self.stop()
-//                self.start()
-            }
-        }
-        
-        audioEngine.prepare()
-        
-        do {
+            audioEngine.prepare()
             try audioEngine.start()
-            isProcessing = true
-            isOn = true
-            print("isProcessing = true")
+            state = .listening
+            rotationTask = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(50))
+                guard !Task.isCancelled, let self, self.sessionID == token else { return }
+                self.scheduleRestart()
+            }
         } catch {
-            print("Couldn't start audio engine!")
+            fail("Não foi possível iniciar o microfone. Verifique o áudio e tente novamente.")
+        }
+    }
+
+    private func scheduleRestart() {
+        guard wantsListening else { return }
+        tearDown()
+        state = .interrupted
+        restartTask?.cancel()
+        restartTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled, let self, self.wantsListening else { return }
+            self.beginRecognition()
+        }
+    }
+
+    private func tearDown() {
+        // Invalidate callbacks before cancellation: an old task must never stop a newer session.
+        sessionID = UUID()
+        rotationTask?.cancel()
+        rotationTask = nil
+        audioEngine.stop()
+        if hasTap {
+            audioEngine.inputNode.removeTap(onBus: 0)
+            hasTap = false
+        }
+        recognitionRequest?.endAudio()
+        recognitionTask?.cancel()
+        recognitionTask = nil
+        recognitionRequest = nil
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    private func fail(_ message: String) {
+        stop()
+        state = .failed(message)
+        errorMessage = message
+    }
+
+    private func handleInterruption(type: UInt?, options: UInt) {
+        guard let type, let interruption = AVAudioSession.InterruptionType(rawValue: type), wantsListening else { return }
+        if interruption == .began {
+            restartTask?.cancel()
+            tearDown()
+            state = .interrupted
+        } else if AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume) {
+            scheduleRestart()
+        } else {
             stop()
         }
     }
-    
-    func clearRecognizedText() {
-        recognizedText = nil
-        isFinalChunk = false
-        
-        
-        
+
+    private static func speechPermission() async -> Bool {
+        await withCheckedContinuation { continuation in
+            SFSpeechRecognizer.requestAuthorization { status in
+                continuation.resume(returning: status == .authorized)
+            }
+        }
     }
-    func stop() {
-        recognitionTask?.cancel()
-        audioEngine.stop()
-        inputNode?.removeTap(onBus: 0)
-        
-        try? audioSession?.setActive(false)
-        audioSession = nil
-        inputNode = nil
-        
-        isProcessing = false
-        isOn = false
-        recognizedText = nil
-        isFinalChunk = false
-        
-        recognitionRequest = nil
-        recognitionTask = nil
-        speechRecognizer = nil
-        
-        
-        print("isProcessing = false")
+
+    private static func microphonePermission() async -> Bool {
+        await withCheckedContinuation { continuation in
+            AVAudioApplication.requestRecordPermission { allowed in
+                continuation.resume(returning: allowed)
+            }
+        }
     }
-    
-    func normalize(_ s: String) -> String {
-        let noMarks = s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
-        let mapped = noMarks
-            .replacingOccurrences(of: "ç", with: "c")
-            .replacingOccurrences(of: "ñ", with: "n")
-        let onlyAZ09 = mapped.lowercased()
+
+    func normalize(_ text: String) -> String {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "pt-BR"))
+            .lowercased()
             .replacingOccurrences(of: "[^a-z0-9]+", with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        return onlyAZ09.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
     }
 }
