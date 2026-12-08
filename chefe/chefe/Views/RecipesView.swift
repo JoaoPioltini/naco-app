@@ -13,7 +13,7 @@ struct RecipesView: View {
     
     @StateObject var vm = DataViewModel()
     @Environment(\.dismissSearch) var dismissSearch
-    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
+    @EnvironmentObject var speechAnalyzer: SpeechRecognitionService
     let columns = [
         GridItem(),
         GridItem()
@@ -58,7 +58,7 @@ struct RecipesView: View {
                     ScrollView{
                         LazyVGrid(columns: columns, spacing: 16){
                             ForEach(safeSearchResults){ recipe in
-                                NavigationLink(destination: SpecificationView(recipe: recipe, audio: $audio).toolbar(.hidden, for: .tabBar)){
+                                Button { selectedRecipe = recipe } label: {
                                     
                                     GridComponent(recipe: recipe)
                                 }
@@ -131,46 +131,14 @@ struct RecipesView: View {
                 
             }
         }
-        .onReceive(speechAnalyzer.deltaText){ delta in
-            if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                voiceCommands(delta: delta)
+        .onReceive(speechAnalyzer.utterances) { text in
+            guard speechAnalyzer.isOn, selectedRecipe == nil else { return }
+            if let id = VoiceCommandParser().recipeID(from: text, recipes: vm.recipes) {
+                selectedRecipe = vm.recipes.first { $0.id == id }
             }
         }
     }
-    private func voiceCommands(delta: String) {
-        
-        let normDelta = speechAnalyzer.normalize(delta)
-        guard normDelta.isEmpty == false else { return }
-        speechBuffer += " " + normDelta
-        let haystack = speechBuffer
-        
-        let candidates: [(recipe: Recipe, norm: String, tokens: [String])] = vm.recipes.map { r in
-            let n = speechAnalyzer.normalize(r.name)
-            return (r, n, n.split(separator: " ").map(String.init))
-        }
-        
-        let sorted = candidates.sorted { $0.norm.count > $1.norm.count }
-        
-        let minTokenMatchesDefault = 2
-        
-        if let hit = sorted.first(where: { cand in
-            if haystack.contains(cand.norm) {
-                return true
-            }
-            let tokens = cand.tokens
-            let minTokenMatches = max(minTokenMatchesDefault, tokens.count == 1 ? 1 : minTokenMatchesDefault)
-            let matches = tokens.filter { haystack.contains($0) }.count
-            return matches >= minTokenMatches
-        }) {
-            selectedRecipe = hit.recipe
-            speechBuffer = ""
-        }
-        
-        if speechBuffer.count > 300 {
-            speechBuffer.removeFirst(speechBuffer.count - 300)
-        }
-    }
-    
+
     private func assetExists(_ name: String) -> Bool {
         guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
         return UIImage(named: name) != nil
@@ -181,5 +149,5 @@ struct RecipesView: View {
 
 #Preview {
     RecipesView()
-        .environmentObject(SpeechAnalyzer.shared)
+        .environmentObject(SpeechRecognitionService())
 }

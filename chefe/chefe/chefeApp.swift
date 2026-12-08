@@ -9,7 +9,7 @@ import SwiftUI
 
 @main
 struct chefeApp: App {
-    @StateObject private var speechAnalyser = SpeechAnalyzer.shared
+    @StateObject private var speechAnalyser = SpeechRecognitionService()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {

@@ -3,7 +3,7 @@ import Foundation
 import Combine
 
 struct MicrofoneToggle: View {
-    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
+    @EnvironmentObject var speechAnalyzer: SpeechRecognitionService
     @Binding var microphone: Bool
  
     var body: some View {
@@ -30,7 +30,7 @@ struct MicrofoneToggle: View {
 
 
 private struct SpeechFeedback: ViewModifier {
-    @EnvironmentObject private var speech: SpeechAnalyzer
+    @EnvironmentObject private var speech: SpeechRecognitionService
 
     func body(content: Content) -> some View {
         content.alert("Comandos de voz", isPresented: Binding(
