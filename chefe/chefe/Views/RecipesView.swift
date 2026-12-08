@@ -11,7 +11,7 @@ import Combine
 
 struct RecipesView: View {
     
-    @StateObject var vm = DataViewModel()
+    @StateObject var vm = RecipesViewModel()
     @Environment(\.dismissSearch) var dismissSearch
     @EnvironmentObject var speechAnalyzer: SpeechRecognitionService
     let columns = [
@@ -23,17 +23,10 @@ struct RecipesView: View {
         UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.mainGreen]
         
     }
-    @State var path = NavigationPath()
     @State private var searchText = ""
     @State private var searchActive = false
     @State private var audio: Bool = false
-    @State var count: Int = 0
-    @State var speechBuffer: String = ""
     @State var selectedRecipe: Recipe? = nil
-    
-    var safeSearchResults: [Recipe] {
-        searchResults.filter { assetExists($0.recipeImage) }
-    }
     
     var searchResults: [Recipe]{
         if searchText.isEmpty{
@@ -44,7 +37,6 @@ struct RecipesView: View {
         }
     }
     
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
     var body: some View {
         GeometryReader{ geo in
@@ -56,8 +48,21 @@ struct RecipesView: View {
                         .ignoresSafeArea(.all)
                     
                     ScrollView{
+                        if vm.state == .loading { ProgressView("Carregando receitas…").padding() }
+                        if case .failed(let message) = vm.state {
+                            ContentUnavailableView {
+                                Label("Não foi possível carregar", systemImage: "exclamationmark.triangle")
+                            } description: { Text(message) } actions: {
+                                Button("Tentar novamente") { Task { await vm.loadRecipes(force: true) } }
+                            }
+                        }
+                        if vm.state == .empty {
+                            ContentUnavailableView("Nenhuma receita disponível", systemImage: "book.closed")
+                        } else if vm.state == .loaded, searchResults.isEmpty {
+                            ContentUnavailableView.search(text: searchText)
+                        }
                         LazyVGrid(columns: columns, spacing: 16){
-                            ForEach(safeSearchResults){ recipe in
+                            ForEach(searchResults){ recipe in
                                 Button { selectedRecipe = recipe } label: {
                                     
                                     GridComponent(recipe: recipe)
@@ -139,11 +144,6 @@ struct RecipesView: View {
         }
     }
 
-    private func assetExists(_ name: String) -> Bool {
-        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
-        return UIImage(named: name) != nil
-    }
-    
 }
 
 

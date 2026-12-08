@@ -12,15 +12,17 @@ struct GridComponent: View {
     var recipe: Recipe
     var body: some View {
         VStack{
-            if !recipe.recipeImage.isEmpty{
-                Image(recipe.recipeImage)
+            if let image = UIImage(named: recipe.recipeImage) {
+                Image(uiImage: image)
                     .resizable()
                     .frame(width: 160, height: 138)
                     .clipShape(RoundedRectangle(
                         cornerRadius: 16))
+            } else {
+                Image(systemName: "fork.knife")
+                    .frame(width: 160, height: 138)
+                    .accessibilityHidden(true)
             }
-            
-                
             Text("\(recipe.name)")
                 .frame(width: 160)
             
