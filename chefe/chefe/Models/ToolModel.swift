@@ -8,7 +8,7 @@
 import Foundation
 
 
-struct Tool: Codable, Hashable{
+struct Tool: Codable, Hashable, Sendable {
     let name: String
     let image: String
 }
