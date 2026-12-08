@@ -15,7 +15,7 @@ A startup dependency-injection issue in the shared speech-error presenter was fo
 
 ## Existing branches
 
-`feature/chef` is eligible for deletion because its tip is an ancestor of `dev`.
+`feature/chef` was deleted after confirming that its tip was an ancestor of `dev`. Deletion used the expected remote SHA to avoid removing a concurrently updated branch.
 
 The older branches `feature/navegatioTitle`, `feature/steps`, and `hotfix/general` have commits that are not ancestors of `dev`. They are retained to avoid silently discarding work; a separate review can decide whether to integrate or archive them. Their presence does not mean their implementation was adopted by this refactor.
 
