@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Steps: Hashable, Codable{
+struct Steps: Hashable, Codable, Sendable{
     let order: Int
     let desc: String
     let video: String

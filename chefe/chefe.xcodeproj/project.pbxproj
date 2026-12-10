@@ -6,6 +6,54 @@
 	objectVersion = 77;
 	objects = {
 
+/* UI regression tests */
+A19D2B291491E8F6C6ACBEA6 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = NacoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+6FF01E16AF2FCB3EEA86FF0A = {isa = PBXFileSystemSynchronizedRootGroup; path = NacoUITests; sourceTree = "<group>"; };
+9FC32D9E1A4BAB049368FB9C = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+4390AB2892E2BF9A9E91F15E = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+A0434D4C1055409351DDD870 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+D7A5A012423A9971073779E1 = {isa = PBXContainerItemProxy; containerPortal = D63B7EFD2EA194A2000FD4F1; proxyType = 1; remoteGlobalIDString = D63B7F042EA194A2000FD4F1; remoteInfo = chefe; };
+42A9AF976829C4BAADE4A523 = {isa = PBXTargetDependency; target = D63B7F042EA194A2000FD4F1; targetProxy = D7A5A012423A9971073779E1; };
+874CD357CB7B85D5AA93ED8C = {
+ isa = PBXNativeTarget;
+ buildConfigurationList = 801D5E8442863AA13ABA6914;
+ buildPhases = (9FC32D9E1A4BAB049368FB9C, 4390AB2892E2BF9A9E91F15E, A0434D4C1055409351DDD870);
+ buildRules = ();
+ dependencies = (42A9AF976829C4BAADE4A523);
+ fileSystemSynchronizedGroups = (6FF01E16AF2FCB3EEA86FF0A);
+ name = NacoUITests;
+ packageProductDependencies = ();
+ productName = NacoUITests;
+ productReference = A19D2B291491E8F6C6ACBEA6;
+ productType = "com.apple.product-type.bundle.ui-testing";
+};
+801D5E8442863AA13ABA6914 = {isa = XCConfigurationList; buildConfigurations = (D1B0E00BFE7AC5F8C85CC66D, 48647E698CCA2FFCD7EC474C); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+D1B0E00BFE7AC5F8C85CC66D = {isa = XCBuildConfiguration; buildSettings = {
+ CODE_SIGN_STYLE = Automatic;
+ GENERATE_INFOPLIST_FILE = YES;
+ IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+ PRODUCT_BUNDLE_IDENTIFIER = joaoPioltini.chefe.uitests;
+ PRODUCT_NAME = "$(TARGET_NAME)";
+ SDKROOT = iphoneos;
+ SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ SWIFT_VERSION = 5.0;
+ TARGETED_DEVICE_FAMILY = "1,2";
+ TEST_TARGET_NAME = chefe;
+ }; name = Debug; };
+48647E698CCA2FFCD7EC474C = {isa = XCBuildConfiguration; buildSettings = {
+ CODE_SIGN_STYLE = Automatic;
+ GENERATE_INFOPLIST_FILE = YES;
+ IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+ PRODUCT_BUNDLE_IDENTIFIER = joaoPioltini.chefe.uitests;
+ PRODUCT_NAME = "$(TARGET_NAME)";
+ SDKROOT = iphoneos;
+ SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ SWIFT_VERSION = 5.0;
+ TARGETED_DEVICE_FAMILY = "1,2";
+ TEST_TARGET_NAME = chefe;
+ }; name = Release; };
+
+
 /* Begin PBXFileReference section */
 		D63B7F052EA194A2000FD4F1 /* chefe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = chefe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -33,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				D63B7F072EA194A2000FD4F1 /* chefe */,
+                6FF01E16AF2FCB3EEA86FF0A,
 				D63B7F062EA194A2000FD4F1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				D63B7F052EA194A2000FD4F1 /* chefe.app */,
+                A19D2B291491E8F6C6ACBEA6,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -99,7 +149,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D63B7F042EA194A2000FD4F1 /* chefe */,
+                874CD357CB7B85D5AA93ED8C,				D63B7F042EA194A2000FD4F1 /* chefe */,
 			);
 		};
 /* End PBXProject section */
@@ -257,8 +307,9 @@
 				DEVELOPMENT_TEAM = LCN93X22N5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Naco;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "O microfone é necessário para navegar pelo aplicativo por comando de voz.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "This app uses speech recognition to enable voice commands for hands-free operation.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "O reconhecimento de fala permite navegar pelas receitas usando comandos de voz.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -280,7 +331,6 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -299,8 +349,9 @@
 				DEVELOPMENT_TEAM = LCN93X22N5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Naco;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "O microfone é necessário para navegar pelo aplicativo por comando de voz.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "This app uses speech recognition to enable voice commands for hands-free operation.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "O reconhecimento de fala permite navegar pelas receitas usando comandos de voz.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -322,7 +373,6 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;

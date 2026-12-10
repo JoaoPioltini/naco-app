@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Recipe: Identifiable, Hashable, Codable{
+struct Recipe: Identifiable, Hashable, Codable, Sendable{
     let id: Int
     let name: String
     let time: String

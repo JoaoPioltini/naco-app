@@ -1,127 +1,56 @@
-//
-//  SpecificationView.swift
-//  chefe
-//
-//  Created by João Pedro Pioltini de Oliveira on 21/10/25.
-//
-
 import SwiftUI
-//
+
 struct SpecificationView: View {
-    var img: String = "suco de uva"
     @State var recipe: Recipe
-    @State var isPresented: Bool = false
-    @EnvironmentObject var speechAnalyzer: SpeechAnalyzer
-    @Environment(\.dismiss) var dismiss
     @Binding var audio: Bool
+    @State private var isCooking = false
+    @State private var confirmsExit = false
+    @EnvironmentObject private var speech: SpeechRecognitionService
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
-        GeometryReader{ geo in
-            
-            ZStack{
-                VStack{
-                    Image(recipe.recipeImage)
-                        .resizable()
-                        .frame(maxWidth: geo.size.width * 1, maxHeight: 255)
-                    Spacer()
+        ScrollView {
+            VStack(spacing: 20) {
+                if let image = UIImage(named: recipe.recipeImage) {
+                    Image(uiImage: image).resizable().scaledToFit()
+                        .frame(maxHeight: 260)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .accessibilityHidden(true)
                 }
-    
-                ScrollView{
-                    VStack{
-                        Text(recipe.name)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.leading)
-                            .font(.largeTitle)
-                            .bold()
-                            .foregroundStyle(.mainGreen)
-                            .padding(.top)
-                        Rectangle()
-                            .frame(height: 8)
-                            .foregroundStyle(.mainGreen)
-                        
-                        StatsComponent(recipe: $recipe)
-                            .padding(.top)
-                        VStack(spacing: 13){
-                            IngredientsComponents(recipe: $recipe)
-                                .padding(.top)
-                            ToolComponents(recipe: $recipe)
-                        }
-                    }
-                    .background{
-                        Color.white
-                    }
-                    .padding(.vertical, 250)
-                    
-                  
-                }
-                .ignoresSafeArea(.all)
-                
-                .fullScreenCover(isPresented: $isPresented){
-                    StepView(recipe: $recipe, audio: $audio)
-                }
+                VoiceStatus()
+                StatsComponent(recipe: $recipe)
+                IngredientsComponents(recipe: $recipe)
+                ToolComponents(recipe: $recipe)
             }
-            .ignoresSafeArea(.all)
-            Button{
-                isPresented.toggle()
-                
-            }
-            label: {
-                
-                ZStack{
-                    RoundedRectangle(cornerRadius: 30)
-                        .frame(width: 352, height: 50)
-                        .foregroundStyle(.mainGreen)
-                    Text("Começar a preparar")
-                        .foregroundStyle(Color.white)
-                        .font(.title2)
-                }
-            }
-           
-            .frame(width: geo.size.width * 1, height: geo.size.height * 1.9)
-            
-            .onReceive(speechAnalyzer.deltaText){ delta in
-                if speechAnalyzer.isOn, speechAnalyzer.isProcessing{
-                    voiceCommands(delta: delta)
-                }
-                
+            .padding()
+            .frame(maxWidth: 800)
+            .frame(maxWidth: .infinity)
+        }
+        .navigationTitle(recipe.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { VoiceOptions(audio: $audio) }
+        .safeAreaInset(edge: .bottom) {
+            Button("Começar a preparar") { isCooking = true }
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .buttonStyle(.borderedProminent)
+                .tint(.mainGreen)
+                .disabled(recipe.steps.isEmpty)
+                .padding()
+                .background(.regularMaterial)
+        }
+        .fullScreenCover(isPresented: $isCooking) { StepView(recipe: $recipe, audio: $audio) }
+        .onReceive(speech.utterances) { text in
+            guard speech.isOn, !isCooking, !confirmsExit else { return }
+            switch VoiceCommandParser().command(from: text) {
+            case .exit: confirmsExit = true
+            case .startCooking: if !recipe.steps.isEmpty { isCooking = true }
+            default: break
             }
         }
-//
-      
+        .alert("Sair da receita?", isPresented: $confirmsExit) {
+            Button("Sair", role: .destructive) { dismiss() }
+            Button("Continuar", role: .cancel) { }
+        }
     }
-    
-    func voiceCommands(delta: String){
-        let tokens = delta
-            .split(separator: " ")
-            .map { String($0) }
-        
-        let backKeyWords = ["sair"]
-        let startKeyWords = ["comecar", "comeca", "iniciar", "inicia", "preparar", "cozinhar"]
-        
-        let backTotalMatches = tokens.contains{ backKeyWords.contains($0) }
-        let startTotalMatches = tokens.contains{ startKeyWords.contains($0) }
-        
-        if backTotalMatches{
-            dismiss()
-        }
-        if startTotalMatches{
-            isPresented = true
-        }
-        
-    }
-    
 }
-
-#Preview {
-    let ingredients: [Ingredients] = [Ingredients(name: "Cenoura", quantity: "1", unit: "1", image: "carrot")]
-    let tool: [Tool] = [Tool(name: "microondas", image: "microwave"),
-                        Tool(name: "microondas", image: "microwave")]
-    SpecificationView(recipe: Recipe(id: 1, name: "ovo mexico", time: "", recipeImage: "sanduiche", security: [], tool: tool, nutrients: [], ingredients: ingredients, steps: []), audio: .constant(true))
-        .environmentObject(SpeechAnalyzer.shared)
-    
-}
-
-
-
-
-
-
