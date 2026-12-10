@@ -6,6 +6,8 @@ final class NacoUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        // Navigation tests exercise the existing unavailable-media fallback, without external downloads.
+        app.launchEnvironment["NACO_UI_TEST_OFFLINE_MEDIA"] = "1"
         app.launchArguments = ["-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR"]
         app.launch()
     }

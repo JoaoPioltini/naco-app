@@ -18,6 +18,8 @@ fi
 if [[ "$mode" == core ]]; then exit 0; fi
 printf 'Selecting an iPhone simulator\n'
 simulator_udid="${NACO_SIMULATOR_UDID:-$(python3 scripts/select_simulator.py)}"
+printf 'Preparing the selected simulator\n'
+python3 scripts/boot_simulator.py "$simulator_udid"
 printf 'Building and testing iOS flows\n'
 xcodebuild \
   -project chefe/chefe.xcodeproj \

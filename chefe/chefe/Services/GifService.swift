@@ -31,7 +31,8 @@ struct GifView: UIViewRepresentable {
         let url: URL?
         let baseURL: URL?
         if let remote = URL(string: source), ["http", "https"].contains(remote.scheme?.lowercased() ?? "") {
-            url = remote
+            // Keep navigation UI tests deterministic; production still loads the original URL.
+            url = ProcessInfo.processInfo.environment["NACO_UI_TEST_OFFLINE_MEDIA"] == "1" ? nil : remote
             baseURL = nil
         } else {
             url = Bundle.main.url(forResource: source, withExtension: "gif")

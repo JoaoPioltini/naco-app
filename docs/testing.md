@@ -8,6 +8,8 @@ The 16 core tests cover command normalization, explicit command grammar, ambiguo
 
 The 6 UI tests cover opening ingredients; next/previous step behavior; canceling and confirming exit; reaching and completing the last step; visible controls at an accessibility text size; starting/stopping recorded narration; and synthesized fallback on the sandwich's last step, which has no bundled recording.
 
+Navigation UI tests set `NACO_UI_TEST_OFFLINE_MEDIA=1` to exercise the existing unavailable-GIF fallback without external downloads. They do not validate remote GIF availability. The selected simulator is booted explicitly with a bounded wait before XCTest starts.
+
 The simulator suite does not measure transcription accuracy or assert that audio is audibly correct. It validates app behavior and playback state; live speech, routing, and actual sound need device checks.
 
 Local verification during this refactor used Xcode 27.0, an iPhone 17 simulator with iOS 26.0, and macOS core tests. CI selects Xcode 26.3 on macOS 15 Apple Silicon and uses an available iPhone simulator. Simulator selection is configurable through `NACO_SIMULATOR_UDID`.
