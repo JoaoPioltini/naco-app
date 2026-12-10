@@ -10,7 +10,7 @@ The 6 UI tests cover opening ingredients; next/previous step behavior; canceling
 
 The simulator suite does not measure transcription accuracy or assert that audio is audibly correct. It validates app behavior and playback state; live speech, routing, and actual sound need device checks.
 
-Local verification during this refactor used Xcode 27.0, an iPhone 17 simulator with iOS 26.0, and macOS core tests. CI selects Xcode 26.3 on macOS 15 and uses an available iPhone simulator. Simulator selection is configurable through `NACO_SIMULATOR_UDID`.
+Local verification during this refactor used Xcode 27.0, an iPhone 17 simulator with iOS 26.0, and macOS core tests. CI selects Xcode 26.3 on macOS 15 Intel and uses an available iPhone simulator. Simulator selection is configurable through `NACO_SIMULATOR_UDID`.
 
 ## Device checks before release
 
