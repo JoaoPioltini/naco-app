@@ -4,80 +4,66 @@
 
 # Naco
 
-An iOS cooking companion that combines step-by-step instructions, visual demonstrations, assisted reading, and Portuguese voice commands.
+**An iOS cooking companion built around voice interaction and accessible, step-by-step guidance.**
 
-Naco explores how people can follow a recipe with less dependence on touching the screen. It was developed collaboratively during an Academy challenge and is now being improved through focused refactoring, explicit audio-session management, and automated tests.
+Naco helps people follow recipes with less reliance on touching the screen. It brings together Portuguese voice commands, assisted reading, visual demonstrations, and native accessibility features in a focused cooking experience.
+
+Developed collaboratively during an Apple Developer Academy challenge, the project demonstrates iOS development across interface design, speech recognition, audio coordination, and application architecture.
 
 **Swift · SwiftUI · Speech · AVFoundation · WebKit**
 
-[![CI](https://github.com/JoaoPioltini/naco-app/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/JoaoPioltini/naco-app/actions/workflows/ci.yml)
-
-## Experience
+## The experience
 
 <p align="center">
-  <img src="docs/screenshots/catalog.png" width="260" alt="Naco recipe catalog">
-  <img src="docs/screenshots/recipe.png" width="260" alt="Recipe ingredients and preparation controls">
+  <img src="docs/screenshots/catalog.png" width="260" alt="Recipe catalog with search and voice controls">
+  <img src="docs/screenshots/recipe.png" width="260" alt="Recipe details with ingredients and preparation controls">
 </p>
 
-Screenshots captured from the running app on an iPhone 17 simulator, iOS 26.0.
+- Browse and search six recipes with ingredients, quantities, utensils, and preparation information.
+- Follow instructions one step at a time, supported by text and animated demonstrations.
+- Listen to recorded guidance, with system speech synthesis when a recording is unavailable.
+- Move between steps using Portuguese commands such as “próxima etapa”, “etapa anterior”, and “repetir etapa”.
+- Use Dynamic Type and controls labeled for VoiceOver.
 
-- Browse six bundled recipes and search by name.
-- Review ingredients, quantities, utensils, and preparation information.
-- Follow individual steps with text and remote GIF demonstrations.
-- Listen to recorded instructions; when a recording is missing, the app reads the step text using system speech synthesis.
-- Navigate with explicit Portuguese voice commands, with confirmation before leaving a recipe.
-- Use Dynamic Type and controls labeled for VoiceOver. Accessibility validation with users remains a next step.
+[Watch the original demonstration](videos.md)
 
-[Original demo video](videos.md)
+## Engineering decisions
 
-## Run locally
+**Reliable voice interaction.** Recognition uses `SFSpeechRecognizer`, retaining support for iOS 17.6 and later. Complete transcription hypotheses pass through an explicit command parser, avoiding navigation triggered by common conversational words. Leaving a recipe requires confirmation.
 
-1. Check out `dev` for the current refactoring work. `main` retains the previous published code.
-2. Open `chefe/chefe.xcodeproj` in Xcode 26 or later and select the shared **chefe** scheme.
-3. Run on an iPhone/iPad simulator or a device running **iOS 17.6 or later**. Device builds require your own signing team.
-4. Enable the microphone from the voice options menu when you want to try commands. Grant both microphone and speech-recognition permissions.
+**Coordinated audio.** Narration suspends microphone recognition and releases it when playback ends. Session ownership, cancellation, interruptions, and background transitions are handled explicitly.
 
-The JSON catalog and recorded narration are bundled. GIF demonstrations require network access; the written instruction remains available if a demonstration fails to load.
+**Testable application logic.** A dedicated cooking-session model keeps navigation within recipe bounds. An injected repository validates catalog data away from the main actor, while view models expose loading and error states to SwiftUI.
 
-## Voice commands
+**Resilient presentation.** GIFs reload only when their source changes. Written instructions remain available when remote media cannot load, and a missing image does not remove a recipe from the catalog.
 
-| Screen | Examples |
-| --- | --- |
-| Catalog | “Sanduíche”, “abrir receita banana com canela” |
-| Recipe details | “começar a preparar”, “sair” |
-| Cooking | “próxima etapa”, “etapa anterior”, “repetir etapa”, “sair” |
+[Architecture and technical decisions](docs/architecture.md)
 
-The recognizer uses **`SFSpeechRecognizer`**, preserving the existing API and deployment target. On-device recognition is preferred when the device supports the locale; otherwise, the system may use Apple's recognition service. The app does not upload recordings to a custom backend.
+## Quality and validation
 
-Listening is suspended during app narration and stops when the app enters the background. Commands use complete hypotheses after a short stabilization period, rather than text-length differences between partial results. The stabilization interval and recovery behavior still require device testing in realistic environments.
+The project includes **16 core tests and 6 UI tests**, covering command interpretation, recipe validation, step navigation, exit confirmation, completion, accessibility text sizes, and narration behavior. All 22 tests passed locally during the refactor. GitHub Actions runs resource validation, core tests, and simulator checks.
 
-## Engineering
+Live speech accuracy, audio routing, and accessibility with users still require validation on physical devices. See the [verification guide](docs/testing.md) for scope and remaining checks.
 
-- A pure `VoiceCommandParser` converts explicit phrases into commands and matches complete recipe names.
-- `CookingSession` owns step bounds and completion behavior, shared by buttons and voice actions.
-- `SpeechRecognitionService` manages permissions, capture, cancellation, interruptions, and bounded recovery.
-- `NarrationService` coordinates playback and speech synthesis with listening.
-- `JSONRecipeRepository` validates the bundled catalog off the main actor; UI view models publish loading and failure states on the main actor.
-- GIF loading is keyed by source, avoiding reloads on unrelated view updates.
+## Run the project
 
-See [architecture and decisions](docs/architecture.md), [verification](docs/testing.md), and [integration history](docs/integration.md).
+1. Clone this repository and open `chefe/chefe.xcodeproj` in Xcode 26 or later.
+2. Select the **chefe** scheme and an iPhone or iPad running **iOS 17.6 or later**.
+3. For a physical device, select your own signing team.
+4. Enable voice commands from the app's options menu and grant microphone and speech-recognition permissions.
 
-## Tests
+The catalog and recorded narration are bundled. Animated demonstrations require a network connection. Recognition prefers on-device processing when supported; otherwise, it may use Apple's recognition service.
 
 ```sh
-# Pure domain and repository tests, no simulator required
+# Run domain and repository tests
 swift test
 
-# Validate assets, run core tests, and run the UI suite on an available simulator
+# Validate resources and run core and UI tests
 ./scripts/verify.sh
 ```
 
-The suite currently includes **16 core tests** and **6 UI tests**. UI tests cover recipe opening, step navigation, exit confirmation, completion, accessibility text sizes, narration controls, and missing-recording fallback.
+## Collaboration and project evolution
 
-For a specific simulator, set `NACO_SIMULATOR_UDID`. Set `NACO_VERIFICATION_DIR` to keep build products and the `.xcresult` bundle at a chosen location. CI runs the same verification script.
+Naco is a collaborative project. Original contributions remain credited in the [Git history](https://github.com/JoaoPioltini/naco-app/graphs/contributors). The subsequent refactor strengthened voice-session management, separated application responsibilities, improved adaptive layouts, and introduced automated regression coverage.
 
-## Project history and next steps
-
-The original app and collaborative history are preserved in Git. [Contributors](https://github.com/JoaoPioltini/naco-app/graphs/contributors) remain credited through their commits.
-
-Current work focuses on reliability and maintainability. Device validation with kitchen noise, microphone interruptions, Bluetooth accessories, VoiceOver, and real users is still required before describing the experience as production validated. A future migration to Apple's newer Speech APIs can be evaluated separately.
+See the [changelog](CHANGELOG.md) and [module integration history](docs/integration.md).

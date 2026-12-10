@@ -1,6 +1,6 @@
 # Module integration
 
-The refactor preserves `main` and integrates each module into `dev` with a merge commit. Module branches are pushed before integration and removed after a successful push of `dev`. No history is rewritten.
+The refactor integrates each module into `dev` with a merge commit, then publishes the completed work to `main`. Previous versions remain preserved in Git history. Module branches are pushed before integration and removed after a successful push of `dev`. No history is rewritten.
 
 | Module branch | Change | Validation |
 | --- | --- | --- |
@@ -19,4 +19,4 @@ A startup dependency-injection issue in the shared speech-error presenter was fo
 
 The older branches `feature/navegatioTitle`, `feature/steps`, and `hotfix/general` have commits that are not ancestors of `dev`. They are retained to avoid silently discarding work; a separate review can decide whether to integrate or archive them. Their presence does not mean their implementation was adopted by this refactor.
 
-Tags and changes to `main` are reserved for a deliberate release after device validation.
+The current implementation is published to `main`. App Store releases and release tags remain separate from this portfolio update and require device validation.

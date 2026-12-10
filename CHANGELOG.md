@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — dev
+## Current development version
 
 ### Changed
 
@@ -18,4 +18,4 @@
 
 ### Release status
 
-Changes are integrated by module into `dev`. `main` and the previous published app code remain preserved. Live voice recognition, audio routing and accessibility with users still require device validation before a release.
+Module changes are integrated through `dev` and published to `main`. Previous app code remains available in Git history. Live voice recognition, audio routing and accessibility with users still require device validation before a release.
