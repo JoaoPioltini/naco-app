@@ -29,4 +29,4 @@ These checks are pending, rather than reported as passed:
 
 ## Evidence
 
-UI tests attach screenshots to the `.xcresult` bundle. README screenshots were exported directly from those attachments. The workflow fails when resource validation, a core test, or a UI test fails. Build products and result bundles are stored outside the working tree by default.
+UI tests attach screenshots to the `.xcresult` bundle. README screenshots were exported directly from those attachments. The workflow separates core/resource checks from iOS flows, with step timeouts and simulator discovery limited to 60 seconds. It fails when resource validation, a core test, or a UI test fails. Build products and result bundles are stored outside the working tree by default.

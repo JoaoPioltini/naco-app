@@ -3,7 +3,12 @@
 import json
 import subprocess
 
-inventory = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))
+try:
+    inventory = json.loads(subprocess.check_output(
+        ["xcrun", "simctl", "list", "devices", "available", "--json"], timeout=60
+    ))
+except subprocess.TimeoutExpired:
+    raise SystemExit("Simulator discovery timed out after 60 seconds. Check the CoreSimulator service and installed runtimes.")
 candidates = []
 for runtime, devices in inventory["devices"].items():
     if ".iOS-" not in runtime:

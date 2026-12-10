@@ -23,7 +23,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Validate resources, core behavior and iOS flows
+      - name: Validate resources and core behavior
+        timeout-minutes: 5
         env:
           NACO_VERIFICATION_DIR: ${{ runner.temp }}/naco-verification
-        run: ./scripts/verify.sh
+        run: ./scripts/verify.sh core
+      - name: Build and test iOS flows
+        timeout-minutes: 12
+        env:
+          NACO_VERIFICATION_DIR: ${{ runner.temp }}/naco-verification
+        run: ./scripts/verify.sh ui
