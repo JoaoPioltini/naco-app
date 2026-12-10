@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 25
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
@@ -29,7 +29,7 @@ jobs:
           NACO_VERIFICATION_DIR: ${{ runner.temp }}/naco-verification
         run: ./scripts/verify.sh core
       - name: Build and test iOS flows
-        timeout-minutes: 12
+        timeout-minutes: 20
         env:
           NACO_VERIFICATION_DIR: ${{ runner.temp }}/naco-verification
         run: ./scripts/verify.sh ui

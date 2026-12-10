@@ -10,7 +10,7 @@ The 6 UI tests cover opening ingredients; next/previous step behavior; canceling
 
 The simulator suite does not measure transcription accuracy or assert that audio is audibly correct. It validates app behavior and playback state; live speech, routing, and actual sound need device checks.
 
-Local verification during this refactor used Xcode 27.0, an iPhone 17 simulator with iOS 26.0, and macOS core tests. CI selects Xcode 26.3 on macOS 15 Intel and uses an available iPhone simulator. Simulator selection is configurable through `NACO_SIMULATOR_UDID`.
+Local verification during this refactor used Xcode 27.0, an iPhone 17 simulator with iOS 26.0, and macOS core tests. CI selects Xcode 26.3 on macOS 15 Apple Silicon and uses an available iPhone simulator. Simulator selection is configurable through `NACO_SIMULATOR_UDID`.
 
 ## Device checks before release
 
@@ -30,3 +30,7 @@ These checks are pending, rather than reported as passed:
 ## Evidence
 
 UI tests attach screenshots to the `.xcresult` bundle. README screenshots were exported directly from those attachments. The workflow separates core/resource checks from iOS flows, with step timeouts and simulator discovery limited to 60 seconds. It fails when resource validation, a core test, or a UI test fails. Build products and result bundles are stored outside the working tree by default.
+
+## Hosted-runner limitation observed
+
+The first hosted Apple Silicon attempt could not obtain a runner because of capacity constraints. An Intel attempt compiled the app and passed its first two UI tests, but simulator execution was substantially slower than local execution and was canceled. The workflow returns to Apple Silicon and separates timed core/resource and UI steps. Local verification passed all 16 core and 6 UI tests; a fully successful hosted run is still pending.

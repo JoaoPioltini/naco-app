@@ -26,8 +26,8 @@ xcodebuild \
   -destination "platform=iOS Simulator,id=$simulator_udid" \
   -destination-timeout 90 \
   -test-timeouts-enabled YES \
-  -default-test-execution-time-allowance 60 \
-  -maximum-test-execution-time-allowance 120 \
+  -default-test-execution-time-allowance 180 \
+  -maximum-test-execution-time-allowance 300 \
   -parallel-testing-enabled NO \
   -derivedDataPath "$verification_dir/DerivedData" \
   -resultBundlePath "$verification_dir/UI.xcresult" \
